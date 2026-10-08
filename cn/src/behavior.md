@@ -1,4 +1,7 @@
+<!-- translation-source: src/behavioral/behavior.md@88f3cce45cd0353b2b0e65fe24b58b17ec8c4f36 -->
 # 行为面试
+
+对于常见的行为与领导力问题，提前采用 **STAR 方法**（Situation、Task、Action、Result，即情境、任务、行动、结果）整理过往工作经历中的案例非常重要。[Google Sheets 版《行为与领导力面试准备工作表》](https://docs.google.com/spreadsheets/d/1W8H2DMzetOt2BxCTmENOgdfBS84Kf_mbXIHLF2-sP-M/edit?gid=244760119#gid=244760119)收录了许多高频问题，强烈建议在面试前逐题完成。另有可供离线使用的 [Excel 版本](../../src/behavioral/Behavioral%20%26%20Leadership%20Interview%20Prep%20Template.xlsx)。
 
 ## STAR 方法
 [如何回答常见的情景面试题](https://www.interviewkickstart.com/career-advice/situational-scenario-based-interview-questions-answers)
