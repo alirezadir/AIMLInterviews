@@ -1,3 +1,4 @@
+<!-- translation-source: src/MLC/pytorch-ml-coding.md@3d7e0b50ca16e7d0d21fdd49e96e4ed71c20ef11 -->
 # PyTorch 机器学习编程题：面试问题与参考回答
 
 [返回第 2 章：ML/数据编码](./ml-coding.md)

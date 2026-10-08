@@ -1,3 +1,4 @@
+<!-- translation-source: src/ml-fundamental.md@3d7e0b50ca16e7d0d21fdd49e96e4ed71c20ef11 -->
 # <a name="breadth"></a> 3. 机器学习基础（广度）
 顾名思义，这类面试旨在考察你对机器学习概念的整体理解，既包括理论层面，也包括实践层面。与机器学习深度面试不同，广度面试在不同面试官和候选人之间，整体结构和覆盖范围通常都比较相似。
 
@@ -151,7 +152,7 @@
 
 ## 5. 基础模型与大语言模型（LLM）
 
-> 2026 年机器学习面试中最大的变化：LLM / 基础模型现在已经成为**广度**要求，而不再是某种专项能力。下面列出的是面试官重点考察的核心概念。关于端到端 GenAI **系统设计**（RAG、智能体、服务部署），请参见[第 4 章](./MLSD/ml-system-design.md)以及[Agentic AI Systems repo](https://github.com/alirezadir/Agentic-AI-Systems.git)。
+> 2026 年机器学习面试中最大的变化：LLM / 基础模型现在已经成为**广度**要求，而不再是某种专项能力。下面列出的是面试官重点考察的核心概念。关于端到端 GenAI **系统设计**（RAG、智能体、服务部署），请参见[第 4 章](./MLSD/ml-system-design.md)以及[Agentic AI Systems repo](https://github.com/alirezadir/Agentic-AI-Systems)。
 
 ### Transformer 与 LLM 内部机制
 - Self-attention 回顾：scaled dot-product attention、**为什么要除以 √dₖ**（避免 softmax 进入饱和区 → 梯度更稳定）、multi-head attention

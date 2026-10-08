@@ -1,4 +1,4 @@
-<!-- translation-source: README.md@88f3cce45cd0353b2b0e65fe24b58b17ec8c4f36 -->
+<!-- translation-source: README.md@3d7e0b50ca16e7d0d21fdd49e96e4ed71c20ef11 -->
 <p align="center">
 <img width="720" src="src/imgs/cover.png">
 </p>
@@ -39,7 +39,7 @@
 | 第 4 章 | [系统设计](cn/src/MLSD/ml-system-design.md)（经典机器学习、生成式 AI、智能体 AI） |
 | 第 5 章 | [行为与领导力面试](cn/src/behavior.md) |
 | 资源 | [GenAI 学习资源](cn/src/genai-resources.md) |
-| 资源 | [智能体 AI 系统](https://github.com/alirezadir/Agentic-AI-Systems.git) |
+| 资源 | [智能体 AI 系统](https://github.com/alirezadir/Agentic-AI-Systems) |
 | AI 导师 | [AIMLInterviews MCP 服务器](MCP/README.md) |
 
 </center>

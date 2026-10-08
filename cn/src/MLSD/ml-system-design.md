@@ -1,3 +1,4 @@
+<!-- translation-source: src/MLSD/ml-system-design.md@3d7e0b50ca16e7d0d21fdd49e96e4ed71c20ef11 -->
 # <a name="ml-sys"></a>  4. 机器学习系统设计
 
 ||
@@ -6,7 +7,7 @@
 | 2. [机器学习系统设计示例题](#2-ml-system-design-sample-questions) |
 |3. [机器学习系统设计主题](#3-ml-system-design-topics)|
 |4. [大厂中的机器学习](#4-ml-at-big-tech-companies)|
-| 5.  [智能体 AI 系统设计（2025）](https://github.com/alirezadir/Agentic-AI-Systems.git)|
+| 5.  [智能体 AI 系统设计（2025）](https://github.com/alirezadir/Agentic-AI-Systems)|
 ||
 
 ### 面向生产环境的机器学习系统设计
@@ -344,7 +345,7 @@
 下面是机器学习工程面试中最常见的机器学习系统设计题： 
 
 ### 生成式 AI / LLM 系统（2026）
-> 这类题目越来越常见，通常会作为**独立一轮**出现（常被称为 *GenAI / LLM system design*）。同样适用上述 9 步公式，只是需要从 GenAI 视角来思考——见下文 [§ GenAI / LLM 系统设计](#genai--llm-system-design-2026) 和 [Agentic AI Systems repo](https://github.com/alirezadir/Agentic-AI-Systems.git)。
+> 这类题目越来越常见，通常会作为**独立一轮**出现（常被称为 *GenAI / LLM system design*）。同样适用上述 9 步公式，只是需要从 GenAI 视角来思考——见下文 [§ GenAI / LLM 系统设计](#genai--llm-system-design-2026) 和 [Agentic AI Systems repo](https://github.com/alirezadir/Agentic-AI-Systems)。
 - **RAG 文档问答 / “chat with your docs”**（检索 + 基于上下文的生成）
 - **LLM 驱动的客服聊天机器人**（带 guardrails，必要时回退到人工）
 - **智能体工作流 / AI 助手**（规划、工具使用、记忆）
