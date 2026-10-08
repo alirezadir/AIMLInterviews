@@ -4,7 +4,7 @@
 
 This guide covers Python and PyTorch ML utilities through a timed mock interview, practice problems, coding challenges, and concise reference responses. The answers are representative, not the only acceptable solutions. In a live interview, a strong candidate should state assumptions, discuss trade-offs, handle edge cases, and explain how the code would be tested.
 
-Difficulty labels follow the [chapter rubric](./ml-coding.md#difficulty-and-company-tags). Company tags are omitted unless an exact question-level source is available.
+Difficulty labels follow the [chapter rubric](./ml-coding.md#difficulty-and-company-tag-policy). Company tags are omitted unless an exact question-level source is available.
 
 ## Contents
 

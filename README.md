@@ -38,7 +38,7 @@ The following components are the most commonly used interview modules for techni
 | Chapter 4 | [System Design](src/MLSD/ml-system-design.md) (classic ML, Gen AI, Agentic AI) |
 | Chapter 5 | [Behavioral & Leadership](src/behavioral/behavior.md) |
 | Resources | [GenAI Learning Resources](src/genai-resources.md) |
-| Resources | [Agentic AI Systems](https://github.com/alirezadir/Agentic-AI-Systems.git) |
+| Resources | [Agentic AI Systems](https://github.com/alirezadir/Agentic-AI-Systems) |
 | AI Tutor | [AIMLInterviews MCP Server](MCP/README.md) |
 
 </center>

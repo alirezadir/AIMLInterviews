@@ -6,7 +6,7 @@
 | 2. [ML System Design Sample Questions](#2-ml-system-design-sample-questions) |
 |3. [ML System Design Topics](#3-ml-system-design-topics)|
 |4. [ML at big tech companies](#4-ml-at-big-tech-companies)|
-| 5.  [Agentic AI System Design (2025)](https://github.com/alirezadir/Agentic-AI-Systems.git)|
+| 5.  [Agentic AI System Design (2025)](https://github.com/alirezadir/Agentic-AI-Systems)|
 ||
 
 ### Designing ML systems for production
@@ -347,7 +347,7 @@ Note: Remember when using this design flow during an interview to be flexible. A
 Below are the most common ML system design questions for ML engineering interviews: 
 
 ### Generative AI / LLM Systems (2026)
-> Increasingly common as a **separate round** (often called *GenAI / LLM system design*). The same 9-step formula applies, but with a GenAI lens — see [§ GenAI / LLM System Design](#genai--llm-system-design-2026) below and the [Agentic AI Systems repo](https://github.com/alirezadir/Agentic-AI-Systems.git).
+> Increasingly common as a **separate round** (often called *GenAI / LLM system design*). The same 9-step formula applies, but with a GenAI lens — see [§ GenAI / LLM System Design](#genai--llm-system-design-2026) below and the [Agentic AI Systems repo](https://github.com/alirezadir/Agentic-AI-Systems).
 - **RAG document Q&A / "chat with your docs"** (retrieval + grounded generation)
 - **LLM-powered customer-support chatbot** (with guardrails, fallback to human)
 - **Agentic workflow / AI assistant** (planning, tool use, memory)

@@ -148,7 +148,7 @@ Below are the most important topics to cover:
 
 ## 5. Foundation Models & Large Language Models (LLMs)
 
-> The biggest shift in 2026 ML interviews: LLMs / foundation models are now expected **breadth**, not a specialty. Below are the core concepts interviewers probe. For end-to-end GenAI **system design** (RAG, agents, serving), see [Chapter 4](./MLSD/ml-system-design.md) and the [Agentic AI Systems repo](https://github.com/alirezadir/Agentic-AI-Systems.git).
+> The biggest shift in 2026 ML interviews: LLMs / foundation models are now expected **breadth**, not a specialty. Below are the core concepts interviewers probe. For end-to-end GenAI **system design** (RAG, agents, serving), see [Chapter 4](./MLSD/ml-system-design.md) and the [Agentic AI Systems repo](https://github.com/alirezadir/Agentic-AI-Systems).
 
 ### Transformer & LLM internals
 - Self-attention recap: scaled dot-product attention, **why scale by √dₖ** (keeps softmax out of saturation → stable gradients), multi-head attention
