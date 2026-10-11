@@ -25,6 +25,8 @@ export interface Problem {
   sourceLine: number;
   sourceHeading: string;
   sourceCommit: string;
+  /** Repository-relative reference-answer files. Internal only; never returned by tutor tools. */
+  answerPaths?: string[];
 }
 
 export interface CurriculumSection {

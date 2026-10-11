@@ -70,10 +70,13 @@ export function extractProblems(
   const lines = markdown.split(/\r?\n/);
   const problems: Problem[] = [];
   const headings: Heading[] = [];
+  const idRows = new Map<string, IdTableRow>();
+  let tableColumns: string[] | null = null;
 
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index];
     const headingMatch = /^(#{1,4})\s+(.+?)\s*$/.exec(line);
+    if (!line.trim().startsWith("|")) tableColumns = null;
     if (headingMatch) {
       const heading = {
         level: headingMatch[1].length,
@@ -107,6 +110,28 @@ export function extractProblems(
     }
 
     const context = headings.map((heading) => heading.title);
+
+    if (line.trim().startsWith("|")) {
+      if (isTableSeparator(line)) continue;
+      if (isTableSeparator(lines[index + 1] ?? "")) {
+        tableColumns = splitTableRow(line).map((cell) => stripMarkdown(cell).toLowerCase());
+        continue;
+      }
+      if (tableColumns?.[0] === "id") {
+        const row = parseIdTableRow(tableColumns, splitTableRow(line));
+        if (row) {
+          const entry = {
+            ...row,
+            sourceLine: index + 1,
+            sourceHeading: headings.at(-1)?.title ?? "Questions",
+            headingContext: context,
+          };
+          mergeIdTableRow(idRows, entry);
+          continue;
+        }
+      }
+    }
+
     const numbered = /^\s*\d+\.\s+\*\*(.+?)\*\*/.exec(line);
     if (numbered && shouldTreatNumberedItemAsProblem(sourcePath, context, numbered[1])) {
       addProblem(problems, {
@@ -170,7 +195,113 @@ export function extractProblems(
     }
   }
 
+  for (const row of idRows.values()) {
+    const title = row.answered?.title ?? row.question!.title;
+    const base = row.answered ?? row.question!;
+    const question = row.question?.title;
+    const prompt = [
+      question && question !== title ? question : `Implement ${title}.`,
+      `Difficulty: ${base.difficultyText || row.question?.difficultyText || "unspecified"}.`,
+      `Tags: ${(base.tags.length ? base.tags : row.question?.tags ?? []).join(", ") || "unspecified"}.`,
+    ].join(" ");
+    addProblem(problems, {
+      id: makeCatalogId(sourcePath, row.id),
+      title,
+      prompt,
+      difficulty: base.difficulty ?? row.question?.difficulty,
+      tags: base.tags.length ? base.tags : row.question?.tags ?? [],
+      companies: [],
+      answerPaths: row.answered?.answerPaths ?? [],
+      sourcePath,
+      sourceLine: base.sourceLine,
+      sourceHeading: base.sourceHeading,
+      headingContext: base.headingContext,
+      sourceCommit,
+    });
+  }
+
   return problems;
+}
+
+interface IdTableEntry {
+  id: string;
+  title: string;
+  difficulty?: Difficulty;
+  difficultyText: string;
+  tags: string[];
+  answerPaths?: string[];
+  sourceLine: number;
+  sourceHeading: string;
+  headingContext: string[];
+}
+
+interface IdTableRow {
+  id: string;
+  answered?: IdTableEntry;
+  question?: IdTableEntry;
+}
+
+const QUESTION_ID = /^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d+$/;
+
+/**
+ * Parses a row from an ID-keyed curriculum table, for example
+ * `| ID | Problem | Difficulty | Tags | Evidence | Answer |` (answered) or
+ * `| ID | Question | Difficulty | Tags | Evidence |` (questions only).
+ */
+function parseIdTableRow(
+  columns: string[],
+  rawCells: string[],
+): Omit<IdTableEntry, "sourceLine" | "sourceHeading" | "headingContext"> | null {
+  const cell = (name: string) => {
+    const position = columns.indexOf(name);
+    return position >= 0 ? rawCells[position] : undefined;
+  };
+  const id = stripMarkdown(rawCells[0] ?? "");
+  if (!QUESTION_ID.test(id)) return null;
+  const title = stripMarkdown(cell("problem") ?? cell("question") ?? "");
+  if (!title) return null;
+  const difficultyText = stripMarkdown(cell("difficulty") ?? "");
+  const answerCell = cell("answer");
+  return {
+    id,
+    title,
+    difficulty: parseDifficulty(difficultyText),
+    difficultyText,
+    tags: parseList(stripMarkdown(cell("tags") ?? "")) ?? [],
+    answerPaths: answerCell === undefined ? undefined : extractLinkTargets(answerCell),
+  };
+}
+
+function mergeIdTableRow(rows: Map<string, IdTableRow>, entry: IdTableEntry): void {
+  const row = rows.get(entry.id) ?? { id: entry.id };
+  // Answered rows (tables with an Answer column) win; the first occurrence of each kind is kept.
+  if (entry.answerPaths !== undefined) row.answered ??= entry;
+  else row.question ??= entry;
+  rows.set(entry.id, row);
+}
+
+function extractLinkTargets(value: string): string[] {
+  return unique(
+    [...value.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)]
+      .map((match) => match[1])
+      .filter((target) => !/^[a-z]+:/i.test(target) && !target.startsWith("#")),
+  );
+}
+
+function splitTableRow(line: string): string[] {
+  const cells = line.trim().split("|");
+  if (!cells[0]?.trim()) cells.shift();
+  if (!cells.at(-1)?.trim()) cells.pop();
+  return cells.map((cell) => cell.trim());
+}
+
+function isTableSeparator(line: string): boolean {
+  return /^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(line);
+}
+
+function makeCatalogId(sourcePath: string, questionId: string): string {
+  const area = inferArea(sourcePath, []);
+  return `aiml:problem:${area}:${questionId.toLowerCase()}`;
 }
 
 export function extractSections(
@@ -222,6 +353,7 @@ export function extractSections(
 function addProblem(
   output: Problem[],
   input: {
+    id?: string;
     title: string;
     prompt: string;
     sourcePath: string;
@@ -232,6 +364,7 @@ function addProblem(
     difficulty?: Difficulty;
     tags?: string[];
     companies?: string[];
+    answerPaths?: string[];
   },
 ): void {
   const title = input.title.trim();
@@ -239,7 +372,7 @@ function addProblem(
   const area = inferArea(input.sourcePath, input.headingContext.concat(title));
   const combined = `${title} ${input.prompt}`;
   output.push({
-    id: makeId("problem", area, input.sourcePath, `${input.sourceHeading}:${title}`),
+    id: input.id ?? makeId("problem", area, input.sourcePath, `${input.sourceHeading}:${title}`),
     title,
     prompt: input.prompt || title,
     area,
@@ -252,7 +385,20 @@ function addProblem(
     sourceLine: input.sourceLine,
     sourceHeading: input.sourceHeading,
     sourceCommit: input.sourceCommit,
+    ...(input.answerPaths?.length
+      ? { answerPaths: input.answerPaths.map((target) => resolveSourceLink(input.sourcePath, target)) }
+      : {}),
   });
+}
+
+function resolveSourceLink(sourcePath: string, target: string): string {
+  const segments = sourcePath.split("/").slice(0, -1);
+  for (const part of target.split("#")[0].split("/")) {
+    if (!part || part === ".") continue;
+    if (part === "..") segments.pop();
+    else segments.push(part);
+  }
+  return segments.join("/");
 }
 
 function shouldTreatNumberedItemAsProblem(
@@ -269,7 +415,7 @@ function shouldTreatNumberedItemAsProblem(
 
 function isQuestionListContext(context: string[]): boolean {
   return context.some((heading) =>
-    /(?:sample questions|common questions|system design sample questions)/i.test(heading),
+    /(?:sample questions|common questions|common interview questions|system design sample questions)/i.test(heading),
   );
 }
 
@@ -287,6 +433,7 @@ function inferArea(sourcePath: string, context: string[]): Area {
   const joined = context.join(" ").toLowerCase();
   if (sourcePath.includes("pytorch-ml-coding")) return "pytorch";
   if (sourcePath.includes("MLC/")) return "ml-coding";
+  if (sourcePath.includes("genai/") || /(?:^|\/)genai[^/]*\.md$/.test(sourcePath)) return "genai";
   if (sourcePath.includes("MLSD/")) return "system-design";
   if (sourcePath.endsWith("behavior.md")) return "behavioral";
   if (sourcePath.endsWith("lc-coding.md")) return "general-coding";
