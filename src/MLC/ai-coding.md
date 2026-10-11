@@ -1,4 +1,4 @@
-# <a name="ai-coding"></a><a name="ml-coding"></a> 2. AI Coding :robot:
+# <a name="ai-coding"></a><a name="ml-coding"></a> AI Coding :robot:
 
 AI coding interviews now span language-model internals, generative-AI building blocks, agent control loops, and a smaller set of classic machine-learning implementations. This chapter keeps those skills in one evidence-vetted catalog.
 
@@ -19,8 +19,12 @@ The chapter has three parts:
 Run the Python answer tests from the repository root:
 
 ```bash
-uv run --with numpy python -m unittest discover -s src/MLC/tests -p "test_*.py"
+uv run --with numpy --with torch python -m unittest discover -s src/MLC/tests -p "test_*.py"
 ```
+
+Without `--with torch`, the PyTorch answer tests are skipped and the NumPy answers still run.
+
+Before coding an LLM or post-training question, read the matching [topic page](../genai/llm-fundamentals.md#deep-dive-topic-pages). Each one explains the algorithm and lists what you should be able to write.
 
 Difficulty colors: ![Easy](./assets/difficulty-easy.svg) ![Medium](./assets/difficulty-medium.svg) ![Hard](./assets/difficulty-hard.svg)
 
@@ -54,6 +58,13 @@ These questions cover tokenization, attention, batching, decoding, and inference
 | AIC-LLM-006 | Temperature, top-k, and top-p sampling | ![Medium](./assets/difficulty-medium.svg) | `llm-decoding`, `probability` | TL | [Python](./problems/language_models/top_k_top_p_sampling.py) |
 | AIC-LLM-007 | Append-only KV cache | ![Medium](./assets/difficulty-medium.svg) | `llm-inference`, `attention` | TL, [DML #376](https://www.deep-ml.com/problems/376) | [Python](./problems/language_models/kv_cache.py) |
 | AIC-LLM-008 | Pad variable-length token batches | ![Medium](./assets/difficulty-medium.svg) | `batching`, `masking`, `pytorch` | TL/PyTorch pattern | [Python](./problems/language_models/padded_batches.py) |
+| AIC-LLM-009 | Multi-head attention | ![Hard](./assets/difficulty-hard.svg) | `attention`, `modern-architectures`, `pytorch` | TL, IR-Attention | [PyTorch](./problems/language_models/multi_head_attention.py) |
+| AIC-LLM-010 | Grouped-query attention | ![Hard](./assets/difficulty-hard.svg) | `attention`, `llm-inference`, `pytorch` | TL | [PyTorch](./problems/language_models/grouped_query_attention.py) |
+| AIC-LLM-011 | RMS normalization | ![Medium](./assets/difficulty-medium.svg) | `normalization`, `llm-foundations`, `pytorch` | TL | [PyTorch](./problems/language_models/rms_norm.py) |
+| AIC-LLM-012 | Rotary positional embeddings (RoPE) | ![Hard](./assets/difficulty-hard.svg) | `position`, `modern-architectures`, `pytorch` | TL | [PyTorch](./problems/language_models/rotary_embedding.py) |
+| AIC-LLM-013 | Beam search with length normalization | ![Hard](./assets/difficulty-hard.svg) | `llm-decoding`, `search`, `pytorch` | TL | [PyTorch](./problems/language_models/beam_search.py) |
+| AIC-LLM-015 | Speculative decoding acceptance step | ![Hard](./assets/difficulty-hard.svg) | `llm-inference`, `decoding`, `pytorch` | TL | [PyTorch](./problems/language_models/speculative_decoding.py) |
+| AIC-LLM-020 | Mini decoder-only transformer LM | ![Hard](./assets/difficulty-hard.svg) | `llm-foundations`, `pytorch` | TL | [PyTorch](./problems/language_models/mini_transformer_lm.py) |
 
 ### Generative AI
 
@@ -66,6 +77,9 @@ These questions focus on adaptation, alignment, retrieval, multimodal learning, 
 | AIC-GEN-003 | Exact cosine top-k retrieval for RAG | ![Medium](./assets/difficulty-medium.svg) | `retrieval`, `embeddings`, `ranking` | TL retrieval pattern | [Python](./problems/genai/rag_retrieval.py) |
 | AIC-GEN-004 | Direct Preference Optimization loss | ![Hard](./assets/difficulty-hard.svg) | `alignment-training`, `preference-learning` | TL | [Python](./problems/genai/dpo_loss.py) |
 | AIC-GEN-005 | Classifier-free guidance combination | ![Easy](./assets/difficulty-easy.svg) | `modern-architectures`, `diffusion` | TL, [DML #397](https://www.deep-ml.com/problems/397) | [Python](./problems/genai/classifier_free_guidance.py) |
+| AIC-GEN-009 | PPO clipped objective for RLHF | ![Hard](./assets/difficulty-hard.svg) | `alignment-training`, `preference-learning`, `pytorch` | TL | [PyTorch](./problems/genai/ppo_clip_loss.py) |
+| AIC-GEN-010 | GRPO group-relative advantages and loss | ![Hard](./assets/difficulty-hard.svg) | `alignment-training`, `preference-learning`, `pytorch` | TL | [PyTorch](./problems/genai/grpo_advantages.py) |
+| AIC-GEN-011 | SFT batch with response-only loss masking | ![Medium](./assets/difficulty-medium.svg) | `alignment-training`, `masking`, `pytorch` | TL pattern | [PyTorch](./problems/genai/sft_masked_loss.py) |
 
 ### Agentic AI
 
@@ -137,6 +151,13 @@ This bank contains questions only. The IDs above stay stable here; new questions
 | AIC-LLM-018 | Add gradient checkpointing and verify gradient parity. | Hard | `alignment-training`, `memory` | TL |
 | AIC-LLM-019 | Estimate model, KV-cache, and activation memory for inference. | Medium | `llm-inference`, `gpu-systems` | TL/DML pattern |
 | AIC-LLM-020 | Implement a small transformer language-model forward pass. | Hard | `llm-foundations`, `pytorch` | TL |
+| AIC-LLM-021 | Implement tiled attention with an online softmax, as in FlashAttention. | Hard | `attention`, `gpu-systems` | TL |
+| AIC-LLM-022 | Implement ring attention by passing KV blocks between devices. | Hard | `attention`, `gpu-systems`, `distributed` | TL |
+| AIC-LLM-023 | Write a fused row-wise softmax kernel in Triton and benchmark it. | Hard | `gpu-systems`, `performance` | TL |
+| AIC-LLM-024 | Implement a selective state-space (Mamba-style) scan. | Hard | `modern-architectures`, `sequence-models` | TL |
+| AIC-LLM-025 | Build a minimal inference engine with prefill, decode, and a KV cache. | Hard | `llm-inference`, `systems` | TL |
+| AIC-LLM-026 | Extract sentence embeddings from a decoder LLM and compare pooling strategies. | Medium | `embeddings`, `retrieval`, `pytorch` | TL |
+| AIC-LLM-027 | Implement 2D positional embeddings for image patches. | Medium | `position`, `vision`, `modern-architectures` | TL |
 
 ### Generative AI
 
@@ -261,6 +282,7 @@ This bank contains questions only. The IDs above stay stable here; new questions
 | AIC-ENG-058 | Implement a small inference service with versioned preprocessing and bounded batching. | Hard | `deployment`, `llm-inference`, `reliability` | DML/TL systems pattern |
 | AIC-ENG-059 | Implement a custom C++ or CUDA operation and test device/dtype/stride cases. | Hard | `pytorch`, `gpu-systems`, `autograd` | TL |
 | AIC-ENG-060 | Refactor a monolithic training script into testable data, model, loop, metric, and checkpoint modules. | Medium | `pytorch`, `software-engineering`, `testing` | IR-PyTorch pattern |
+| AIC-ENG-061 | Shard training with FSDP and estimate per-GPU memory for parameters, gradients, and optimizer state. | Hard | `pytorch`, `distributed`, `gpu-systems` | TL |
 
 ## 3. PyTorch-specific example Q&A
 
