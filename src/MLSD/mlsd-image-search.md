@@ -119,14 +119,20 @@
   * keep the table updated for new images 
   * increases memory usage -> use optimization (vector / product quantization)
 
-### 8. Online Testing and Deployment  
-* A/B Test 
-* Deployment and release 
+### 8. Online Testing and Deployment
+* Validate offline first, then run shadow traffic to compare predictions with the current system without affecting users.
+* Run an A/B test with a pre-registered primary metric and guardrail metrics, and ramp traffic gradually (for example, 1% → 10% → 50%).
+* Keep the previous model deployable for instant rollback.
+* Primary metric: engagement with search results (for example, saves or clicks per query). Guardrail: query latency.
 
-### 9. Scaling, Monitoring, and Updates 
-* Scaling (SW and ML systems)
-* Monitoring 
-* Updates 
+### 9. Scaling, Monitoring, and Updates
+* Shard the ANN index across machines and replicate shards for query throughput.
+* Embedding new images is a streaming job. Re-embedding the whole corpus after a model update is expensive, so plan for a backfill and a short period of dual indexes.
+* Monitor recall@k against exact search on a sampled set, query latency, and index freshness.
+* Retrain the embedding model periodically on new engagement data.
 
-### 10. Other points: 
+### 10. Other points
+* Text queries over images can reuse the same index with a joint text–image model such as CLIP.
+* Deduplicate near-identical images before indexing and in the results.
+* Filter unsafe or private images at indexing time as well as at re-ranking time.
 

@@ -124,7 +124,14 @@
 * Ranking 
   * compute scores for <usr, event> pairs, and sort 
 
-## 8. Online Testing and Deployment  
-Standard approaches as before.  
+## 8. Online Testing and Deployment
+* Validate offline first, then run shadow traffic to compare predictions with the current system without affecting users.
+* Run an A/B test with a pre-registered primary metric and guardrail metrics, and ramp traffic gradually (for example, 1% → 10% → 50%).
+* Keep the previous model deployable for instant rollback.
+* Primary metric: ticket purchases (or registrations) per user. Guardrails: event diversity and organizer coverage, so popular events do not crowd out new ones.
 
 ## 9. Scaling
+* Events are short-lived and location-bound, so precompute candidate sets per city and time window and refresh them frequently.
+* Compute static features (event category, organizer history) in batch, and dynamic features (remaining tickets, friends attending, distance) in streaming or at request time.
+* Cold start: new events lack interaction history, so rely on content features and add exploration traffic. New users get popularity and location-based defaults.
+* Retrain often (daily or continuously) because the event catalog turns over quickly.

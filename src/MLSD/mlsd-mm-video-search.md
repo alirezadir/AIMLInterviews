@@ -90,6 +90,14 @@ Components:
 - Re-ranking 
   - business level logic and policies 
 
-### 8. Online Testing and Deployment  
+### 8. Online Testing and Deployment
+* Validate offline first, then run shadow traffic to compare predictions with the current system without affecting users.
+* Run an A/B test with a pre-registered primary metric and guardrail metrics, and ramp traffic gradually (for example, 1% → 10% → 50%).
+* Keep the previous model deployable for instant rollback.
+* Primary metric: successful searches (a click followed by meaningful watch time). Guardrails: latency and the rate of zero-result queries.
 
 ### 9. Scaling, Monitoring, and Updates
+* Video encoding is expensive, so encode new uploads asynchronously and sample frames rather than encoding every frame.
+* Shard and replicate both the vector index and the text index, and run the two retrievals in parallel before fusion.
+* Monitor index freshness, retrieval recall on a labeled query set, and fusion weights by query type.
+* Retrain the text–video encoder as new query–click pairs accumulate.

@@ -203,32 +203,31 @@
   - contrastive learning (similar to visual search system).  -->
 
 ### 7. Prediction Service
-<!-- - Visual search from text query 
-  - text -> preprocess -> encoder -> embedding 
-  - videos are indexed by their encoded embeddings 
-  - search: using approximate nearest neighbor search (ANN)
-- Textual search
-  - using Elasticsearch (full text / fuzzy search)
-- Fusion  
-  - re-rank based on weighted sum of rel scores 
-  - re-rank using a model 
-- Re-ranking 
-  - business level logic and policies  -->
-- Re-ranking 
-  - business level logic and policies  -->
-    - filtering inappropriate items 
-    - diversity (exploration/exploitation)
-    - etc 
-  - Two ways: 
-    - rule based filters and aggregators 
-    - ML model 
-      - Binary Classification (P(inappropriate))
-      - Data sources: human raters, user feedback (report, review)
-      - Features: same as product features in ranker
-      - Models: LR, MART, or DNN (depending on data size, capacity, experiments)
-      - More details on harmful content classification 
+- Retrieval: run lexical search (for example, BM25 in Elasticsearch) and embedding search in parallel, then merge the candidates.
+- Ranking: score the merged candidates with the ranking model and sort.
+- Re-ranking: apply business logic and policies.
+    - Filter inappropriate items.
+    - Promote diversity and some exploration.
+  - There are two ways to implement it:
+    - Rule-based filters and aggregators.
+    - An ML model:
+      - Binary classification of P(inappropriate).
+      - Data sources: human raters and user feedback (reports, reviews).
+      - Features: the same product features the ranker uses.
+      - Models: LR, MART, or a DNN, depending on data size, capacity, and experiments.
+      - See the [harmful content detection](./mlsd-harmful-content.md) design for details.
 
-### 8. Online Testing and Deployment  
+### 8. Online Testing and Deployment
+* Validate offline first, then run shadow traffic to compare predictions with the current system without affecting users.
+* Run an A/B test with a pre-registered primary metric and guardrail metrics, and ramp traffic gradually (for example, 1% → 10% → 50%).
+* Keep the previous model deployable for instant rollback.
+* Primary metrics: query success rate (a click with long dwell time) and reformulation rate. Guardrail: p99 latency.
+
 ### 9. Scaling, Monitoring, and Updates
-### 10. Other talking points 
-* Positional bias 
+* Shard the inverted and vector indexes by document and replicate them for query throughput. Cache results for popular queries.
+* Keep heavy ranking models off the critical path when possible by limiting them to the top few hundred candidates.
+* Monitor nDCG on a human-rated query set, click metrics by query segment, and index freshness.
+* Retrain the ranker regularly on fresh click logs, correcting for position bias.
+
+### 10. Other talking points
+* Position bias: users click higher results more, regardless of relevance. Correct for it with randomized top results or a position feature that is fixed at serving time. 
