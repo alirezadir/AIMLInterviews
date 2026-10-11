@@ -33,7 +33,7 @@ The following components are the most commonly used interview modules for techni
 | Chapter | Content |
 | --- | --- |
 | Chapter 1 | [DSA Coding](src/lc-coding.md) (LeetCode style) |
-| Chapter 2 | [ML Coding](src/MLC/ml-coding.md) |
+| Chapter 2 | [AI Coding](src/MLC/ai-coding.md) |
 | Chapter 3 | [ML Breadth (classic ML, Gen AI, Agentic AI)](src/ml-fundamental.md) |
 | Chapter 4 | [System Design](src/MLSD/ml-system-design.md) (classic ML, Gen AI, Agentic AI) |
 | Chapter 5 | [Behavioral & Leadership](src/behavioral/behavior.md) |
