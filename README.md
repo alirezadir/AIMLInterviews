@@ -8,7 +8,7 @@ English | [简体中文](README-CN.md) | [فارسی](README-FA.md)
 
 ## News
 
-:newspaper: This repository is now **AIMLInterviews**, updated for 2026 with expanded LLM, multimodal AI, post-training, and GenAI system-design content.
+:newspaper: This repository is now **AIMLInterviews**. It has been reorganized around AI engineering roles: LLM and agent coding comes first, GenAI fundamentals come with deep-dive topic pages, and system design is AI-first. Classic ML content now lives in a separate track.
 
 ### AIMLInterviews 1:1 Coaching & Mock Interviews
 
@@ -20,32 +20,46 @@ Learn more: [https://aimlinterviews.io](https://aimlinterviews.io)
 
 ---
 
-# AI / Machine Learning Interviews :robot: 
+# AI / Machine Learning Interviews :robot:
 
-This repo aims to serve as a guide to prepare for **AI and ML Technical interviews** for relevant roles at big tech companies (in particular FAANG). It has compiled based on the author's personal experience and notes from his own interview preparation, when he received 5 simultaneous offers from Meta (ML Specialist), Google (ML Engineer), Amazon (Applied Scientist), Apple (Applied Scientist), and Roku (ML Engineer) in 2020, and repeated offers from Amazon and Apple in 2025 (AI Tech Lead).
+This repo is a guide to preparing for **AI engineering and ML technical interviews** at big tech companies, frontier AI labs, and AI startups. It focuses on modern AI: LLMs, generative AI, and agentic systems. Classic ML is kept as a separate, shorter track for roles that still emphasize it.
 
-> **Remember:** Interviewing is a skill and the more skillful you are, the better the results will be.
+The guide is based on the author's own interview preparation and experience. In 2020 he received five simultaneous offers from Meta (ML Specialist), Google (ML Engineer), Amazon (Applied Scientist), Apple (Applied Scientist), and Roku (ML Engineer). In 2025 he received repeat offers from Amazon and Apple (AI Tech Lead).
 
-The following components are the most commonly used interview modules for technical ML roles at different companies. We will go through them one by one and share how one can prepare:
+> **Remember:** Interviewing is a skill, and the more skillful you are, the better the results will be.
 
-<center>
+## Interview modules
 
-| Chapter | Content |
+Most AI engineering loops combine the modules below. Work through them in order, and skip the ones your target roles do not use.
+
+| # | Module | What it covers |
+| --- | --- | --- |
+| 1 | [AI Coding](src/MLC/ai-coding.md) | Implement LLM, GenAI, and agentic building blocks in Python and PyTorch: attention, RoPE, KV cache, sampling, LoRA, DPO, PPO/GRPO, and agent loops. Includes tested answers and a TorchLeet-aligned question bank. |
+| 2 | [GenAI, LLM, and Agentic AI Fundamentals](src/genai/llm-fundamentals.md) | Breadth knowledge: transformers, post-training, inference, RAG, agents, evaluation, and multimodal models, with [deep-dive topic pages](src/genai/llm-fundamentals.md#deep-dive-topic-pages) on SFT, LoRA, DPO, GRPO, KV cache, speculative decoding, and more. |
+| 3 | [AI System Design](src/MLSD/ml-system-design.md) | A 12-step framework for designing RAG systems, agents, LLM platforms, and multimodal products, plus practice prompts and a [template](src/MLSD/mlsd-template.md). |
+| 4 | [ML Depth (Project Deep Dive)](src/ml-depth.md) | How to defend your own projects as the interviewer probes deeper, one decision at a time. |
+| 5 | [Behavioral and Leadership](src/behavioral/behavior.md) | STAR stories, leadership signals, and common questions. |
+| 6 | [DSA Coding](src/lc-coding.md) | LeetCode-style algorithms and data structures. |
+
+### Classic ML track
+
+Use these when a role still emphasizes recommendation, ranking, ads, search, or general ML breadth.
+
+| Module | What it covers |
 | --- | --- |
-| Chapter 1 | [DSA Coding](src/lc-coding.md) (LeetCode style) |
-| Chapter 2 | [AI Coding](src/MLC/ai-coding.md) |
-| Chapter 3 | [ML Breadth (classic ML, Gen AI, Agentic AI)](src/ml-fundamental.md) |
-| Chapter 4 | [System Design](src/MLSD/ml-system-design.md) (classic ML, Gen AI, Agentic AI) |
-| Chapter 5 | [Behavioral & Leadership](src/behavioral/behavior.md) |
-| Resources | [GenAI Learning Resources](src/genai-resources.md) |
-| Resources | [Agentic AI Systems](https://github.com/alirezadir/Agentic-AI-Systems.git) |
-| AI Tutor | [AIMLInterviews MCP Server](MCP/README.md) |
+| [Classic ML Fundamentals](src/ml-fundamental.md) | Supervised and unsupervised learning, evaluation, deep learning basics, and statistics. |
+| [Classic ML System Design](src/MLSD/classic-ml-system-design.md) | Case studies for recommendation, feed ranking, ads, search, and perception. |
+| [Classic ML coding questions](src/MLC/ai-coding.md#classic-ml--less-frequent) | Regression, trees, k-means, metrics, and preprocessing implementations. |
 
-</center>
+### Resources
+
+- [GenAI Learning Resources](src/genai-resources.md): courses and repositories for LLMs, RAG, and agents.
+- [Agentic AI Systems](https://github.com/alirezadir/Agentic-AI-Systems): a companion repo on agent design, implementation, and interview prep.
+- [AIMLInterviews MCP Server](MCP/README.md): an AI tutor that works over this curriculum.
 
 ## AI Tutor with MCP
 
-Turn any MCP-compatible AI assistant into an AI/ML interview coach with `aimlinterviews-mcp`. It discovers curriculum problems, offers progressive hints, builds learning and company preparation plans, and reviews answers using a no-spoilers teaching style.
+Turn any MCP-compatible AI assistant into an AI/ML interview coach with `aimlinterviews-mcp`. It finds curriculum problems, offers progressive hints, builds learning and company preparation plans, and reviews answers in a no-spoilers teaching style.
 
 ```bash
 claude mcp add aimlinterviews -- npx -y aimlinterviews-mcp
@@ -55,12 +69,11 @@ codex mcp add aimlinterviews -- npx -y aimlinterviews-mcp
 
 Clone this repository first, then run the command from the clone or set `AIMLINTERVIEWS_ROOT`. See the [MCP server guide](MCP/README.md) for configuration, tools, and development instructions.
 
-**Notes:**
-* AI and ML interviews at different companies do not follow a unique structure. However, I found the components very similar across FAANG companies. Startup interviews are often tailored to their own use cases and problems at hand, while larger companies tend to follow a more consistent structure.
+## Notes
 
-* The guide here is mostly focused on *AI / ML Engineering, Applied Science, Tech Lead* roles at big companies. Although relevant roles such as "Data Science" or "Research scientist" have different structures in interviews, some of the modules reviewed here can be still useful. 
+- Interview loops differ across companies, but the modules above are similar across big tech companies. Startups and AI labs often tailor rounds to their own products, and many now add an AI coding or agent-building round.
+- The guide focuses on AI/ML engineering, applied science, and tech lead roles. Research scientist and data science loops differ, but several modules still apply.
 
+## Contribution
 
-# Contribution
-* Feedback and contribution are very welcome :blush: 
-**If you'd like to contribute**, please make a pull request with your suggested changes). 
+Feedback and contributions are very welcome :blush:. To contribute, open a pull request with your suggested changes.

@@ -1,6 +1,6 @@
 # PyTorch-specific AI Coding: Example Questions and Answers
 
-[Back to Chapter 2: AI Coding](./ai-coding.md)
+[Back to AI Coding](./ai-coding.md)
 
 This page is the framework-specific worked example for the main AI Coding chapter. It retains one timed PyTorch mock interview with complete reference responses. The broader questions-only catalog now lives in the [AI Coding full question bank](./ai-coding.md#2-full-question-bank), so this page does not maintain a competing bank.
 

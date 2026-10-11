@@ -1,10 +1,14 @@
 <a name="ml-sys"></a>
 
-# Modern AI/ML System Design Interview Guide
+# AI System Design Interview Guide (GenAI, Agentic AI, and ML)
 
 AI/ML system-design interviews now span more than classical prediction systems. A prompt may require a recommender, an LLM application, retrieval-augmented generation (RAG), a multimodal pipeline, an autonomous agent, or a platform that serves several of these workloads. The interview is not a vocabulary test. It tests whether you can turn an ambiguous product goal into a measurable, safe, reliable, and economical production system.
 
-This is the canonical AIMLInterviews system-design guide. Use the same core framework for every prompt, then take the branch that matches the system.
+This is the canonical AIMLInterviews system-design guide. It puts GenAI and agentic systems first, because that is where most AI engineering loops now focus. Use the same core framework for every prompt, then take the branch that matches the system.
+
+- **GenAI and agentic designs:** this page, plus the [Agentic AI Systems repository](https://github.com/alirezadir/Agentic-AI-Systems) for deeper case studies.
+- **Classic ML designs** (recommendation, ranking, ads, search): [Classic ML System Design](./classic-ml-system-design.md).
+- **Model-level concepts** behind these designs: [GenAI, LLM, and Agentic AI Fundamentals](../genai/llm-fundamentals.md).
 
 ---
 
@@ -111,28 +115,6 @@ Set thresholds by risk and slice metrics by language, geography, device, user co
 
 Start with one clean request path and add complexity only when a requirement forces it.
 
-### Predictive or ranking system
-
-```text
-events → validation → labels/features → training → registry
-   └──────────────────────────────→ online features
-request → candidate generation → scoring/ranking → policy → response
-response/outcome → logging → evaluation, monitoring, and retraining
-```
-
-Separate candidate generation from ranking when the corpus is large. Identify which features are batch, streaming, or request-time; how point-in-time correctness is maintained; and how training-serving skew is prevented.
-
-### RAG or knowledge assistant
-
-```text
-sources → parse/chunk → enrich → embed/index → governed indexes
-query → auth → rewrite → hybrid retrieve → rerank → context assembly
-      → model generation → citation/grounding checks → response
-traces + feedback → evaluation → content/index/prompt/model updates
-```
-
-Enforce document permissions during retrieval, not after generation. Treat chunking, metadata, freshness, deletion, and provenance as core design choices.
-
 ### Agentic system
 
 ```text
@@ -146,6 +128,17 @@ request → auth/policy → orchestrator → model proposes next step
 
 The runtime owns loop limits, budgets, retries, idempotency, permissions, and durable state. The prompt should not be the only control plane. Keep tool credentials scoped and short-lived; treat tool output as untrusted input.
 
+### RAG or knowledge assistant
+
+```text
+sources → parse/chunk → enrich → embed/index → governed indexes
+query → auth → rewrite → hybrid retrieve → rerank → context assembly
+      → model generation → citation/grounding checks → response
+traces + feedback → evaluation → content/index/prompt/model updates
+```
+
+Enforce document permissions during retrieval, not after generation. Treat chunking, metadata, freshness, deletion, and provenance as core design choices.
+
 ### Multimodal system
 
 ```text
@@ -157,15 +150,20 @@ text/image/audio/video → modality validation and preprocessing
 
 Discuss temporal sampling, synchronization, OCR/ASR errors, large-object storage, embedding indexes, and modality-specific safety.
 
+### Predictive or ranking system
+
+```text
+events → validation → labels/features → training → registry
+   └──────────────────────────────→ online features
+request → candidate generation → scoring/ranking → policy → response
+response/outcome → logging → evaluation, monitoring, and retraining
+```
+
+Separate candidate generation from ranking when the corpus is large. Identify which features are batch, streaming, or request-time; how point-in-time correctness is maintained; and how training-serving skew is prevented.
+
 ---
 
 ## 6. Data, context, retrieval, and memory
-
-### Predictive ML data
-
-Explain sources, schema, label definition, sampling, leakage controls, missing values, deduplication, bias, and the train/validation/test split. For temporal systems, split by time. For user-item systems, consider entity leakage. Log the decision context so future labels can be interpreted correctly.
-
-Start with a non-ML or simple-model baseline. It provides a sanity check, a fallback, and evidence that added complexity earns its operational cost.
 
 ### RAG data
 
@@ -191,15 +189,15 @@ Separate:
 
 Define write criteria, provenance, retention, conflict resolution, relevance ranking, user visibility, deletion, and defenses against memory poisoning. More memory is not automatically better: it increases privacy risk, context cost, and the chance of injecting stale or irrelevant information.
 
+### Predictive ML data
+
+Explain sources, schema, label definition, sampling, leakage controls, missing values, deduplication, bias, and the train/validation/test split. For temporal systems, split by time. For user-item systems, consider entity leakage. Log the decision context so future labels can be interpreted correctly.
+
+Start with a non-ML or simple-model baseline. It provides a sanity check, a fallback, and evidence that added complexity earns its operational cost.
+
 ---
 
 ## 7. Models, adaptation, tools, and orchestration
-
-### Classical/deep models
-
-Choose the objective and baseline before the architecture. Explain why the loss matches the product decision, how imbalance and selection bias are handled, how probabilities are calibrated, and how offline gains map to online value.
-
-For retrieval/ranking, discuss candidate generation, negative sampling, embeddings, approximate nearest-neighbor search, multi-stage ranking, and exploration. For forecasting or anomaly detection, discuss temporal leakage, seasonality, delayed labels, and thresholding.
 
 ### Foundation models
 
@@ -221,19 +219,17 @@ Choose an orchestration pattern deliberately:
 
 Define completion, maximum steps, wall-clock and token budgets, loop detection, checkpointing, cancellation, and human escalation.
 
+### Classical/deep models
+
+Choose the objective and baseline before the architecture. Explain why the loss matches the product decision, how imbalance and selection bias are handled, how probabilities are calibrated, and how offline gains map to online value.
+
+For retrieval/ranking, discuss candidate generation, negative sampling, embeddings, approximate nearest-neighbor search, multi-stage ranking, and exploration. For forecasting or anomaly detection, discuss temporal leakage, seasonality, delayed labels, and thresholding.
+
 ---
 
 ## 8. Evaluation and experimentation
 
 Evaluation should mirror real usage and release risk.
-
-### Predictive systems
-
-- use representative, time-aware test sets and segment analysis;
-- compare with simple and current-production baselines;
-- test calibration, robustness, fairness, and sensitivity to shift;
-- run ablations to prove which data and components cause the gain;
-- validate online with A/B tests, guardrails, and power calculations.
 
 ### RAG and generative systems
 
@@ -262,6 +258,14 @@ A correct final answer is insufficient. Evaluate the trajectory:
 Build scenario suites from production traces, red-team cases, past incidents, and counterfactual variations. Freeze a regression set and require all prompt, model, retrieval, tool, and policy changes to pass it.
 
 Online rollout should progress through replay, shadow mode, internal users, small canaries, and controlled expansion. Keep an immediate rollback path.
+
+### Predictive systems
+
+- use representative, time-aware test sets and segment analysis;
+- compare with simple and current-production baselines;
+- test calibration, robustness, fairness, and sensitivity to shift;
+- run ablations to prove which data and components cause the gain;
+- validate online with A/B tests, guardrails, and power calculations.
 
 ---
 
@@ -353,29 +357,6 @@ Narrate priorities. If the interviewer redirects you, treat that as signal, not 
 
 ## 14. Practice prompts
 
-### Classical ML, retrieval, and ranking
-
-- [Video or movie recommendation](./mlsd-video-recom.md)
-- [People-you-may-know recommendation](./mlsd-pymk.md)
-- [Event recommendation](./mlsd-event-recom.md)
-- [Game recommendation](./mlsd-game-recom.md)
-- [Newsfeed ranking](./mlsd-newsfeed.md)
-- [Ads click prediction and ranking](./mlsd-ads-ranking.md)
-- [Text and semantic search](./mlsd-search.md)
-- [Image search](./mlsd-image-search.md)
-- [Autonomous-vehicle perception](./mlsd-av.md)
-- [Multimodal harmful-content detection](./mlsd-harmful-content.md)
-
-### Generative AI and RAG
-
-- Design a multi-turn assistant for ten million daily users.
-- Design an access-controlled enterprise knowledge assistant with citations.
-- Design a model gateway that routes among hosted and self-hosted models.
-- Design a large-scale LLM inference platform with streaming and tenant SLOs.
-- Design a system that evaluates and safely releases prompt/model changes.
-- Design a real-time multimodal search experience for a video corpus.
-- [Multimodal video search](./mlsd-mm-video-search.md)
-
 ### Agentic AI
 
 - Design a support agent that can answer, troubleshoot, take bounded actions, and hand off to a human.
@@ -386,12 +367,26 @@ Narrate priorities. If the interviewer redirects you, treat that as signal, not 
 - Design a real-time agentic bidding system operating at very high throughput.
 - Design recovery when a tool times out or returns a partial result.
 
+### Generative AI and RAG
+
+- Design a multi-turn assistant for ten million daily users.
+- Design an access-controlled enterprise knowledge assistant with citations.
+- Design a model gateway that routes among hosted and self-hosted models.
+- Design a large-scale LLM inference platform with streaming and tenant SLOs.
+- Design a system that evaluates and safely releases prompt and model changes.
+- Design a pipeline that fine-tunes and continuously evaluates a domain model from user feedback.
+
 ### Multimodal and generative media
 
+- [Multimodal video search](./mlsd-mm-video-search.md)
 - Design image generation with prompt safety, provenance, and abuse controls.
 - Design a video-understanding system for search and moderation.
 - Design a low-latency voice assistant with interruption and human handoff.
 - Design a document-understanding system over text, tables, diagrams, and scans.
+
+### Classic ML, retrieval, and ranking
+
+Worked case studies for recommendation, ranking, search, ads, and perception live in [Classic ML System Design](./classic-ml-system-design.md).
 
 ---
 
@@ -420,8 +415,8 @@ A score below 16/24 indicates structural gaps. A higher score is not enough by i
 
 - Use the [blank system-design template](./mlsd-template.md) to practice under a timer.
 - Review [metrics and evaluation](./mlsd-metrics.md) before designing release gates and experiments.
-- Review [feature engineering](./mlsd-feature-eng.md), [prediction services](./mlsd-prediction.md), and [popular architectures](./mlsd-modeling-popular-archs.md) for classical and deep-learning follow-ups.
-- Review [ML systems at major companies](./ml-companies.md) for production case studies.
 - Use the [Agentic AI Systems repository](https://github.com/alirezadir/Agentic-AI-Systems) for deeper material on LLM, RAG, agent, evaluation, safety, and runtime design.
+- Review the inference topic pages ([KV cache](../genai/topics/kv-cache.md), [continuous batching](../genai/topics/continuous-batching.md), [speculative decoding](../genai/topics/speculative-decoding.md), [quantization](../genai/topics/quantization.md)) before serving deep dives.
+- For classic ML follow-ups, use [Classic ML System Design](./classic-ml-system-design.md) and [ML systems at major companies](./ml-companies.md).
 
 The best preparation is repeated whiteboard practice. Choose a prompt, make assumptions explicit, complete the full framework, then redo the two weakest sections until you can explain both the mechanism and the trade-off clearly.

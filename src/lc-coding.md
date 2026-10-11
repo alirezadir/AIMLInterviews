@@ -25,7 +25,7 @@ For each practice session:
 
 - **Time-box each problem to about 15-20 minutes.** If you are stuck, study the solution, tag the problem for review, and re-attempt it within 48 hours without looking at the answer.
 - **Track your work in a sheet:** problem, pattern, difficulty, status (solved or redo), and time spent. Use the results to identify weak patterns for later review and timed mocks.
-- **Prioritize quality over raw count.** Solving 300 problems with strong pattern recall is more useful than completing 400 that are only half-understood. Pair this practice with [Chapter 2: AI Coding](./MLC/ai-coding.md) so both coding-round formats are covered.
+- **Prioritize quality over raw count.** Solving 300 problems with strong pattern recall is more useful than completing 400 that are only half-understood. Pair this practice with the [AI Coding chapter](./MLC/ai-coding.md) so both coding-round formats are covered.
 
 ## LeetCode problem volume and difficulty
 
