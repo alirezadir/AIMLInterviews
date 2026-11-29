@@ -520,3 +520,4 @@ Once you learn about the basics, I highly recommend checking out different compa
   - [Production Level Deep Learning](https://github.com/alirezadir/Production-Level-Deep-Learning)
   - [Machine Learning Systems Design](https://github.com/chiphuyen/machine-learning-systems-design)
   - [Stanford course on ML system design](https://online.stanford.edu/courses/cs329s-machine-learning-systems-design)
+  - [Machine Learning at Scale](https://www.machinelearningatscale.com/) — Free online books on production ML systems (Recommendation Systems, LLM Inference, RAG, Ads Systems, and Neural Search) + [ML System Design Framework](https://www.machinelearningatscale.com/ml-system-design-framework/)
