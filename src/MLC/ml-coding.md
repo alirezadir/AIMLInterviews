@@ -103,6 +103,7 @@ These questions test the deterministic control plane around a model. The referen
 - [PyTorch ML Coding Problems](./pytorch-ml-coding.md) is the extended framework-specific drill bank. It is supplementary; the four tables above are the canonical question index.
 - [Legacy notebooks](./notebooks/) remain available for visual and exploratory practice. The canonical tables link only the notebooks used as current answers or supplements.
 - [Agentic AI Systems interview prep](https://github.com/alirezadir/Agentic-AI-Systems/tree/main/06_interview_prep) covers the system-design layer that complements the agentic coding exercises here.
+- [LLM Coding Sheet](https://build-ai-from-scratch.vercel.app/problems/) is a free set of 30 from-scratch NumPy problems (BPE, attention, top-p sampling, a KV cache, LoRA) with tests that run in the browser, or locally from [GitHub](https://github.com/omlahore/llm-coding-sheet).
 
 ## Difficulty and company-tag policy
 
