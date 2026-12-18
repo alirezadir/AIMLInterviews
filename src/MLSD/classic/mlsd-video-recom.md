@@ -1,6 +1,6 @@
 # Video Recommendation
 
-[← Back to Classic ML System Design](./classic-ml-system-design.md)
+[← Back to Classic ML System Design](../classic-ml-system-design.md)
 
 > Recommend personalized videos on a video platform's homepage. **Core pattern:** multi-source candidate generation (two-tower retrieval) → multi-task ranking → re-ranking, the standard three-stage recommender funnel.
 

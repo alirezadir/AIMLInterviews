@@ -1,8 +1,8 @@
 # Classic ML Modeling and Retrieval Building Blocks
 
-[← Back to Classic ML System Design](./classic-ml-system-design.md)
+[← Back to Classic ML System Design](../classic-ml-system-design.md)
 
-> Part of the [Classic ML System Design](./classic-ml-system-design.md) track. For transformer, LLM, and diffusion architectures, see [GenAI and LLM Fundamentals](../genai/llm-fundamentals.md).
+> Part of the [Classic ML System Design](../classic-ml-system-design.md) track. For transformer, LLM, and diffusion architectures, see [GenAI and LLM Fundamentals](../../genai/llm-fundamentals.md).
 
 These are the architectures and serving components that recur across recommendation, ranking, search, and perception designs. For each one, know what problem it solves and its main trade-off.
 
@@ -19,7 +19,7 @@ These are the architectures and serving components that recur across recommendat
 
 - **Encoder, decoder, and encoder–decoder models.** Encoders (BERT) produce representations for classification and retrieval. Decoders (GPT) generate text. Encoder–decoders (T5) map input sequences to output sequences.
 - **Contrastive learning.** Pull matching pairs together and push in-batch negatives apart, as in CLIP or SimCLR. This is how most retrieval embeddings are trained.
-- **Knowledge distillation.** Train a small student to match a large teacher's soft predictions. Use it to meet serving latency budgets. See the [distillation topic page](../genai/topics/distillation.md).
+- **Knowledge distillation.** Train a small student to match a large teacher's soft predictions. Use it to meet serving latency budgets. See the [distillation topic page](../../genai/topics/distillation.md).
 
 ## Computer vision: object detection
 

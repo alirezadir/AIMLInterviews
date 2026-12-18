@@ -1,6 +1,6 @@
 # ML Systems at Major Companies
 
-[← Back to Classic ML System Design](./classic-ml-system-design.md)
+[← Back to Classic ML System Design](../classic-ml-system-design.md)
 
 Engineering posts, talks and papers that show how large companies build ranking, recommendation, search and ML platforms. Use them to ground interview answers in real designs. Older entries describe architectures that have since evolved; pair them with the recent work at the top.
 

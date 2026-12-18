@@ -1,6 +1,6 @@
 # Search Ranking (E-commerce Product Search)
 
-[← Back to Classic ML System Design](./classic-ml-system-design.md)
+[← Back to Classic ML System Design](../classic-ml-system-design.md)
 
 > Return the most relevant products for a text query on an e-commerce site. **Core pattern:** query understanding → lexical and embedding retrieval → multi-stage learning to rank → blending and filtering.
 
@@ -95,7 +95,7 @@ query → Query understanding → Candidate generation → Stage-1 ranker → St
 - **Hybrid retrieval is the default.** Lexical plus dense retrieval, with learned sparse models (SPLADE-style) and cross-encoder rerankers on the top results.
 - **LLM query understanding.** LLMs rewrite and expand queries, extract attributes ("red running shoes under $100" → filters), and handle long conversational queries.
 - **LLM relevance labels.** LLM judges, calibrated against human raters, produce graded labels at a scale human rating cannot.
-- **Generative answers.** Many sites add a generated summary or shopping assistant above the results; it is a RAG system over the same retrieval stack. See [AI System Design](./ml-system-design.md).
+- **Generative answers.** Many sites add a generated summary or shopping assistant above the results; it is a RAG system over the same retrieval stack. See [AI System Design](../ml-system-design.md).
 
 ## 10. Follow-up questions
 

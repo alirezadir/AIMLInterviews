@@ -140,7 +140,7 @@
   - با ساده‌ترین راه‌حل ممکن شروع کنید و iterate کنید؛ اصل KISS.
   - گزینه‌های رایج: رگرسیون لجستیک، درخت تصمیم، GBDT/XGBoost، Random Forest، شبکهٔ feedforward، CNN، RNN و Transformer
   - عوامل تصمیم: پیچیدگی task، نوع/حجم/پیچیدگی داده، سرعت آموزش، compute/latency/memory در inference، continual learning و interpretability
-  - [معماری‌های رایج شبکهٔ عصبی](../../../src/MLSD/mlsd-modeling-popular-archs.md)
+  - [معماری‌های رایج شبکهٔ عصبی](../../../src/MLSD/classic/mlsd-modeling-popular-archs.md)
 - مجموعه‌داده
   - sampling غیراحتمالی یا احتمالی، مانند random، stratified، reservoir و importance sampling
   - splitهای train/dev/test و نسبت آن‌ها
@@ -223,27 +223,27 @@
 
 ### سیستم‌های پیشنهاددهنده
 
-- [پیشنهاد ویدئو یا فیلم](../../../src/MLSD/mlsd-video-recom.md) برای Netflix/YouTube
-- [پیشنهاد دوست یا follower](../../../src/MLSD/mlsd-pymk.md) برای Facebook/Twitter/LinkedIn
-- [پیشنهاد event](../../../src/MLSD/mlsd-event-recom.md)، [بازی](../../../src/MLSD/mlsd-game-recom.md)، محصول جایگزین، اجاره یا مکان
+- [پیشنهاد ویدئو یا فیلم](../../../src/MLSD/classic/mlsd-video-recom.md) برای Netflix/YouTube
+- [پیشنهاد دوست یا follower](../../../src/MLSD/classic/mlsd-pymk.md) برای Facebook/Twitter/LinkedIn
+- [پیشنهاد event](../../../src/MLSD/classic/mlsd-event-recom.md)، [بازی](../../../src/MLSD/classic/mlsd-game-recom.md)، محصول جایگزین، اجاره یا مکان
 
 ### جست‌وجو و رتبه‌بندی
 
-- جست‌وجوی document با [query متنی](../../../src/MLSD/mlsd-search.md)، [تصویر/ویدئو](../../../src/MLSD/mlsd-image-search.md) یا [query چندوجهی](../../../src/MLSD/mlsd-mm-video-search.md)
-- [رتبه‌بندی newsfeed](../../../src/MLSD/mlsd-newsfeed.md)
-- serving تبلیغ و [پیش‌بینی click تبلیغ](../../../src/MLSD/mlsd-ads-ranking.md)
+- جست‌وجوی document با [query متنی](../../../src/MLSD/classic/mlsd-search.md)، [تصویر/ویدئو](../../../src/MLSD/classic/mlsd-image-search.md) یا [query چندوجهی](../../../src/MLSD/classic/mlsd-mm-video-search.md)
+- [رتبه‌بندی newsfeed](../../../src/MLSD/classic/mlsd-newsfeed.md)
+- serving تبلیغ و [پیش‌بینی click تبلیغ](../../../src/MLSD/classic/mlsd-ads-ranking.md)
 
 ### NLP، CV و خودرو خودران
 
 - entity linking، typeahead، sentiment، language identification، chatbot و question answering
 - image blurring و OCR
-- خودروی خودران: perception، prediction، planning و [تشخیص عبور عابر](../../../src/MLSD/mlsd-av.md)
+- خودروی خودران: perception، prediction، planning و [تشخیص عبور عابر](../../../src/MLSD/classic/mlsd-av.md)
 - ride matching
 
 ### موارد دیگر
 
 - proximity service، تخمین زمان تحویل غذا و diagnosis پزشکی
-- تشخیص محتوای مضر، spam یا fraud؛ از جمله [تشخیص چندوجهی محتوای مضر](../../../src/MLSD/mlsd-harmful-content.md)
+- تشخیص محتوای مضر، spam یا fraud؛ از جمله [تشخیص چندوجهی محتوای مضر](../../../src/MLSD/classic/mlsd-harmful-content.md)
 
 # <a id="fa-system-design-topics"></a> ۳. موضوع‌های طراحی سیستم ML
 
@@ -301,7 +301,7 @@
 
 # <a id="fa-big-tech-ml"></a> ۴. سیستم ML در شرکت‌های بزرگ فناوری
 
-پس از یادگیری مبانی، وبلاگ‌های مهندسی شرکت‌ها دربارهٔ سیستم‌های ML را مطالعه کنید. تعدادی از این منابع در بخش [ML at Companies](../../../src/MLSD/ml-companies.md) گردآوری شده‌اند.
+پس از یادگیری مبانی، وبلاگ‌های مهندسی شرکت‌ها دربارهٔ سیستم‌های ML را مطالعه کنید. تعدادی از این منابع در بخش [ML at Companies](../../../src/MLSD/classic/ml-companies.md) گردآوری شده‌اند.
 
 # منابع بیشتر
 
