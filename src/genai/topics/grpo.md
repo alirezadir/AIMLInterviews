@@ -1,5 +1,7 @@
 # GRPO and RL with Verifiable Rewards
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > GRPO is a PPO variant that replaces the value model with a baseline computed from a group of sampled answers to the same prompt; interviewers ask about it because it powers reasoning models such as DeepSeek-R1 and is the default algorithm for RL with verifiable rewards.
 
 ## What it is

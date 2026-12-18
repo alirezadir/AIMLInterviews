@@ -1,5 +1,7 @@
 # LoRA and QLoRA
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > LoRA freezes the pretrained weights and trains a small low-rank update instead, and QLoRA does the same on top of a 4-bit base model; interviewers ask about them because they are the default way to fine-tune LLMs on limited hardware.
 
 ## What it is

@@ -1,5 +1,7 @@
 # Transformer Block and Attention
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > The decoder-only Transformer block is the unit every LLM is built from, so interviewers use it to check that you can write attention with correct shapes and masks and that you can reason about its cost.
 
 ## What it is

@@ -1,5 +1,7 @@
 # <a name="genai-fundamentals"></a> GenAI, LLM, and Agentic AI Fundamentals (Breadth)
 
+[← Back to all modules](../../README.md#interview-modules)
+
 LLMs and foundation models are now expected breadth knowledge for AI engineering roles, not a specialty. A breadth round usually moves quickly across many topics, so aim to explain each concept in two or three sentences, name the trade-off, and go one level deeper when asked.
 
 This chapter is organized from the model outward:

@@ -1,5 +1,7 @@
 # Supervised Fine-Tuning (SFT)
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > SFT trains a pretrained LLM on (prompt, response) demonstrations with next-token loss on the response only; interviewers ask about it because almost every post-training pipeline starts here, and the small details (masking, templates, packing) cause most real bugs.
 
 ## What it is

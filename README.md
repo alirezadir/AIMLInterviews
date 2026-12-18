@@ -4,29 +4,15 @@
 
 English | [简体中文](README-CN.md) | [فارسی](README-FA.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Code style: black](https://img.shields.io/badge/code%20style-black-000.svg)](https://github.com/psf/black) [![GitHub stars](https://img.shields.io/github/stars/alirezadir/AIMLInterviews?style=social)](https://github.com/alirezadir/AIMLInterviews/stargazers) [![GitHub forks](https://img.shields.io/github/forks/alirezadir/AIMLInterviews?style=social)](https://github.com/alirezadir/AIMLInterviews/network) [![Last Commit](https://img.shields.io/github/last-commit/alirezadir/AIMLInterviews)](https://github.com/alirezadir/AIMLInterviews/commits/main) [![GitHub issues](https://img.shields.io/github/issues/alirezadir/AIMLInterviews)](https://github.com/alirezadir/AIMLInterviews/issues) [![Contributors](https://img.shields.io/github/contributors/alirezadir/AIMLInterviews)](https://github.com/alirezadir/AIMLInterviews/graphs/contributors) [![Tweet](https://img.shields.io/twitter/url?label=Share%20on%20X&url=https%3A%2F%2Fgithub.com%2Falirezadir%2FAIMLInterviews&style=social)](https://twitter.com/intent/tweet?text=Check%20out%20AIMLInterviews%20by%20%40alirezadira%20%E2%80%94%20A%20guide%20to%20prepare%20for%20AI%2FML%20interviews!&url=https%3A%2F%2Fgithub.com%2Falirezadir%2FAIMLInterviews&hashtags=MachineLearning,MLinterviews,AI)
-
-## News
-
-:newspaper: This repository is now **AIMLInterviews**. It has been reorganized around AI engineering roles: LLM and agent coding comes first, GenAI fundamentals come with deep-dive topic pages, and system design is AI-first. Classic ML content now lives in a separate track.
-
-### AIMLInterviews 1:1 Coaching & Mock Interviews
-
-I now offer **1:1 AI/ML interview coaching & mock interviews** for AI/ML Engineers, Applied AI Scientists, Research Engineers, Research Scientists, AI Strategists, Engineering Managers, and senior AI leaders.
-
-Topics include technical interviews (AI/ML system design, GenAI & Agentic AI fundamentals, ML fundamentals, AI coding, and more), behavioral interviews, and leadership interviews.
-
-Learn more: [https://aimlinterviews.io](https://aimlinterviews.io)
-
----
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/alirezadir/AIMLInterviews?style=social)](https://github.com/alirezadir/AIMLInterviews/stargazers) [![Last Commit](https://img.shields.io/github/last-commit/alirezadir/AIMLInterviews)](https://github.com/alirezadir/AIMLInterviews/commits/main) [![npm: aimlinterviews-mcp](https://img.shields.io/npm/v/aimlinterviews-mcp?label=MCP%20tutor)](https://www.npmjs.com/package/aimlinterviews-mcp)
 
 # AI / Machine Learning Interviews :robot:
 
-This repo is a guide to preparing for **AI engineering and ML technical interviews** at big tech companies, frontier AI labs, and AI startups. It focuses on modern AI: LLMs, generative AI, and agentic systems. Classic ML is kept as a separate, shorter track for roles that still emphasize it.
-
-The guide is based on the author's own interview preparation and experience. In 2020 he received five simultaneous offers from Meta (ML Specialist), Google (ML Engineer), Amazon (Applied Scientist), Apple (Applied Scientist), and Roku (ML Engineer). In 2025 he received repeat offers from Amazon and Apple (AI Tech Lead).
+A guide to preparing for **AI engineering and ML technical interviews** at big tech companies, frontier AI labs, and AI startups. It focuses on modern AI: LLMs, generative AI, and agentic systems. Classic ML is a separate, shorter track for roles that still emphasize it.
 
 > **Remember:** Interviewing is a skill, and the more skillful you are, the better the results will be.
+
+**Which track am I?** Targeting LLM, GenAI, agent, or applied AI roles: use the main modules below. Targeting recommendation, ranking, ads, or search roles: add the [Classic ML track](#classic-ml-track).
 
 ## Interview modules
 
@@ -51,6 +37,16 @@ Use these when a role still emphasizes recommendation, ranking, ads, search, or 
 | [Classic ML System Design](src/MLSD/classic-ml-system-design.md) | Case studies for recommendation, feed ranking, ads, search, and perception. |
 | [Classic ML coding questions](src/MLC/ai-coding.md#classic-ml--less-frequent) | Regression, trees, k-means, metrics, and preprocessing implementations. |
 
+### Start here: study plans
+
+Pick the plan that fits your timeline. Each week mixes coding with one breadth or design topic, so nothing goes cold.
+
+| Plan | Weeks 1–2 | Weeks 3–4 | Weeks 5–8 |
+| --- | --- | --- | --- |
+| **2 weeks** (refresh) | AI Coding answered questions · GenAI sample questions · one AI system design mock · your ML Depth dossier and 8 behavioral stories | — | — |
+| **4 weeks** | AI Coding: LLM and agent tracks · GenAI sections 1–4 with their topic pages | AI System Design framework plus 4 practice prompts · GenAI sections 5–8 · ML Depth · behavioral stories · DSA mixed sets | — |
+| **8 weeks** (career switch) | DSA patterns · AI Coding: LLM track · GenAI sections 1–3 | AI Coding: GenAI and agent tracks · GenAI sections 4–8 · first system design mocks | Full question bank under time limits · 8+ system design mocks · ML Depth drills · behavioral mocks · Classic ML track if your targets need it |
+
 ### Resources
 
 - [GenAI Learning Resources](src/genai-resources.md): courses and repositories for LLMs, RAG, and agents.
@@ -73,6 +69,12 @@ Clone this repository first, then run the command from the clone or set `AIMLINT
 
 - Interview loops differ across companies, but the modules above are similar across big tech companies. Startups and AI labs often tailor rounds to their own products, and many now add an AI coding or agent-building round.
 - The guide focuses on AI/ML engineering, applied science, and tech lead roles. Research scientist and data science loops differ, but several modules still apply.
+
+## About the author
+
+The guide is based on the author's own interview preparation and experience. In 2020 he received five simultaneous offers from Meta (ML Specialist), Google (ML Engineer), Amazon (Applied Scientist), Apple (Applied Scientist), and Roku (ML Engineer). In 2025 he received repeat offers from Amazon and Apple (AI Tech Lead).
+
+**1:1 coaching and mock interviews.** I offer AI/ML interview coaching for AI/ML Engineers, Applied AI Scientists, Research Engineers, Research Scientists, AI Strategists, Engineering Managers, and senior AI leaders. Sessions cover AI/ML system design, GenAI and agentic AI fundamentals, ML fundamentals, AI coding, and behavioral and leadership interviews. Learn more at [aimlinterviews.io](https://aimlinterviews.io).
 
 ## Contribution
 

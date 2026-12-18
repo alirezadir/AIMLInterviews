@@ -1,5 +1,7 @@
 # Behavioral and Leadership Interviews
 
+[← Back to all modules](../../README.md#interview-modules)
+
 Behavioral rounds test how you work: ownership, judgment, collaboration, and how you handle ambiguity and failure. At senior levels they also test leadership: setting direction, influencing without authority, and growing others. Many loops weigh these rounds as heavily as the technical ones.
 
 ## Prepare a story bank

@@ -1,5 +1,7 @@
 # Grouped-Query and Multi-Query Attention (plus MLA)
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > GQA and MQA shrink the KV cache by sharing key and value heads across query heads. Interviewers use them to test whether you understand that LLM decoding is limited by memory bandwidth, and whether you can do the KV-memory arithmetic.
 
 ## What it is

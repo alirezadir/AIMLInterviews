@@ -1,5 +1,7 @@
 # <a name="coding"></a> General Coding Interview (Algorithms and Data Structures) :computer:
 
+[← Back to all modules](../README.md#interview-modules)
+
 ML engineers are expected to have a solid understanding of software engineering fundamentals, particularly algorithms, data structures, complexity analysis, and writing correct, readable code.
 
 Depending on the company and seniority level, an interview loop usually includes one or two general coding rounds. These rounds are similar to software engineering coding interviews. Interviewers typically evaluate whether you can:
