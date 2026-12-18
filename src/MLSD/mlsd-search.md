@@ -230,4 +230,4 @@
 * Retrain the ranker regularly on fresh click logs, correcting for position bias.
 
 ### 10. Other talking points
-* Position bias: users click higher results more, regardless of relevance. Correct for it with randomized top results or a position feature that is fixed at serving time. 
+* Position bias: users click higher results more, regardless of relevance. Correct for it with randomized top results or a position feature that is fixed at serving time.

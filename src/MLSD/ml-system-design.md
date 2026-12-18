@@ -323,17 +323,21 @@ Monitor data quality, feature and label drift, retrieval freshness, model qualit
 
 ---
 
-## 12. How to use 45 minutes
+## 12. How to pace the interview
 
-| Time | Focus |
+![Pacing from interview start to end: clarify, metrics and scale, architecture, two or three deep dives, evaluation and safety, scaling and rollout, then the close. Block widths show the rough share of time.](../imgs/ai-sd-pacing-bar.png)
+
+| Phase | Focus |
 |---|---|
-| 0–5 min | Clarify user, task, scope, risk, and assumptions |
-| 5–10 min | Define metrics, SLOs, counter-metrics, and scale |
-| 10–18 min | Draw the end-to-end architecture and request path |
-| 18–32 min | Deep-dive into two or three highest-risk areas |
-| 32–39 min | Evaluation, experimentation, safety, and failure handling |
-| 39–43 min | Scaling, latency, cost, observability, and rollout |
-| 43–45 min | Summarize trade-offs, risks, and next iteration |
+| 1 | Clarify user, task, scope, risk, and assumptions |
+| 2 | Define metrics, SLOs, counter-metrics, and scale |
+| 3 | Draw the end-to-end architecture and request path |
+| 4 | Deep-dive into two or three highest-risk areas |
+| 5 | Evaluation, experimentation, safety, and failure handling |
+| 6 | Scaling, latency, cost, observability, and rollout |
+| 7 | Summarize trade-offs, risks, and next iteration |
+
+Block widths show the rough share of time; the same split works for 45- and 60-minute rounds.
 
 Narrate priorities. If the interviewer redirects you, treat that as signal, not interruption. At the end, restate the design in one minute:
 
