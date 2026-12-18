@@ -1,6 +1,10 @@
-# Image Search System (Pinterest)
+# Image Search (Visual Search)
 
-### 1. Problem Formulation
+[← Back to Classic ML System Design](./classic-ml-system-design.md)
+
+> Given a query image, return visually similar images, as in Pinterest visual search. **Core pattern:** contrastive representation learning plus approximate nearest-neighbor retrieval.
+
+## 1. Problem Formulation
 * Clarifying questions
     - What is the primary (business) objective of the visual search system?
     - What are the specific use cases and scenarios where it will be applied?
@@ -28,7 +32,7 @@
   * ML I/O: I: a query image, and O: a ranked list of most similar images to the query image 
   * ML category: Ranking problem (rank a collection of items based on their relevance to a query)
 
-### 2. Metrics  
+## 2. Metrics
 * Offline metrics 
   * MRR 
   * Recall@k 
@@ -39,13 +43,13 @@
   * CTR 
   * Time spent on images 
 
-### 3. Architectural Components  
+## 3. Architectural Components
 * High level architecture 
   * Representation learning: 
     * transform input data into representations (embeddings) - similar images are close in their embedding space 
     * use distance between embeddings as a similarity measure between images 
 
-### 4. Data Collection and Preparation
+## 4. Data Collection and Preparation
 * Data Sources
   * User profile
   * Images 
@@ -57,7 +61,7 @@
 * ML Data types
 * Labelling
 
-### 5. Feature Engineering
+## 5. Feature Engineering
 * Feature selection 
   * User profile : User_id, username, age, gender, location (city, country), lang, timezone
   * Image metadata: ID, user ID, tags, upload date, ... 
@@ -69,7 +73,7 @@
   * common feature preprocessing for images: 
     * Resize (e.g. 224x224), Scale (0-1), normalize (mean 0, var 1), color mode (RGB, CMYK) 
 
-### 6. Model Development and Offline Evaluation
+## 6. Model Development and Offline Evaluation
 * Model selection 
   * we choose NN because of 
     * unstructured data (images, text) -> NN good at it 
@@ -96,7 +100,7 @@
 * Model eval and HP tuning 
 * Iterations 
   
-### 7. Prediction Service
+## 7. Prediction Service
 * Prediction pipeline 
 
   * Embedding generation service 
@@ -119,20 +123,32 @@
   * keep the table updated for new images 
   * increases memory usage -> use optimization (vector / product quantization)
 
-### 8. Online Testing and Deployment
+## 8. Online Testing and Deployment
 * Validate offline first, then run shadow traffic to compare predictions with the current system without affecting users.
 * Run an A/B test with a pre-registered primary metric and guardrail metrics, and ramp traffic gradually (for example, 1% → 10% → 50%).
 * Keep the previous model deployable for instant rollback.
 * Primary metric: engagement with search results (for example, saves or clicks per query). Guardrail: query latency.
 
-### 9. Scaling, Monitoring, and Updates
+## 9. Scaling, Monitoring, and Updates
 * Shard the ANN index across machines and replicate shards for query throughput.
 * Embedding new images is a streaming job. Re-embedding the whole corpus after a model update is expensive, so plan for a backfill and a short period of dual indexes.
 * Monitor recall@k against exact search on a sampled set, query latency, and index freshness.
 * Retrain the embedding model periodically on new engagement data.
 
-### 10. Other points
+## 10. Other topics
 * Text queries over images can reuse the same index with a joint text–image model such as CLIP.
 * Deduplicate near-identical images before indexing and in the results.
 * Filter unsafe or private images at indexing time as well as at re-ranking time.
 
+## 11. 2026 update
+
+- **Pretrained vision-language embeddings.** CLIP- and SigLIP-style encoders are the usual starting point; fine-tune them contrastively on your own engagement data.
+- **One index for text and image queries.** A shared image-text embedding space lets the same index serve both "search by photo" and "search by words".
+- **Vector databases as standard infrastructure.** Managed ANN services with filtering and hybrid search replace much custom indexing work.
+
+## 12. Follow-up questions
+
+- How do you build positive pairs for contrastive training when you have no labels?
+- How do you keep the index fresh when millions of images are uploaded each day?
+- How would you combine visual similarity with personalization?
+- How do you filter near-duplicates out of the results?
