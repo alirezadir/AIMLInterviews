@@ -1,5 +1,7 @@
 # Knowledge Distillation
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > Distillation trains a small student model to imitate a larger teacher's output distribution; interviewers ask about it because it is how most small production LLMs and reasoning models are made, and the loss has several easy-to-miss details.
 
 ## What it is

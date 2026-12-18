@@ -1,5 +1,7 @@
 # Positional Encodings (Sinusoidal, Learned, RoPE, ALiBi)
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > Attention has no built-in sense of order, so position must be injected. Interviewers ask about this because RoPE and its context-extension tricks determine how far a model can generalize in sequence length.
 
 ## What it is

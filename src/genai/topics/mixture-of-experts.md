@@ -1,5 +1,7 @@
 # Mixture of Experts (MoE)
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > MoE replaces the dense FFN with many expert FFNs and a router that sends each token to only a few of them. This decouples parameter count from per-token compute. Most frontier and open models (DeepSeek-V3, Qwen3-MoE, Mixtral, gpt-oss, Llama 4) use it, so routing and load balancing are common interview topics.
 
 ## What it is

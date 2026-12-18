@@ -1,5 +1,7 @@
 # Quantization for LLMs
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > Quantization stores weights, activations, or the KV cache in fewer bits to cut memory and speed up inference; interviewers ask about it because it is the first lever for serving cost and it forces you to reason about memory bandwidth, outliers, and accuracy.
 
 ## What it is

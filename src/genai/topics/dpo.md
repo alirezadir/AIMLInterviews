@@ -1,5 +1,7 @@
 # Direct Preference Optimization (DPO)
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > DPO aligns an LLM to preference pairs with a simple classification-style loss, with no reward model and no RL loop; interviewers ask about it because it is the most widely used offline preference method and its derivation tests whether you understand the RLHF objective.
 
 ## What it is

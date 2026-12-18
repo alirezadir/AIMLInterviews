@@ -116,13 +116,14 @@ test("real ai-coding.md catalogs every AIC ID exactly once", (context) => {
   const expectedIds = new Set(
     [...markdown.matchAll(/^\|\s*(AIC-[A-Z]+-\d+)\s*\|/gm)].map((match) => match[1].toLowerCase()),
   );
+  // A row is answered when its last cell (Answer) links to a local file.
   const answeredIds = new Set<string>();
-  let inAnsweredSection = false;
   for (const line of markdown.split(/\r?\n/)) {
-    if (/^##\s/.test(line)) inAnsweredSection = /questions with answers/i.test(line);
     const match = /^\|\s*(AIC-[A-Z]+-\d+)\s*\|/.exec(line);
-    if (inAnsweredSection && match) answeredIds.add(match[1].toLowerCase());
+    const cells = line.trim().replace(/^\||\|$/g, "").split("|");
+    if (match && /\]\((?!https?:)[^)]+\)/.test(cells.at(-1) ?? "")) answeredIds.add(match[1].toLowerCase());
   }
+  assert.ok(answeredIds.size > 0, "some questions have answers");
 
   const problems = extractProblems(SOURCE_PATH, markdown, "commit-a")
     .filter((problem) => /^aiml:problem:ml-coding:aic-/.test(problem.id));

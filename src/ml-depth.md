@@ -2,38 +2,43 @@
 
 # ML Depth Interview Prep: Project Deep Dive
 
-ML Depth interviews test whether you genuinely understand the machine-learning
-work represented on your resume. The conversation usually begins with a broad
-project overview, then follows one decision at a time into data, modeling,
-experimentation, implementation, production behavior, and failure modes.
+[← Back to all modules](../README.md#interview-modules)
 
-The interviewer may continue until you reach the edge of your knowledge. That
-is intentional. Reaching a boundary is not automatically a failure; reaching it
-too early, bluffing, or being unable to reason beyond memorized talking points
-is the concern.
+ML Depth interviews test whether you genuinely understand the machine-learning work represented on your resume. The conversation usually begins with a broad project overview, then follows one decision at a time into data, modeling, experimentation, implementation, production behavior, and failure modes.
 
-This round is inherently resume- and project-specific. This guide gives you a
-repeatable way to reconstruct your projects, expose weak areas before the
-interview, and practice progressively deeper technical follow-ups.
+The interviewer may continue until you reach the edge of your knowledge. That is intentional. Reaching a boundary is not automatically a failure; reaching it too early, bluffing, or being unable to reason beyond memorized talking points is the concern.
+
+This round is inherently resume- and project-specific. This guide gives you a repeatable way to reconstruct your projects, expose weak areas before the interview, and practice progressively deeper technical follow-ups.
 
 ---
 
+## Contents
+
+- [1. What the interview measures](#1-what-the-interview-measures)
+- [2. Typical 45–60 minute flow](#2-typical-4560-minute-flow)
+- [3. Select the right project](#3-select-the-right-project)
+- [4. Build a project evidence dossier](#4-build-a-project-evidence-dossier)
+- [5. The two-minute opening: PROBE](#5-the-two-minute-opening-probe)
+- [6. The five-level depth ladder](#6-the-five-level-depth-ladder)
+- [7. Core project question bank](#7-core-project-question-bank)
+- [8. Specialized probe tracks](#8-specialized-probe-tracks)
+- [9. When you reach your boundary](#9-when-you-reach-your-boundary)
+- [10. Common failure modes](#10-common-failure-modes)
+- [11. Practice formats](#11-practice-formats)
+- [12. Seven-day preparation plan](#12-seven-day-preparation-plan)
+- [13. Self-scorecard](#13-self-scorecard)
+- [14. Final checklist](#14-final-checklist)
+
 ## 1. What the interview measures
 
-1. **Problem judgment** — what mattered, why ML was appropriate, and which
-   constraints shaped the work.
+1. **Problem judgment** — what mattered, why ML was appropriate, and which constraints shaped the work.
 2. **Technical ownership** — which decisions and implementation were yours.
-3. **Mechanistic depth** — data, objective, model, optimization, metrics, and
-   system behavior below the architecture diagram.
-4. **Experimental rigor** — baselines, ablations, validation, online tests,
-   error analysis, and the evidence behind a decision.
-5. **Production realism** — traffic, shift, latency, cost, monitoring, safety,
-   and failure.
-6. **Honest reasoning** — knowing your boundary and reasoning from explicit
-   assumptions without inventing facts.
+3. **Mechanistic depth** — data, objective, model, optimization, metrics, and system behavior below the architecture diagram.
+4. **Experimental rigor** — baselines, ablations, validation, online tests, error analysis, and the evidence behind a decision.
+5. **Production realism** — traffic, shift, latency, cost, monitoring, safety, and failure.
+6. **Honest reasoning** — knowing your boundary and reasoning from explicit assumptions without inventing facts.
 
-ML Breadth asks whether you can reason across many topics. ML Depth asks whether
-one project can survive repeated technical drill-down.
+ML Breadth asks whether you can reason across many topics. ML Depth asks whether one project can survive repeated technical drill-down.
 
 ---
 
@@ -48,9 +53,7 @@ one project can survive repeated technical drill-down.
 | 42–52 min | Production and scale | Serving, latency, cost, reliability, drift, safety, and rollback |
 | 52–60 min | Counterfactuals | What you would change, 10× scale, and remaining uncertainty |
 
-The interview rarely follows these stages cleanly. One sentence may trigger a
-20-minute branch. Everything you mention is an invitation to probe, so do not
-add tools, metrics, or claims you cannot defend.
+The interview rarely follows these stages cleanly. One sentence may trigger a 20-minute branch. Everything you mention is an invitation to probe, so do not add tools, metrics, or claims you cannot defend.
 
 ---
 
@@ -67,12 +70,9 @@ Prepare one primary project and one backup. Score each from 0–2:
 | Target relevance | Weak | Transferable | Directly relevant |
 | Recall and permission | Cannot discuss details | Some gaps | Can explain mechanics and numbers safely |
 
-Prefer ownership, evidence, failure analysis, and relevance—not merely the
-newest or most impressive model.
+Prefer ownership, evidence, failure analysis, and relevance—not merely the newest or most impressive model.
 
-Avoid a project if you cannot explain the data and labels, separate your work
-from the team's, support the main impact claim, or discuss the mechanics without
-violating confidentiality.
+Avoid a project if you cannot explain the data and labels, separate your work from the team's, support the main impact claim, or discuss the mechanics without violating confidentiality.
 
 ---
 
@@ -101,8 +101,7 @@ Use exact values or defensible ranges; do not invent precision.
 | Data size and coverage | | | |
 | Reliability or safety metric | | | |
 
-Also know the team size, timeline, model size, experiment sample size, and the
-largest source of uncertainty in the result.
+Also know the team size, timeline, model size, experiment sample size, and the largest source of uncertainty in the result.
 
 ### Architecture from memory
 
@@ -114,8 +113,7 @@ source → collection/validation → labels/supervision → preparation
        → product outcome → logging/monitoring/feedback
 ```
 
-For every box, know the input, output, owner, constraint, likely failure,
-monitoring signal, and fallback.
+For every box, know the input, output, owner, constraint, likely failure, monitoring signal, and fallback.
 
 ### Decision ledger
 
@@ -127,14 +125,11 @@ Prepare at least three decisions:
 | | | | | |
 | | | | | |
 
-“It performed best” is incomplete. Explain which metric, on which data, under
-which cost and latency constraints, and whether the difference was meaningful.
+“It performed best” is incomplete. Explain which metric, on which data, under which cost and latency constraints, and whether the difference was meaningful.
 
 ### Failure ledger
 
-For at least two failures, prepare: observation → detection → hypotheses →
-diagnostic evidence → root cause → fix → prevention. One should be technical;
-the other may involve evaluation, production, ownership, or requirements.
+For at least two failures, prepare: observation → detection → hypotheses → diagnostic evidence → root cause → fix → prevention. One should be technical; the other may involve evaluation, production, ownership, or requirements.
 
 ---
 
@@ -151,8 +146,7 @@ the other may involve evaluation, production, ownership, or requirements.
 > [constraint]. The system [one-sentence data/model path]. In [evaluation], it
 > changed [metric] from [baseline] to [result], with [cost, latency, or caveat].
 
-Keep the opening high level. Give the interviewer a map and let the questions
-choose where to descend.
+Keep the opening high level. Give the interviewer a map and let the questions choose where to descend.
 
 ---
 
@@ -166,12 +160,9 @@ choose where to descend.
 | 3 — Mechanism | Objective, equations, algorithm, implementation | “How exactly was the loss computed?” |
 | 4 — Boundary | Failure, counterfactual, scale, uncertainty | “What breaks under shift or at 10×?” |
 
-A weak answer repeats Level 0 with more words. A strong answer changes
-abstraction as the interviewer descends.
+A weak answer repeats Level 0 with more words. A strong answer changes abstraction as the interviewer descends.
 
-For each major noun in your resume bullet—“ranking,” “fine-tuned,” “RAG,”
-“agent,” “multimodal,” “real time,” “personalized,” “scaled”—write one question
-at Levels 2, 3, and 4.
+For each major noun in your resume bullet—“ranking,” “fine-tuned,” “RAG,” “agent,” “multimodal,” “real time,” “personalized,” “scaled”—write one question at Levels 2, 3, and 4.
 
 ---
 
@@ -302,20 +293,17 @@ Use only the tracks that match your resume.
 
 Do not bluff. Use this sequence:
 
-1. **State the boundary:** “I did not own that component, so I do not want to
-   imply implementation details I cannot verify.”
+1. **State the boundary:** “I did not own that component, so I do not want to imply implementation details I cannot verify.”
 2. **Share what you know:** explain the interface and observed behavior.
 3. **Declare assumptions:** “Assuming the sampler was approximately uniform…”
 4. **Reason from first principles:** explain the competing effects.
-5. **Propose verification:** name the log, experiment, ablation, metric, or code
-   path you would inspect.
+5. **Propose verification:** name the log, experiment, ablation, metric, or code path you would inspect.
 
 Useful language:
 
 - “I do not remember the exact value; the relevant order of magnitude was…”
 - “That decision was owned by another engineer. My interface with it was…”
-- “I have not tested that. My hypothesis is X because Y; I would verify it with
-  Z.”
+- “I have not tested that. My hypothesis is X because Y; I would verify it with Z.”
 
 An honest, structured boundary is stronger than confident fabrication.
 
@@ -344,11 +332,9 @@ An honest, structured boundary is stronger than confident fabrication.
 
 1. Give a 90-second PROBE overview.
 2. Let the partner select one consequential claim.
-3. Descend through Levels 1–4 using “why,” “how exactly,” “what evidence,” and
-   “what breaks.”
+3. Descend through Levels 1–4 using “why,” “how exactly,” “what evidence,” and “what breaks.”
 4. Stop when the answer becomes vague.
-5. Identify the missing artifact: equation, number, diagram, experiment, or
-   ownership fact.
+5. Identify the missing artifact: equation, number, diagram, experiment, or ownership fact.
 6. Re-answer the weak segment in two minutes.
 
 ### 50-minute mock
@@ -360,14 +346,11 @@ An honest, structured boundary is stronger than confident fabrication.
 - 7 minutes: production, scale, failure, and safety
 - 3 minutes: retrospective and boundary handling
 
-The partner should not distribute questions evenly. Follow the most important
-or suspicious claim until genuine depth becomes visible.
+The partner should not distribute questions evenly. Follow the most important or suspicious claim until genuine depth becomes visible.
 
 ### Whiteboard replay
 
-Without slides, draw the system and data flow, one training example, the
-objective, evaluation gates, the production feedback loop, and the component
-most likely to fail.
+Without slides, draw the system and data flow, one training example, the objective, evaluation gates, the production feedback loop, and the component most likely to fail.
 
 ---
 
@@ -383,9 +366,7 @@ most likely to fail.
 | 6 | Run a 50-minute no-hint mock | Score every dimension and locate first depth collapse |
 | 7 | Repair and replay | Re-answer weak branches and give the overview cold |
 
-For one-day preparation, prioritize: PROBE overview, architecture, labels,
-objective, three decisions, evaluation evidence, one failure, production
-numbers, ownership boundaries, and the unknown-handling sequence.
+For one-day preparation, prioritize: PROBE overview, architecture, labels, objective, three decisions, evaluation evidence, one failure, production numbers, ownership boundaries, and the unknown-handling sequence.
 
 ---
 
@@ -400,8 +381,7 @@ numbers, ownership boundaries, and the unknown-handling sequence.
 | Production | No budgets or failure | Partial awareness | Scale, cost, latency, monitoring, recovery | Explicit quality/reliability/safety decisions |
 | Communication | Bluffs or rambles | Eventually reaches point | Concise and honest at each level | Makes hard trade-offs unusually clear |
 
-Target at least 3 in every dimension. A high average does not compensate for an
-ownership, evaluation, or honesty score of 1.
+Target at least 3 in every dimension. A high average does not compensate for an ownership, evaluation, or honesty score of 1.
 
 ---
 
@@ -420,6 +400,4 @@ ownership, evaluation, or honesty score of 1.
 - [ ] I can handle an unknown without bluffing.
 - [ ] My backup project is ready.
 
-The goal is not to memorize every answer. Recover the evidence and mechanics of
-your own work so thoroughly that you can reason when the interview leaves your
-rehearsed path.
+The goal is not to memorize every answer. Recover the evidence and mechanics of your own work so thoroughly that you can reason when the interview leaves your rehearsed path.

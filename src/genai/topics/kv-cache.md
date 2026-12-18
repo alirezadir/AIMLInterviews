@@ -1,5 +1,7 @@
 # KV Cache and PagedAttention
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > The KV cache turns autoregressive decoding from quadratic recomputation into one incremental step per token. PagedAttention is how servers manage that cache without wasting memory. Together they are the most asked-about piece of LLM inference.
 
 ## What it is

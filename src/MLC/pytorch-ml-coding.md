@@ -1,8 +1,8 @@
 # PyTorch-specific AI Coding: Example Questions and Answers
 
-[Back to AI Coding](./ai-coding.md)
+[← Back to AI Coding](./ai-coding.md)
 
-This page is the framework-specific worked example for the main AI Coding chapter. It retains one timed PyTorch mock interview with complete reference responses. The broader questions-only catalog now lives in the [AI Coding full question bank](./ai-coding.md#2-full-question-bank), so this page does not maintain a competing bank.
+This page is the framework-specific worked example for the main AI Coding chapter. It retains one timed PyTorch mock interview with complete reference responses. All other questions live in the [AI Coding question bank](./ai-coding.md#question-bank).
 
 The answers are representative, not the only acceptable solutions. In a live interview, state assumptions, discuss trade-offs, handle edge cases, and explain how the code would be tested. Difficulty labels follow the [AI Coding rubric](./ai-coding.md#how-to-use-this-chapter).
 
@@ -309,4 +309,4 @@ def evaluate(model, loader, device):
     return total_loss / total_examples
 ```
 
-The remaining PyTorch, training, debugging, LLM, generative-AI, and agent questions are maintained as tagged, questions-only entries in the [AI Coding full question bank](./ai-coding.md#2-full-question-bank).
+The remaining PyTorch, training, debugging, LLM, generative-AI, and agent questions are in the [AI Coding question bank](./ai-coding.md#question-bank).

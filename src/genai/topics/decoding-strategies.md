@@ -1,5 +1,7 @@
 # Decoding Strategies
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > Decoding turns next-token distributions into text. Interviewers ask about it because candidates are expected to implement samplers correctly and to explain how each knob affects quality, diversity, and determinism.
 
 ## What it is

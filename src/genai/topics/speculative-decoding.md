@@ -1,5 +1,7 @@
 # Speculative Decoding
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > Speculative decoding lets a cheap draft propose several tokens that the target model verifies in one forward pass. Its output distribution is identical to sampling from the target alone. Interviewers ask about it to test both the probability proof and the systems intuition behind the speedup.
 
 ## What it is
