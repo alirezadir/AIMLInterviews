@@ -1,0 +1,4 @@
+# Needed to run the AI Coding answer tests in src/MLC/tests.
+# Tested with NumPy 2.5.5 and PyTorch 2.16.0 on Python 3.12.
+numpy>=2.0
+torch>=2.4

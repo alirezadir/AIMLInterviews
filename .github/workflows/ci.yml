@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  schedule:
+    # Weekly check of external links (Mondays 14:00 UTC).
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Answer and translation tests
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install NumPy and CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Translation tests
+        run: python -m unittest discover -s tests -p 'test_*.py'
+      - name: Translation manifest check
+        run: python scripts/sync_translations.py --check
+      - name: AI Coding answer tests
+        run: python -m unittest discover -s src/MLC/tests -p 'test_*.py'
+
+  mcp:
+    name: MCP server
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: MCP
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: MCP/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  internal-links:
+    name: Internal links
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # cn/ and fa/ are excluded until the translation sync catches them up with the English refocus.
+          args: --offline --no-progress --include-fragments --exclude-path MCP/node_modules --exclude-path cn --exclude-path fa './**/*.md'
+          fail: true
+
+  external-links:
+    name: External links (weekly, report only)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-concurrency 8 --accept 200,206,429 --exclude-path MCP/node_modules './**/*.md'
+          fail: false
