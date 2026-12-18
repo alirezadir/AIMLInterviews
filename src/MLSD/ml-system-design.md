@@ -403,7 +403,7 @@ Narrate priorities. If the interviewer redirects you, treat that as signal, not 
 
 ### Multimodal and generative media
 
-- [Multimodal video search](./mlsd-mm-video-search.md)
+- [Multimodal video search](./classic/mlsd-mm-video-search.md)
 - Design image generation with prompt safety, provenance, and abuse controls.
 - Design a video-understanding system for search and moderation.
 - Design a low-latency voice assistant with interruption and human handoff.
@@ -442,6 +442,6 @@ A score below 16/24 indicates structural gaps. A higher score is not enough by i
 - Review [metrics and evaluation](./mlsd-metrics.md) before designing release gates and experiments.
 - Use the [Agentic AI Systems repository](https://github.com/alirezadir/Agentic-AI-Systems) for deeper material on LLM, RAG, agent, evaluation, safety, and runtime design.
 - Review the inference topic pages ([KV cache](../genai/topics/kv-cache.md), [continuous batching](../genai/topics/continuous-batching.md), [speculative decoding](../genai/topics/speculative-decoding.md), [quantization](../genai/topics/quantization.md)) before serving deep dives.
-- For classic ML follow-ups, use [Classic ML System Design](./classic-ml-system-design.md) and [ML systems at major companies](./ml-companies.md).
+- For classic ML follow-ups, use [Classic ML System Design](./classic-ml-system-design.md) and [ML systems at major companies](./classic/ml-companies.md).
 
 The best preparation is repeated whiteboard practice. Choose a prompt, make assumptions explicit, complete the full framework, then redo the two weakest sections until you can explain both the mechanism and the trade-off clearly.

@@ -1,6 +1,6 @@
 # Autonomous-Vehicle Perception and Prediction
 
-[← Back to Classic ML System Design](./classic-ml-system-design.md)
+[← Back to Classic ML System Design](../classic-ml-system-design.md)
 
 > Design ML components for a self-driving car, with a worked example: predicting whether a pedestrian is about to jaywalk. **Core pattern:** real-time multi-sensor perception → behavior prediction → planning, under hard latency and safety limits.
 
@@ -124,7 +124,7 @@ Binary classification per tracked pedestrian: P(jaywalk within T seconds), from 
 ## 2026 update
 
 - **End-to-end driving.** Several companies now train one large model from sensors to trajectories, sometimes with intermediate perception outputs kept for safety and debugging.
-- **Vision-language-action (VLA) models.** VLMs adapted to driving can reason about rare scenes in language and output actions; see the multimodal section of [GenAI fundamentals](../genai/llm-fundamentals.md#7-multimodal-and-generative-media).
+- **Vision-language-action (VLA) models.** VLMs adapted to driving can reason about rare scenes in language and output actions; see the multimodal section of [GenAI fundamentals](../../genai/llm-fundamentals.md#7-multimodal-and-generative-media).
 - **Occupancy and BEV transformers.** Camera-first stacks predict 3D occupancy and BEV features directly from multiple cameras.
 - **World models and simulation.** Generative world models create rare and dangerous scenarios for training and testing.
 

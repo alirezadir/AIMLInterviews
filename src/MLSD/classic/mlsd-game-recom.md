@@ -1,6 +1,6 @@
 # Game Recommendation
 
-[← Back to Classic ML System Design](./classic-ml-system-design.md)
+[← Back to Classic ML System Design](../classic-ml-system-design.md)
 
 > Recommend games to buy or play on a game store's homepage. **Core pattern:** the same three-stage funnel as [video recommendation](./mlsd-video-recom.md), adapted to a small, paid catalog where purchases and playtime are the key signals.
 

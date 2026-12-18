@@ -1,6 +1,6 @@
 # News Feed Ranking
 
-[← Back to Classic ML System Design](./classic-ml-system-design.md)
+[← Back to Classic ML System Design](../classic-ml-system-design.md)
 
 > Rank the recent, unseen posts from a user's network so the most engaging ones appear first. **Core pattern:** multi-task engagement prediction with a weighted value score.
 

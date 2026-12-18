@@ -1,6 +1,6 @@
 # Image Search (Visual Search)
 
-[← Back to Classic ML System Design](./classic-ml-system-design.md)
+[← Back to Classic ML System Design](../classic-ml-system-design.md)
 
 > Given a query image, return visually similar images, as in Pinterest visual search. **Core pattern:** contrastive representation learning plus approximate nearest-neighbor retrieval.
 
