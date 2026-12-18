@@ -1,182 +1,95 @@
-# News Feed System 
+# News Feed Ranking
 
-### 1. Problem Formulation
-show feed (recent posts and activities from other users) on a social network platform 
-* Clarifying questions
-  * What is the primary business objective of the system? (increase user engagement)
-  * Do we show only posts or also activities from other users?
-  * What types of engagement are available? (like, click, share, comment, hide, etc)? Which ones are we optimizing for? 
-  * Do we display ads as well? 
-  * What types of data do the posts include? (text, image, video)?
-  * Are there specific user segments or contexts we should consider (e.g., user demographics)?
-  * Do we have negative feedback features (such as hide ad, block, etc)?
-  * What type of user-ad interaction data do we have access to can we use it for training our models? 
-  * Do we need continual training? 
-  * How do we collect negative samples? (not clicked, negative feedback). 
-  * How fast the system needs to be? 
-  * What is the scale of the system? 
-  * Is personalization needed? Yes 
-  
-* Use case(s) and business goal
-  * use case: show friends most engaging (and unseen) posts and activities on a social network platform app (personalized to user)
-  * business objective: Maximize user engagement (as a set of interactions)
+[← Back to Classic ML System Design](./classic-ml-system-design.md)
 
-* Requirements;
-    * Latency: 200 msec of newsfeed refreshed results after user opens/refreshes the app
-    * Scalability: 5 B total users, 2 B DAU, refresh app twice 
-    
-* Constraints:
-    * Privacy and compliance with data protection regulations.
-    
-* Data: Sources and Availability:
-    * Data sources include user interaction logs, ad content data, user profiles, and contextual information.
-    * Historical click and impression data for model training and evaluation.
+> Rank the recent, unseen posts from a user's network so the most engaging ones appear first. **Core pattern:** multi-task engagement prediction with a weighted value score.
 
-* Assumptions:
-    * Users' engagement behavior can be characterized by their explicit (e.g. like, click, share, comment, etc) or implicit interactions (e.g. dwell time) 
-  
-* ML Formulation:
-    * Objective: 
-      * maximize number of explicit, implicit, or both type of reactions (weighted)
-      * implicit: more data, explicit: stronger signal, but less data -> weighted score of different interactions: share > comment > like > click etc 
-    * I/O: I: user_id, O: ranked list of unseen posts sorted by engagement score (wighted sum) 
-    * Category: Ranking problem: can be solved as pointwise LTR with multi/label (multi-task) classification
+## 1. Clarify the problem
 
-### 2. Metrics  
-* Offline 
-  * ROC AUC (trade-off b/w TPR and FPR)
-* Online 
-  * CTR, 
-  * Reactions rate (like rate, comment rate, etc)
-  * Time spent 
-  * User satisfaction (survey)
+- What is the business objective: engagement, time well spent, or long-term retention?
+- Does the feed show only posts, or also activities such as "a friend liked this"?
+- Which engagement types exist (like, comment, share, click, hide), and which matter most?
+- Are ads blended into the feed? (Assume a separate system inserts them.)
+- Which content types appear: text, images, video?
+- Is personalization required? (Yes.)
+- How do we collect negatives: impressions without engagement, hides, quick skips?
+- Do we need continual training?
 
-### 3. Architectural Components  
-* High level architecture 
-  * We can use point-wise learning to rank (LTR) formulation 
-  * Options for multi-label/task classification: 
-    * Use N independent classifiers (expensive to train and maintain) 
-    * Use a multi-task classifier
-      * learn multi tasks simultaneously 
-      * single shared layers (learns similarities between tasks) -> transformed features 
-      * task specific layers: classification heads 
-      * pros: single model, shared layers prevent redundancy, train data for each task can be used for others as well (limited data)
+## 2. Requirements and scale
 
-### 4. Data Collection and Preparation
-* Data Sources
-  * Users, 
-  * Posts, 
-  * User-post interaction 
-  * User-user (friendship)
+| Requirement | Target |
+| --- | --- |
+| Use case | Personalized ranked feed when the user opens or refreshes the app |
+| Latency | About 200 ms from refresh to ranked results |
+| Scale | ~5B users, ~2B daily active users, ~2 refreshes per user per day |
+| Constraints | Privacy regulation; integrity rules (misinformation, harmful content) |
 
-* Labelling
+Data sources: users, posts, user–post interactions, and the user–user graph.
 
-### 5. Feature Engineering
+## 3. Frame it as an ML task
 
-* Feature selection 
-  * Posts: 
-    * Text
-    * Image/videos
-    * No of reactions (likes, shares, replies, etc)
-    * Age 
-    * Hashtags 
-  * User: 
-    * ID, username
-    * Demographics (Age, gender, location)
-    * Context (device, time of day, etc)
-    * Interaction history (e.g. user click rate, total clicks, likes, et )
-  * User-Post interaction: 
-    * IDs(user, Ad), interaction type, time, location 
-  * User-user(post author) affinities 
-    * connection type 
-    * reaction history (No liked/commented/etc posts from author)
+- **Objective:** maximize a weighted sum of predicted engagements. Explicit reactions are strong but sparse signals; implicit ones (clicks, dwell time) are plentiful but noisy. A typical weighting is share > comment > like > click, with a negative weight on hide.
+- **Input → output:** `user_id` → a ranked list of unseen posts, sorted by the value score.
+- **Approach:** pointwise learning to rank with a **multi-task** classifier that predicts P(click), P(like), P(comment), P(share), and P(hide) at once.
 
-* Feature representation / preparation
-  * Text: 
-    * use a pre-trained LM to get embeddings
-    * use BERT here (posts are in phrases usually, context aware helps) 
-  
-  * Image / Video: 
-    * preprocess 
-    * use pre-trained models e.g. SimCLR / CLIP to convert -> feature vector 
-  
-  * Dense numerical features: 
-    * Engagement feats (No of clicks, etc)
-      * use directly + scale the range
-  * Discrete numerical: 
-    * Age: bucketize into categorical then one hot 
-  * Hashtags: 
-    *  tokenize, token to ID, simple vectorization (TF-IDF or word2vec) - no context 
+## 4. Metrics
 
+| Offline | Online |
+| --- | --- |
+| ROC-AUC and log loss per task | CTR and per-reaction rates (like, comment, share) |
+| Calibration per task (needed because heads are combined by weights) | Time spent and sessions per user |
+| | User-satisfaction surveys; hide and report rates as guardrails |
 
-### 6. Model Development and Offline Evaluation
+## 5. Data and features
 
-* Model selection 
-  * We choose NN 
-    * unstructured data (text, img, video)
-    * embedding layers for categorical features
-    * fine tune pre-trained models used for feat eng.
-  * multi-labels 
-    * P(click), P(like), P(Share), P(comment)
-  * Two options: 
-    * N NN classifiers  
-    * Multi task NN (choose this) 
-      * Shared layers 
-      * Classification heads (click, like, share, comment)
-  * Passive users problem: 
-    * All their Ps will be small 
-    * add two more heads 
-      * Dwell time (seconds spent on post)
-      * P(skip) (skip = spend time < t)
-      
+| Entity | Features | Representation |
+| --- | --- | --- |
+| Post | Text, images or video, hashtags, age, reaction counts | Text → pretrained language-model embedding; media → pretrained image or video encoder; hashtags → token embeddings; age → bucketized |
+| User | ID, demographics, device, time of day, location, engagement history | ID → embedding; context → one-hot or bucketized; history → aggregates |
+| User × author | Connection type, past reactions to this author | Counts and rates, scaled |
+| User × post | Prior impressions, dwell time | Dense features |
 
-* Model Training 
-  * Loss function: 
-    * L = sum of L_is for each task 
-    * for binary classif tasks: CE 
-    * for regression task: MAE, MSE, or Huber loss
-  * Dataset 
-    * use features, post features, interactions, labels
-    * labels: positive, negative for each task (like, didn't like etc)
-      * for dwell time: it's a regression 
-    * Imbalanced dataset: downsample negative 
-  * Model eval and HP tuning 
-  * Iterations 
-  
-### 7. Prediction Service
-* Data Prep pipeline
-  *  static features -> batch feature compute (daily, weekly) -> feature store
-  *  dynamic features: # of post clicks, etc _> streaming  
+Labels come from interaction logs: one binary label per task, plus dwell time as a regression target. Downsample negatives to handle imbalance.
 
-* Prediction pipeline 
-  * two stage (funnel) architecture 
-    * candidate generation / retrieval service 
-      * rule based 
-      * filter and fetch unseen posts by users under certain criteria 
-    * Ranking 
-      * features -> model -> engagement prob. -> sort 
-      * re-ranking: business logic, additional logic and filters (e.g. user interest category)
-* Continual learning pipeline 
-  * fine tune on new data, eval, and deploy if improves metrics  
-  
-### 8. Online Testing and Deployment  
-* A/B Test 
-* Deployment and release 
+## 6. Models
 
-### 9. Scaling, Monitoring, and Updates 
-* Scaling (SW and ML systems)
-* Monitoring 
-* Updates 
+Use a neural network: it handles unstructured inputs, learns ID embeddings, and can fine-tune the pretrained encoders used for features.
 
-### 10. Other topics  
-* Viral posts / Celebrities posts
-* New users (cold start)
-* Positional data bias 
-* Update frequency 
-* calibration: 
-  * fine-tuning predicted probabilities to align them with actual click probabilities 
-* data leakage: 
-  * info from the test or eval dataset influences the training process
-  * target leakage, data contamination (from test to train set)
-* catastrophic forgetting 
-  *  model trained on new data loses its ability to perform well on previously learned tasks 
+| Option | Pros | Cons |
+| --- | --- | --- |
+| N independent classifiers | Simple, isolated | Expensive to train and serve; sparse tasks get little data |
+| **Multi-task network** (chosen) | Shared layers learn common structure; sparse tasks borrow signal from dense ones; one model to serve | Tasks can conflict; needs loss weighting |
+
+Architecture: shared layers over all features, then one head per task.
+
+**Passive users** rarely react, so all their reaction probabilities are near zero. Add two heads that capture implicit interest: dwell time (regression) and P(skip), where a skip is fewer than t seconds on the post.
+
+**Loss:** L = Σ wₜ · Lₜ over tasks, with cross-entropy for the binary heads and MSE, MAE or Huber loss for dwell time.
+
+## 7. Serving architecture
+
+1. **Candidate retrieval.** Fetch unseen posts from friends, followed pages and groups, plus a pool of recommended posts, filtered by integrity rules.
+2. **Ranking.** Fetch features (batch features from a feature store, streaming counts for fresh posts), predict all heads, and combine them into the value score.
+3. **Re-ranking.** Apply business rules: diversity across authors and formats, freshness, and integrity demotions.
+4. **Continual learning.** Fine-tune on fresh logs; deploy only if offline metrics improve.
+
+## 8. Evaluation, rollout, and monitoring
+
+- A/B test on time spent and sessions, with guardrails on hides, reports and latency.
+- Monitor per-head calibration, feature freshness, and engagement drift.
+- Watch for data leakage, catastrophic forgetting during fine-tuning, and **position bias** in training labels (top slots get more clicks regardless of quality).
+
+## 9. 2026 update
+
+- **Sequence models over user history.** Transformer-based rankers that read long sequences of a user's past actions now replace many hand-built aggregate features.
+- **Content understanding with foundation models.** Multimodal models produce post embeddings and topic labels that feed retrieval, ranking and integrity.
+- **Beyond engagement.** Value models increasingly include long-term satisfaction and survey-based "worth your time" signals to reduce engagement bait.
+- **LLM-generated labels.** LLM judges help label quality and integrity at scale; calibrate them against human raters.
+
+## 10. Follow-up questions
+
+- How do you choose the weights that combine the task heads? How would you tune them online?
+- How do you handle viral posts and celebrity posts that dominate candidate pools?
+- How do you rank for a brand-new user with no history?
+- How do you correct for position bias in the training data?
+- How often should the model update, and what breaks if it updates too often?
