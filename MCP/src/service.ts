@@ -96,7 +96,7 @@ export class TutorService {
         "",
         `Source: ${problem.sourcePath}:${problem.sourceLine} @ ${problem.sourceCommit}`,
       ].join("\n"),
-      { problem },
+      { problem: publicProblem(problem) },
     );
   }
 
@@ -225,6 +225,12 @@ function problemSummary(problem: Problem): Record<string, unknown> {
     source: `${problem.sourcePath}:${problem.sourceLine}`,
     sourceCommit: problem.sourceCommit,
   };
+}
+
+/** Problem metadata safe to return to clients: reference-answer locations are withheld. */
+export function publicProblem(problem: Problem): Omit<Problem, "answerPaths"> & { hasReferenceAnswer: boolean } {
+  const { answerPaths, ...rest } = problem;
+  return { ...rest, hasReferenceAnswer: Boolean(answerPaths?.length) };
 }
 
 function sectionSummary(section: CurriculumSection): Record<string, unknown> {

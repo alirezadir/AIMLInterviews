@@ -26,10 +26,16 @@ test("tutor service supports discovery, hints, planning, and spoiler-safe review
     const googlePlan = tutor.getCompanyPrep("Google", "ML Engineer", 3);
     assert.equal((metaPlan.structuredContent as Record<string, unknown>).companyTaggedCount, 1);
     assert.equal((googlePlan.structuredContent as Record<string, unknown>).companyTaggedCount, 1);
-    const metaMlCoding = planArea(metaPlan, "ml-coding");
-    const googleMlCoding = planArea(googlePlan, "ml-coding");
-    assert.equal((metaMlCoding.problems[0] as { title: string }).title, "Stable softmax");
-    assert.equal((googleMlCoding.problems[0] as { title: string }).title, "Pairwise ranking loss");
+    const metaDesign = planArea(metaPlan, "system-design");
+    const googleDesign = planArea(googlePlan, "system-design");
+    assert.match((metaDesign.problems[0] as { title: string }).title, /Meta newsfeed/);
+    assert.match((googleDesign.problems[0] as { title: string }).title, /Google search/);
+    const answered = catalog.problems.find((item) => item.id === "aiml:problem:ml-coding:aic-llm-001");
+    assert.ok(answered?.answerPaths?.length);
+    const answeredView = tutor.getProblem(answered.id);
+    assert.equal(JSON.stringify(answeredView).includes("softmax.py"), false);
+    assert.equal((answeredView.structuredContent as { problem: { hasReferenceAnswer: boolean } }).problem.hasReferenceAnswer, true);
+    assert.match(textOf(tutor.listProblems({ area: "genai" })), /GQA|prefill/);
     assert.match(textOf(tutor.reviewAnswer(problem.id, "I would choose this because it handles constraints and I would test edge cases.")), /does not provide a reference answer/i);
     assert.equal(tutor.getProblem("missing").isError, true);
   } finally {

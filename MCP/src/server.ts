@@ -4,7 +4,7 @@ import * as z from "zod/v4";
 
 import { buildCatalog } from "./catalog.js";
 import { resolveRepositoryRoot } from "./repository.js";
-import { TutorService } from "./service.js";
+import { publicProblem, TutorService } from "./service.js";
 import { AREAS } from "./types.js";
 
 export const SERVER_VERSION = (JSON.parse(
@@ -263,7 +263,10 @@ function registerResources(server: McpServer, catalog: ReturnType<typeof buildCa
         text: JSON.stringify({
           sourceCommit: catalog.sourceCommit,
           generatedAt: catalog.generatedAt,
-          problems: catalog.problems.map(({ prompt: _prompt, ...problem }) => problem),
+          problems: catalog.problems.map((problem) => {
+            const { prompt: _prompt, ...metadata } = publicProblem(problem);
+            return metadata;
+          }),
           sections: catalog.sections.map(({ text: _text, ...section }) => section),
         }, null, 2),
       }],
