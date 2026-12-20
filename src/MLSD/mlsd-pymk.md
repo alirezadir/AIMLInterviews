@@ -1,132 +1,83 @@
-# Friends/Follower recommendation (People you may know)
+# People You May Know (Friend Recommendation)
 
-### 1. Problem Formulation
-Recommend a list of users that you may want to connect with 
-* Clarifying questions
-  * What is the primary business objective of the system? 
-  * What's the primary use case of the system?
-  * Are there specific factors needs to be considered for recommendations?
-  * Are friendships/connections symmetrical?
-  * What is the scale of the system? (users, connections)
-  * can we assume the social graph is not very dynamic?
-  * Do we need continual training? 
-  * How do we collect negative samples? (not clicked, negative feedback). 
-  * How fast the system needs to be? 
-  * Is personalization needed? Yes 
-  
-## 
-* Use case(s) and business goal
-  * use case: PYMMK: recommend a list of users to connect with on social media app (e.g. facebook, linkedin)
-  * business objective: maximize number of formed connections 
+[← Back to Classic ML System Design](./classic-ml-system-design.md)
 
-* Requirements;
-    * Scalability: 1 B total users, on avg. 10000 connection per user     
-  
-* Constraints:
-    * Privacy and compliance with data protection regulations.
-    
-* Data: Sources and Availability:
+> Recommend people a user is likely to connect with on a social network. **Core pattern:** link prediction on the social graph, with friends-of-friends candidate generation and a graph neural network scorer.
 
-* Assumptions:
-    * symmetric firendships
-  
-* ML Formulation:
-    * Objective: 
-      * maximize number of formed connections 
-    * I/O: I: user_id, O: ranked list of recommended users sorted by the relevance to the user 
-    * ML Category: two options: 
-      * Ranking problem: 
-        * pointwise LTR - binary classifier (user_i, user_j) -> p(connection)
-        * cons: doesn't capture social connections 
-      * Graph representation (edge prediction)
-        * supplement with graph info (nodes, edges)
-        * input: social graph, predict edge b/w nodes 
+## 1. Clarify the problem
 
-### 2. Metrics  
-* Offline 
-  * GNN model: binary classification -> ROC-AUC 
-  * Recommendation system: binary relationships -> mAP 
-  
-* Online 
-  * No of friend requests sent over X time 
-  * No of friend requests accepted over X time 
-  
-### 3. Architectural Components  
-* High level architecture 
-  * Node-level predictions 
-  * Edge-level predictions 
-  
-### 4. Data Collection and Preparation
-* Data Sources
-  * Users, 
-    * demographics, edu and work backgrounds, skills, etc
-    * note: standardized data (e.g. cs / computer science)
-  * User-user connections,  
-  * User-user interactions, 
+- What is the business objective: connections formed, or engagement that follows a connection?
+- Where does PYMK appear: a dedicated page, a feed module, or after sign-up?
+- Are connections symmetric (friends) or one-way (followers)? Assume symmetric.
+- What signals beyond the graph exist: schools, workplaces, skills, contacts?
+- How dynamic is the graph? Can recommendations be precomputed daily?
+- How do we define negatives: impressions with no request, or dismissed suggestions?
 
-* Labelling
+## 2. Requirements and scale
 
-### 5. Feature Engineering
+| Requirement | Target |
+| --- | --- |
+| Use case | Ranked list of suggested people for a user |
+| Scale | ~1B users; ~1,000 connections per user on average |
+| Latency | Precomputed for active users, so serving is a lookup |
+| Constraints | Privacy (some signals, such as contact uploads, need consent); no suggestions that reveal sensitive relationships |
 
-* Feature selection
-    
-  * User: 
-    * ID, username
-    * Demographics (Age, gender, location)
-    * Account/Network info: No of connections, followers, following, requests, etc, account age
-    * Interaction history (No of likes, shares, comments)
-    * Context (device, time of day, etc)
-    
-  * User-user connections: 
-    * Connection: IDs(user1, user2), connection type, timestamp, location 
-    * edu and work affinity: major similarity, companies in common, industry similarity, etc 
-    * social affinity: No. mutual connections (time discounted)
-  * User-user interactions:  
-    * IDs(u user1, user2), interaction type, timestamp 
+## 3. Frame it as an ML task
 
+- **Objective:** maximize connections formed (requests sent *and* accepted).
+- **Input → output:** `user_id` → ranked list of candidate users.
+- **Two framings:**
+    - **Pointwise ranking:** a binary classifier on `(user_i, user_j)` features → P(connection). Simple, but it ignores graph structure beyond hand-built features.
+    - **Graph link prediction (chosen):** learn node embeddings from the social graph and predict whether an edge will form.
 
+## 4. Metrics
 
+| Offline | Online |
+| --- | --- |
+| ROC-AUC for edge prediction | Friend requests sent per user over X days |
+| mAP or recall@k for the ranked list | Requests **accepted** per user over X days (the primary metric) |
+| | Guardrails: suggestion dismissals and reports |
 
-### 6. Model Development and Offline Evaluation
+## 5. Data and features
 
-* Model selection 
-  * We choose GNN 
-    * operate on graph data 
-    * predict prob of edge 
-    * input: graph (node and edge features)
-    * output: embedding of each node
-    * use similarities b/w node embeddings for edge prediction 
+| Source | Features |
+| --- | --- |
+| User | ID, demographics, location, education and work history (standardized, for example "CS" = "Computer Science"), account age, number of connections, followers and pending requests, activity level |
+| User–user connection | Connection type, timestamp, location where it formed |
+| User–user affinity | Mutual connections (time-discounted), shared schools or companies, industry and major similarity |
+| User–user interaction | Profile views, likes, comments and messages between the pair, with timestamps |
 
+## 6. Models
 
-* Model Training 
-  * snapshot of G at t. model predict connections at t+1
-  * Dataset 
-    * create a snapshot at time t
-    * compute node and edge features 
-    * create labels using snapshot at t + 1 (if connection formed, positive) 
-  * Model eval and HP tuning 
-  * Iterations 
-  
-### 7. Prediction Service
-* Prediction pipeline 
-  * Candidate generation 
-    * Friends of Friends (FoF) - rule based - from 1B to 1K.1K = 1M candidates -> FoF service  
-  * Scoring service (using GNN model -> embeddings -> similarity scores)
-  * sort by score 
-* pre-compute PYMK tables for each / active users and store in DB 
-* re-rank based on business logic 
-  
-### 8. Online Testing and Deployment  
-* A/B Test 
-* Deployment and release 
+Use a **graph neural network** (for example GraphSAGE). It takes node and edge features plus the graph, outputs an embedding per user, and scores a candidate pair by embedding similarity.
 
-### 9. Scaling, Monitoring, and Updates 
-* Scaling (SW and ML systems)
-* Monitoring 
-* Updates 
+**Training data from graph snapshots.** Take the graph at time t, compute features, and label pairs by whether an edge exists at time t + 1. Positives are new edges; negatives are sampled non-edges, with some hard negatives from friends-of-friends who did not connect.
 
-### 10. Other topics  
-* add a lightweight ranker 
-* bias problem 
-* delayed feedback problem (user accepts after days)
-* personalized random walk (for baseline)
+A personalized random walk (for example personalized PageRank from the user) is a strong, cheap baseline.
+
+## 7. Serving architecture
+
+1. **Candidate generation.** Friends of friends: about 1,000 × 1,000 = ~1M candidates per user, deduplicated and filtered (existing connections, blocked users).
+2. **Lightweight ranker.** Narrow the ~1M to a few thousand with cheap features (mutual-friend count, shared affiliations).
+3. **GNN scoring.** Score the remaining candidates by embedding similarity.
+4. **Re-ranking.** Business rules: diversity of sources, no repeated dismissed suggestions, privacy filters.
+5. **Precompute** PYMK lists daily for active users and store them in a key-value store; serve with a lookup.
+
+## 8. Evaluation, rollout, and monitoring
+
+- A/B test on accepted requests, with guardrails on dismissals, reports and spam requests.
+- **Delayed feedback:** a request may be accepted days later, so wait before counting negatives.
+- **Bias:** popular users accumulate suggestions and connections (rich get richer); cap exposure and monitor distribution.
+
+## 9. 2026 update
+
+- **Scalable graph learning.** Production systems use sampled GNNs or graph transformers trained on billions of edges, often with embeddings shared across products.
+- **Unified embeddings.** The same user embeddings frequently serve feed, groups and PYMK, so changes need cross-product evaluation.
+- **Privacy expectations.** Regulators and users scrutinize "how did they know?" suggestions; signals such as contact uploads and location need explicit consent and auditing.
+
+## 10. Follow-up questions
+
+- How would you handle a brand-new user with no connections?
+- How do you avoid suggesting people a user would not want to see (an ex, an abuser)?
+- How would you adapt the design for one-way follows instead of symmetric friendships?
+- How do you keep precomputed lists fresh when someone just made several new connections?

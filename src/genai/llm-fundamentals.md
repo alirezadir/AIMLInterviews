@@ -108,7 +108,7 @@ Evaluation is often the deciding topic in GenAI interviews, because classic accu
 
 ## 7. Multimodal and generative media
 
-- **Multimodal fusion.** Contrastive dual encoders (CLIP, SigLIP) align image and text embeddings. Adapter models (LLaVA) project vision features into the LLM token space. Native "omni" models (GPT-4o, Gemini) process mixed modalities end to end.
+- **Multimodal fusion.** Contrastive dual encoders (CLIP, SigLIP) align image and text embeddings. Adapter models (LLaVA) project vision features into the LLM token space. Native multimodal ("omni") models from the major labs take and produce mixed text, image and audio end to end.
 - **Vision-language models (VLMs).** A vision encoder (ViT, SigLIP) feeds a projector and an LLM. Training uses image-text pretraining and visual instruction tuning. Common tasks are VQA, OCR and document understanding, grounding, and UI understanding.
 - **Vision-language-action models (VLAs).** These extend VLMs to robot control. Actions are either discrete tokens (RT-2, OpenVLA) or continuous outputs from a diffusion or flow-matching head (π0).
 - **Diffusion vs. autoregressive generation.** Autoregressive models predict the next token and suit discrete, variable-length output. Diffusion models iteratively denoise and suit continuous, high-dimensional output such as images, video, and audio. Diffusion transformers (DiT), latent diffusion, classifier-free guidance, DDIM, and flow matching are the core vocabulary. Few-step distillation and consistency models reduce sampling cost.

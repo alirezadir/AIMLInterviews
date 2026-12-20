@@ -2,11 +2,21 @@
 
 [← Back to all modules](../README.md#resources)
 
-This page collects supplementary resources for the LLM, multimodal AI, RAG, agentic AI, and GenAI system-design topics covered in [ML Fundamentals](./ml-fundamental.md) and [ML System Design](./MLSD/ml-system-design.md).
+Supplementary resources for the LLM, multimodal, RAG, agentic AI and GenAI system-design topics in [GenAI fundamentals](./genai/llm-fundamentals.md) and [AI System Design](./MLSD/ml-system-design.md). Start with the free resources; use the courses when you want a structured path.
 
-## Educative.io
+_Last reviewed: December 2026._
 
-Choose resources based on the gap you need to close rather than completing every course.
+## Free resources
+
+- [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) (Andrej Karpathy) - Build backprop, a tokenizer and a GPT from scratch in code. The best preparation for AI coding rounds.
+- [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/chapter1/1) - Transformers, fine-tuning, and the Hugging Face stack, with runnable notebooks.
+- [The Big LLM Architecture Comparison](https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison) (Sebastian Raschka) - How current open-weight models differ: attention variants, MoE, normalization. Updated as new models ship.
+- [Lil'Log](https://lilianweng.github.io/) (Lilian Weng) - Deep, well-cited posts on agents, RLHF, hallucination and more.
+- [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (Anthropic) - When to use workflows versus agents, and the core agent patterns.
+
+## Courses (Educative.io)
+
+Choose courses based on the gap you need to close rather than completing every one.
 
 ### GenAI and LLM foundations
 
