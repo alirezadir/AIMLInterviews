@@ -1,70 +1,41 @@
+# Feature Engineering and Preprocessing
 
-# Feature preprocessing 
+> Part of the [Classic ML System Design](./classic-ml-system-design.md) track. For LLM tokenization and embeddings, see [GenAI and LLM Fundamentals](../genai/llm-fundamentals.md).
 
-## Text preprocessing 
-normalization -> tokenization -> token to ids
-* normalization 
-* tokenization 
-  * Word tokenization 
-  * Subword tokenization 
-  * Character tokenization 
-* token to ids
-  * lookup table 
-  * Hashing 
+In a design interview, describe how each raw input becomes model-ready features, where that transformation runs (batch, streaming, or request time), and how you keep training and serving consistent.
 
+## Tabular and categorical features
 
-## Text encoders: 
-Text -> Vector (Embeddings) 
-Two approaches: 
-  - Statistical 
-    - BoW: converts documents into word frequency vectors, ignoring word order and grammar
-    - TF-IDF: evaluates the importance of a word (term) in a document relative to a collection of documents. It is calculated as the product of two components:
+- **Numeric features.** Use standardization or min–max scaling for most models. Use log transforms for heavy-tailed counts, and bucketing when the relationship is non-monotonic. Tree models rarely need scaling.
+- **Categorical features.** Use one-hot encoding for low-cardinality values. For high-cardinality IDs (users, items, ads), use learned embeddings or the hashing trick, and reserve an "unknown" bucket for unseen values.
+- **Cross features.** Combine features (for example, `country × device`) when the model cannot learn the interaction easily. Wide-and-deep and DCN models learn such crosses automatically.
+- **Counting and aggregate features.** Use windowed counts and rates, such as clicks in the last 7 days. Compute them with point-in-time correctness to avoid label leakage.
+- **Missing values.** Impute with training-only statistics and add an "is missing" indicator when absence is informative.
 
-      - Term Frequency (TF): This component measures how frequently a term occurs in a specific document and is calculated as the ratio of the number of times a term appears in a document (denoted as "term_count") to the total number of terms in that document (denoted as "total_terms"). The formula for TF is:
+## Text
 
-        TF(t, d) = \frac{\text{term_count}}{\text{total_terms}}
+The pipeline is **normalization → tokenization → token IDs → encoder**.
 
-      - Inverse Document Frequency (IDF): This component measures the rarity of a term across the entire collection of documents and is calculated as the logarithm of the ratio of the total number of documents in the collection (denoted as "total_documents") to the number of documents containing the term (denoted as "document_frequency"). The formula for IDF is:
+- **Normalization.** Lowercasing, Unicode normalization, and punctuation or whitespace cleanup.
+- **Tokenization.** Word, subword (BPE, WordPiece, SentencePiece), or character level. Subword tokenization handles rare words without an enormous vocabulary.
+- **Token IDs.** Map tokens to IDs with a lookup table, or with hashing when the vocabulary is unbounded.
+- **Statistical encoders.** Bag-of-words counts and TF-IDF, where $\text{tf-idf}(t, d) = \text{tf}(t, d) \cdot \log\frac{N}{\text{df}(t)}$. They are cheap, interpretable, and strong lexical baselines.
+- **Learned encoders.** Word2Vec (CBOW predicts a word from its context; skip-gram predicts the context from a word) gives one static vector per word. Transformer encoders such as BERT or modern embedding models give contextual vectors, so the same word gets different embeddings in different sentences.
 
-        IDF(t) = \log\left(\frac{\text{total_documents}}{\text{document_frequency}}\right)
+## Images
 
-      The final TF-IDF score for a term "t" in a document "d" is obtained by multiplying the TF and IDF components:
-      TF-IDF(t,d)=TF(t,d)×IDF(t)
-  
-  - ML encoders 
-    - Embedding (look up) layer:  a trainable layer that converts categorical inputs, such as words or IDs, into continuous-valued vectors, allowing the network to learn meaningful representations of these inputs during training.
-    - Word2Vec: based on shallow neural networks and consists of two main approaches: Continuous Bag of Words (CBOW) and Skip-gram.
+Decode → resize or crop → normalize per channel → augment (training only). Encode with a pretrained CNN (ResNet, EfficientNet) or a vision transformer (ViT, CLIP, SigLIP, DINOv2). A ViT splits the image into fixed-size patches, embeds each patch, and processes the patch sequence with self-attention.
 
-      - CBOW (Continuous Bag of Words):
+## Video
 
-        In CBOW, the model predicts a target word based on the context words (words that surround it) within a fixed window.
-        It learns to generate the target word by taking the average of the embeddings of the context words.
-        CBOW is computationally efficient and works well for smaller datasets.
-      - Skip-gram:
+Decode frames → sample frames (uniform or keyframes) → resize → normalize.
 
-        In Skip-gram, the model predicts the context words (surrounding words) given a target word.
-        It learns to capture the relationships between the target word and its context words.
-        Skip-gram is particularly effective for capturing fine-grained semantic relationships and works well with large datasets.
-      
-      Both CBOW and Skip-gram use shallow neural networks to learn word embeddings. The resulting word vectors are dense and continuous, making them suitable for various NLP tasks, such as sentiment analysis, language modeling, and text classification. 
+- **Frame-level encoding.** Encode sampled frames with an image model, then pool or attend over frame embeddings. This is cheaper to train and serve.
+- **Video-level encoding.** Use 3D convolutions or video transformers (for example, ViViT) over the whole clip. This captures motion and temporal context better but costs more.
+- **Audio and transcripts.** Use ASR transcripts and audio embeddings as extra signals for search and moderation.
 
-    - transformer based e.g. BERT: consider context, different embeddings for same words in different context  
+## Training–serving consistency
 
-
-## Video preprocessing 
-Frame-level: 
-Decode frames -> sample frames -> resize -> scale, normalize, color correction 
-### Video encoders: 
-  - Video-level
-    - process whole video to create an embedding 
-    - 3D convolutions or Transformers used 
-    - more expensive, but captures temporal understanding
-    - Example: ViViT (Video Vision Transformer)
-  - Frame-level (from sampled frames and aggregate frame embeddings)
-    - less expensive (training and serving speed, compute power) 
-    - Example: ViT (Vision Transformer)
-      - by dividing images into non-overlapping patches and processing them through a self-attention mechanism, enabling it to analyze image content; it differs from the original Transformer, which was initially designed for sequential data, like text, and relied on 1D positional encodings.
-
-
-
-
+- Define each feature once and reuse the same code or feature store for training and serving.
+- Log the features used at serving time so future training data matches what the model actually saw.
+- Monitor feature distributions for drift, missing-value spikes, and schema changes.

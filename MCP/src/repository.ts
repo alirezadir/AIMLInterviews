@@ -11,10 +11,12 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 const REQUIRED_PATHS = [
   "README.md",
   "src/lc-coding.md",
-  "src/MLC/ml-coding.md",
   "src/ml-fundamental.md",
   "src/MLSD/ml-system-design.md",
 ];
+
+// `ai-coding.md` replaced `ml-coding.md`; accept either so older clones still resolve.
+const AI_CODING_PATHS = ["src/MLC/ai-coding.md", "src/MLC/ml-coding.md"];
 
 const BEHAVIOR_PATHS = ["src/behavior.md", "src/behavioral/behavior.md"];
 
@@ -93,6 +95,7 @@ export function readRepositoryFile(root: string, relativePath: string): string {
 function looksLikeRepository(directory: string): boolean {
   return (
     REQUIRED_PATHS.every((path) => existsSync(join(directory, path))) &&
+    AI_CODING_PATHS.some((path) => existsSync(join(directory, path))) &&
     BEHAVIOR_PATHS.some((path) => existsSync(join(directory, path)))
   );
 }

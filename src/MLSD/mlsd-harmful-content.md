@@ -113,9 +113,16 @@ Post Content (text, image, video) + Post Interactions (text + structured) + Auth
   * Demoting service (prob of harm with low confidence)
   * violation service (prob of harm with high confidence)
 
-### 8. Online Testing and Deployment  
+### 8. Online Testing and Deployment
+* Run the new model in shadow mode and compare its decisions with the current system and with human reviewers before acting on them.
+* Ramp gradually by surface and language. Measure the prevalence of harmful content (estimated by sampling and human review), the proactive detection rate, and user reports.
+* Track the false-positive rate through appeals that are overturned. Wrongful removals erode user trust.
 
 ### 9. Scaling, Monitoring, and Updates
+* Use a cascade: cheap filters and hash matching for known bad content first, then the multimodal model, then human review for low-confidence or high-impact cases.
+* Adversaries adapt quickly, so monitor for drift by content type and language, and retrain frequently with fresh human labels.
+* Feed reviewer decisions and appeal outcomes back into the training and evaluation sets.
+* Keep per-policy thresholds configurable so policy teams can respond to new abuse patterns without retraining.
 
 ### 10. Other topics 
 * biases by human labeling 
