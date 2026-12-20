@@ -30,11 +30,12 @@ A self-driving car drives with little or no human intervention. Autonomy levels 
 
 ### Perception building blocks
 
-- **2D detection.** Two-stage detectors (Faster R-CNN, Mask R-CNN) propose regions, then classify them. One-stage detectors (YOLO, SSD, RetinaNet with focal loss) predict boxes directly and suit real time. Transformer detectors ([DETR](https://github.com/facebookresearch/detr)) predict a set of objects without hand-built proposals or non-maximum suppression.
+- **2D detection.** Two-stage detectors (Faster R-CNN, Mask R-CNN) propose regions, then classify them. One-stage detectors (YOLO, SSD, RetinaNet with focal loss) predict boxes directly and suit real time. Transformer detectors ([DETR](https://github.com/facebookresearch/detr)) predict a set of objects without hand-built proposals or non-maximum suppression (NMS). DETR uses a CNN backbone and a transformer encoder–decoder whose object queries each output one class and box, so it handles a varying number of objects. Classic detectors instead remove duplicate boxes with NMS. See [object detection](./mlsd-object-detection.md) for more.
 - **3D detection.** From point clouds: 3D convolutions on voxels, or 2D convolutions on a bird's-eye-view (BEV) projection. Camera-only systems lift image features into BEV.
 - **Tracking.** Kalman filters (EKF), or learned trackers such as SORT and DeepSORT; TrackFormer extends DETR to tracking.
 - **Segmentation.** Semantic (a class per pixel) and instance (a class and identity per pixel).
-- **Localization.** Estimate the car's position and heading (visual odometry, learned models such as PoseNet), usually against an HD map.
+- **Localization.** Estimate the car's position and heading (visual odometry, learned models such as PoseNet and VLocNet++), usually against an HD map.
+- **Radar processing.** Radar returns are noisy and need cleanup (thresholding, FFT-based processing) before fusion.
 
 ### Behavior prediction
 
@@ -56,7 +57,10 @@ Given the route, the map and predictions, propose candidate trajectories, check 
 | Fast and Furious (Uber) | Detection, tracking, short-term forecasting | Voxelized LiDAR in BEV with time as a channel; a single-stage detector regresses boxes for current and future frames |
 | IntentNet (Uber) | Detection, intent, trajectory | Fuses LiDAR BEV with a rasterized HD map; predicts 8 intent classes (keep lane, turn left, …) |
 | ChauffeurNet (Waymo) | Prediction and planning | Imitation learning on a mid-level BEV representation |
-| Wayve "Learning to drive in a day" | End to end | RL learns lane following from scratch without an HD map |
+| Wayve "Learning to drive in a day" | End to end | RL learns lane following from scratch in under 20 minutes, without an HD map or hand-written rules |
+| Wayve "Learning to drive like a human" | End to end | Imitation learning plus RL, with auxiliary tasks (segmentation, depth, optical flow) for a better scene representation |
+
+**Fast and Furious in more detail.** LiDAR is quantized into a 3D voxel grid, height becomes the channel dimension, and time is a fourth dimension. Temporal information is merged either at the first layer (early fusion) or gradually (late fusion, which captures higher-level motion). Like SSD, it places predefined boxes at each feature-map location; one branch classifies each box as vehicle or not, and another regresses its box for the current frame and n − 1 future frames.
 
 ## Part 2. Worked example: will this pedestrian jaywalk?
 
@@ -95,13 +99,13 @@ Binary classification per tracked pedestrian: P(jaywalk within T seconds), from 
 - **Labels.** Per frame: pedestrian box, pose, activity tags (walking, standing, looking, crossing) and attributes; per clip: weather and time of day; per track: whether and when the pedestrian started crossing outside a crosswalk.
 - **Targeted collection.** In later iterations, pull scenes where a safety driver intervened for a pedestrian and label them first.
 - **Auto-labeling.** Once a model exists, it pre-labels and humans correct, which scales labeling.
-- **Splits and augmentation.** Split by drive (never by frame, to avoid leakage); augment brightness, blur and flips; synthesize rare scenarios in simulation.
+- **Splits and augmentation.** Split by drive (never by frame, to avoid leakage); augment brightness, blur, rotation and flips; synthesize rare scenarios in simulation or with generative models (GANs or diffusion).
 
 ### 6. Features
 
 | Group | Features |
 | --- | --- |
-| Pedestrian, local | Cropped image sequence of the last k frames; pose keypoints; activity |
+| Pedestrian, local | Cropped image sequence of the last k frames (for example detector features per box, such as Faster R-CNN fc6 vectors); pose keypoints (for example from OpenPose); activity |
 | Pedestrian, motion | Box history, speed, heading, distance to the curb |
 | Scene, global | Semantic segmentation of recent frames; nearby agents and their motion |
 | Map | Crosswalk locations, road width, traffic-light state, lane geometry |
@@ -112,14 +116,17 @@ Binary classification per tracked pedestrian: P(jaywalk within T seconds), from 
 - **Visual encoder:** a CNN per frame plus a GRU over time (or a 3D CNN or video transformer) on the pedestrian crops and scene context.
 - **Non-visual encoder:** a GRU over box, pose and speed history; embeddings for map and context features.
 - **Fusion:** compare early, late and hierarchical fusion in ablations.
-- **Head:** a fully connected classifier for P(jaywalk). Train with binary cross-entropy, weighted toward positives.
+- **Activity recognition** (if not provided upstream): a 3D CNN, or a CNN plus GRU over the crops.
+- **Head:** a fully connected classifier (or a random forest on fused features) for P(jaywalk). Train with binary cross-entropy, weighted toward positives. If detection is trained jointly, add its box regression (MSE or IoU) and classification losses.
+- **Example architecture:** see [Pedestrian crossing intention prediction](https://github.com/OSU-Haolin/Pedestrian_Crossing_Intention_Prediction) for a published hierarchical-fusion model.
 - Start from pretrained backbones; fine-tuning can begin with a few hundred 5–10 second clips at 30 fps.
 
 ### 8. Serving, rollout, and monitoring
 
 - Optimize for the car's hardware with pruning, quantization and TensorRT.
 - Validate in log replay and simulation before shadow mode on the road, then a limited rollout.
-- Monitor recall on rare cases: occlusion (a pedestrian stepping out from behind a van), poor lighting, groups and children. Feed hard cases back into labeling.
+- Monitor recall on rare cases: occlusion (a pedestrian stepping out from behind a van, which some stacks handle with "hallucinated" agents), poor lighting, imprecise visual signals, groups and children. Feed hard cases back into labeling.
+- The same model can also run on fixed traffic cameras, integrated with signals and surveillance systems, if the product is infrastructure rather than the car.
 
 ## 2026 update
 

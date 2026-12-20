@@ -34,7 +34,7 @@ Use these when a role still emphasizes recommendation, ranking, ads, search, or 
 | Module | What it covers |
 | --- | --- |
 | [Classic ML Fundamentals](src/ml-fundamental.md) | Supervised and unsupervised learning, evaluation, deep learning basics, and statistics. |
-| [Classic ML System Design](src/MLSD/classic-ml-system-design.md) | Case studies for recommendation, feed ranking, ads, search, and perception. |
+| [Classic ML System Design](src/MLSD/classic-ml-system-design.md) | The 9-step ML system design formula, plus case studies for recommendation, feed ranking, ads, search, and perception. |
 | [Classic ML coding questions](src/MLC/ai-coding.md#classic-ml--less-frequent) | Regression, trees, k-means, metrics, and preprocessing implementations. |
 
 ### Start here: study plans

@@ -54,6 +54,15 @@ This page focuses on what differs from video recommendation. For the shared funn
 | Social | Games friends own and play, friends' recent playtime |
 | Context | Time of day, day of week, device, active sales |
 
+**Game-specific signals worth mentioning.** Beyond metadata, games produce behavioral data that video does not:
+
+- **Engagement:** session length, play frequency, and retention (does the user come back to the game after a week?).
+- **Gameplay:** progress, levels completed, achievements, and the strategies or actions a player uses.
+- **Social interactions:** playing with friends, forming groups or alliances, sharing resources, and chat activity.
+- **Player preferences:** which game features (genre, mechanics, multiplayer, difficulty) a player gravitates to.
+
+**Representation.** IDs, language and city → learned embeddings; gender and age bucket → one-hot; price → normalized or bucketized; title and description → a pretrained text encoder such as BERT, optionally fine-tuned on game text; tags → averaged token embeddings (for example CBOW-style).
+
 Public data such as the [Steam games dataset](https://www.kaggle.com/datasets/trolukovich/steam-games-complete-dataset) has these fields and is useful for practice.
 
 ## 6. Models
@@ -62,11 +71,26 @@ Public data such as the [Steam games dataset](https://www.kaggle.com/datasets/tr
 - **Ranking:** a multi-task model predicting P(store visit), P(purchase or wishlist) and expected playtime, combined into one score. Price and discount features matter much more than in video.
 - **Re-ranking:** filter games the user already owns or cannot run; apply age ratings; diversify genres and price points; boost games friends play.
 
+### Candidate generation options
+
+| Option | Pros | Cons |
+| --- | --- | --- |
+| Matrix factorization | Fast to train (two embedding matrices) and serve (static embeddings) | Uses interactions only, so no profile or language features; new-user cold start |
+| **Two-tower network** (chosen) | Uses profile and search history; handles new users | Costlier training and serving |
+
 ## 7. Evaluation, rollout, and monitoring
 
 - A/B test on purchases and early playtime, with refund rate as a guardrail.
 - **Cold start for new releases:** rely on content features (genre, tags, trailer embeddings) and editorial or developer signals until interaction data arrives.
 - **Seasonality:** large sales events shift behavior sharply; evaluate on comparable periods.
+
+### Other extensions to discuss
+
+- **Exploration vs. exploitation:** multi-armed bandits give new or niche games some traffic while maximizing reward.
+- **Position and selection bias:** detect and correct them in the training logs.
+- **Negative feedback:** use dislikes, "not interested", and refunds as explicit negatives.
+- **Sequential behavior:** model the order of games played (session embeddings, or a sequence model over recent plays) to capture short-term intent.
+- **Query-aware recommendations:** if the user typed a query, combine query, item and developer embeddings with an attention layer over the user's history.
 
 ## 8. 2026 update
 
@@ -80,3 +104,11 @@ Public data such as the [Steam games dataset](https://www.kaggle.com/datasets/tr
 - How do you avoid recommending games a user already owns on another store?
 - How would you rank during a big sale, when price drives most behavior?
 - How do friends' activities change the design, and what are the privacy limits?
+
+## Further reading
+
+- [Content-based game recommender (Kaggle)](https://www.kaggle.com/code/fetenbasak/content-based-recommendation-game-recommender)
+- [Steam reviews NLP analysis (Kaggle)](https://www.kaggle.com/code/greentearus/steam-reviews-nlp-analysis)
+- [Collaborative denoising autoencoder on Steam data (Kaggle)](https://www.kaggle.com/code/krsnewwave/collaborative-denoising-autoencoder-steam)
+- [User-based CF, item-based CF and matrix factorization](https://github.com/manandesai/game-recommendation-engine)
+- [Collaborative filtering and content-based game recommendation](https://github.com/AudreyGermain/Game-Recommendation-System)
