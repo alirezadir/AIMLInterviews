@@ -1,5 +1,7 @@
 # Modern AI/ML System Design Practice Template
 
+[← Back to AI System Design](./ml-system-design.md)
+
 Use this worksheet with the [canonical system-design guide](./ml-system-design.md). Fill it under a 45-minute timer; skip sections that do not apply, but state why.
 
 ## 1. Scope

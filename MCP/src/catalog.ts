@@ -200,7 +200,11 @@ export function extractProblems(
     const base = row.answered ?? row.question!;
     const question = row.question?.title;
     const prompt = [
-      question && question !== title ? question : `Implement ${title}.`,
+      question && question !== title
+        ? question
+        : /[.?]$/.test(title)
+          ? title
+          : `Implement ${title}.`,
       `Difficulty: ${base.difficultyText || row.question?.difficultyText || "unspecified"}.`,
       `Tags: ${(base.tags.length ? base.tags : row.question?.tags ?? []).join(", ") || "unspecified"}.`,
     ].join(" ");

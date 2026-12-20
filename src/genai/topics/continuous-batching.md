@@ -1,5 +1,7 @@
 # Continuous Batching and LLM Serving Schedulers
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > Continuous (in-flight) batching schedules work one decode iteration at a time instead of one request at a time. It is the main reason vLLM, SGLang, TGI, and TensorRT-LLM reach high throughput, and it is a standard LLM-serving design question.
 
 ## What it is

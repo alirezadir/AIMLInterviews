@@ -1,5 +1,7 @@
 # GenAI Learning Resources
 
+[← Back to all modules](../README.md#resources)
+
 This page collects supplementary resources for the LLM, multimodal AI, RAG, agentic AI, and GenAI system-design topics covered in [ML Fundamentals](./ml-fundamental.md) and [ML System Design](./MLSD/ml-system-design.md).
 
 ## Educative.io

@@ -2,6 +2,8 @@
 
 # AI System Design Interview Guide (GenAI, Agentic AI, and ML)
 
+[← Back to all modules](../../README.md#interview-modules)
+
 AI/ML system-design interviews now span more than classical prediction systems. A prompt may require a recommender, an LLM application, retrieval-augmented generation (RAG), a multimodal pipeline, an autonomous agent, or a platform that serves several of these workloads. The interview is not a vocabulary test. It tests whether you can turn an ambiguous product goal into a measurable, safe, reliable, and economical production system.
 
 This is the canonical AIMLInterviews system-design guide. It puts GenAI and agentic systems first, because that is where most AI engineering loops now focus. Use the same core framework for every prompt, then take the branch that matches the system.
@@ -11,6 +13,25 @@ This is the canonical AIMLInterviews system-design guide. It puts GenAI and agen
 - **Model-level concepts** behind these designs: [GenAI, LLM, and Agentic AI Fundamentals](../genai/llm-fundamentals.md).
 
 ---
+
+## Contents
+
+- [1. What the interview measures](#1-what-the-interview-measures)
+- [2. The 12-step framework](#2-the-12-step-framework)
+- [3. Choose the right system mode](#3-choose-the-right-system-mode)
+- [4. Define success before components](#4-define-success-before-components)
+- [5. Draw the end-to-end architecture](#5-draw-the-end-to-end-architecture)
+- [6. Data, context, retrieval, and memory](#6-data-context-retrieval-and-memory)
+- [7. Models, adaptation, tools, and orchestration](#7-models-adaptation-tools-and-orchestration)
+- [8. Evaluation and experimentation](#8-evaluation-and-experimentation)
+- [9. Serving, latency, and cost](#9-serving-latency-and-cost)
+- [10. Safety, security, privacy, and reliability](#10-safety-security-privacy-and-reliability)
+- [11. Observability and continuous improvement](#11-observability-and-continuous-improvement)
+- [12. How to pace the interview](#12-how-to-pace-the-interview)
+- [13. Common failure modes in interview answers](#13-common-failure-modes-in-interview-answers)
+- [14. Practice prompts](#14-practice-prompts)
+- [15. Self-review checklist](#15-self-review-checklist)
+- [16. Focused study paths](#16-focused-study-paths)
 
 ## 1. What the interview measures
 

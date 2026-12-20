@@ -1,5 +1,7 @@
 # FlashAttention
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > FlashAttention computes exact attention without writing the $N \times N$ score matrix to GPU memory. Interviewers use it to test IO-aware thinking: the online-softmax recurrence, tiling, and why memory traffic matters more than FLOPs.
 
 ## What it is

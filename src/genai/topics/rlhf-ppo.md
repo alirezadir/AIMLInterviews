@@ -1,5 +1,7 @@
 # RLHF with Reward Models and PPO
 
+[← Back to GenAI fundamentals](../llm-fundamentals.md#deep-dive-topic-pages)
+
 > RLHF trains a reward model on human preference pairs and then optimizes the LLM against it with PPO under a KL leash to a reference model; interviewers ask about it because it is the canonical alignment pipeline and the baseline every newer method is compared to.
 
 ## What it is
