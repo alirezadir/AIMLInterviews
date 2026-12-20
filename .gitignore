@@ -1,15 +1,24 @@
 .DS_Store
 .ipynb_checkpoints
 .vscode/*
-.gitignore
 src/.*
 src/*/.*
 
+# Local agent and status notes (never published)
 /AGENTS.md
+/CLAUDE.md
+/HANDOFF.md
+/.claude/
 
 # Local translation workflow documentation
 /docs/translation-automation.md
 /docs/FARSI-AI-TRANSLATION-GUIDE.md
 
+# Python
 __pycache__/
 *.py[cod]
+.venv/
+
+# MCP build output and dependencies
+MCP/node_modules/
+MCP/dist/

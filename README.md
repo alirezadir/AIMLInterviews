@@ -77,3 +77,12 @@ Clone this repository first, then run the command from the clone or set `AIMLINT
 ## Contribution
 
 Feedback and contributions are very welcome :blush:. To contribute, open a pull request with your suggested changes.
+
+Before you open a pull request, run the same checks as CI:
+
+```bash
+pip install -r requirements.txt
+python -m unittest discover -s src/MLC/tests -p "test_*.py"   # AI Coding answers
+python -m unittest discover -s tests -p "test_*.py"           # translation tooling
+cd MCP && npm ci && npm test                                  # MCP tutor
+```

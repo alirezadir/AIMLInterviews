@@ -143,7 +143,6 @@ Raw sensor (lidar, camera, etc) data (image, point cloud)->  world understanding
     * Fuse BEV generated from the point cloud + HDMap info  to do detection, intention prediction, and trajectory prediction.
     * I: Voxelized LiDAR in BEV, Rasterized HDMap
     * O: detected objects, trajectory, 8-class intention (keep lane, turn left, etc)
-  ![]()
       ![stack](https://miro.medium.com/v2/resize:fit:720/0*u8FqnNniHgRr7bF2)
 
 * ### Behavior Prediction + Planning (Mid-to-Mid Model)
