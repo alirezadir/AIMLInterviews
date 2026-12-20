@@ -209,7 +209,7 @@
     - 推理要求：算力、延迟、内存 
     - 持续学习  
     - 可解释性 
-  - [常见神经网络架构](./mlsd-modeling-popular-archs.md)
+  - [常见神经网络架构](./classic/mlsd-modeling-popular-archs.md)
     
 - 数据集 
   - 采样
@@ -354,24 +354,24 @@
 - **基于 LLM 的推荐 / 个性化**（LLM 作为排序器或特征生成器）
 
 ### 推荐系统
-- **[视频/电影推荐](./mlsd-video-recom.md)**（Netflix、Youtube）
-- **[好友 / 关注推荐](./mlsd-pymk.md)**（Facebook、Twitter、LinkedIn）
-- **[活动推荐系统](./mlsd-event-recom.md)**（Eventbrite）
-- **[游戏推荐](./mlsd-game-recom.md)**
+- **[视频/电影推荐](./classic/mlsd-video-recom.md)**（Netflix、Youtube）
+- **[好友 / 关注推荐](./classic/mlsd-pymk.md)**（Facebook、Twitter、LinkedIn）
+- **[活动推荐系统](./classic/mlsd-event-recom.md)**（Eventbrite）
+- **[游戏推荐](./classic/mlsd-game-recom.md)**
 - **替代商品推荐**（Instacart）
 - **租房推荐**（Airbnb）
 - **地点推荐** 
   
 ### 搜索系统（检索、排序）
   - **文档搜索**
-    - **[文本查询搜索](./mlsd-search.md)**（全文、语义），
-    - **[图像/视频搜索](./mlsd-image-search.md)**， 
-    - **[多模态搜索](./mlsd-mm-video-search.md)**（MM Query）
+    - **[文本查询搜索](./classic/mlsd-search.md)**（全文、语义），
+    - **[图像/视频搜索](./classic/mlsd-image-search.md)**， 
+    - **[多模态搜索](./classic/mlsd-mm-video-search.md)**（MM Query）
     <!-- - Semantic Search system  -->
 ### 排序系统
-- **[信息流系统](./mlsd-newsfeed.md)**（排序）  
+- **[信息流系统](./classic/mlsd-newsfeed.md)**（排序）  
 - **广告投放系统**（检索、排序）
-  - **[广告点击预测](./mlsd-ads-ranking.md)**（排序）
+  - **[广告点击预测](./classic/mlsd-ads-ranking.md)**（排序）
 
 ### NLP
 - **实体链接系统（NLP 标注、推理）**
@@ -388,14 +388,14 @@
 ### AV
 - **自动驾驶汽车**
   - 感知、预测与规划
-  - [行人闯红灯检测](./mlsd-av.md)
+  - [行人闯红灯检测](./classic/mlsd-av.md)
 - **网约车匹配系统**
 
 ## 其他
 - **邻近服务 / Yelp**
 - **外卖配送时间估计**
 - **有害内容 / 垃圾信息检测系统**
-  - [多模态有害内容检测](./mlsd-harmful-content.md)  
+  - [多模态有害内容检测](./classic/mlsd-harmful-content.md)  
   - 欺诈检测系统
 - **医疗诊断系统**
 
@@ -508,7 +508,7 @@
 
 # 4. 大厂中的机器学习
 
-在掌握基础之后，我强烈建议你去阅读不同公司的机器学习系统相关博客。你可以参考 [ML at Companies](ml-companies.md) 这一节中的一些资源。
+在掌握基础之后，我强烈建议你去阅读不同公司的机器学习系统相关博客。你可以参考 [ML at Companies](classic/ml-companies.md) 这一节中的一些资源。
 
 # 更多资源
 

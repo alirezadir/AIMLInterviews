@@ -1,6 +1,6 @@
 # Harmful Content Detection
 
-[← Back to Classic ML System Design](./classic-ml-system-design.md)
+[← Back to Classic ML System Design](../classic-ml-system-design.md)
 
 > Detect posts that violate policy (violence, nudity, hate speech) so they can be removed or demoted. **Core pattern:** multimodal, multi-task classification with human review and appeals in the loop.
 

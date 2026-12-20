@@ -1,6 +1,6 @@
 # Ads Click Prediction
 
-[← Back to Classic ML System Design](./classic-ml-system-design.md)
+[← Back to Classic ML System Design](../classic-ml-system-design.md)
 
 > Predict the probability that a user clicks an ad, so the ad system can rank and price ads. **Core pattern:** calibrated pointwise CTR prediction inside a retrieval → ranking → auction funnel.
 

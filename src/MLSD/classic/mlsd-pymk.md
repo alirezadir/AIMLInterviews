@@ -1,6 +1,6 @@
 # People You May Know (Friend Recommendation)
 
-[← Back to Classic ML System Design](./classic-ml-system-design.md)
+[← Back to Classic ML System Design](../classic-ml-system-design.md)
 
 > Recommend people a user is likely to connect with on a social network. **Core pattern:** link prediction on the social graph, with friends-of-friends candidate generation and a graph neural network scorer.
 

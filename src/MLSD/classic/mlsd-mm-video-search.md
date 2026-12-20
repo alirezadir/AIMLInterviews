@@ -1,6 +1,6 @@
 # Multimodal Video Search
 
-[← Back to Classic ML System Design](./classic-ml-system-design.md)
+[← Back to Classic ML System Design](../classic-ml-system-design.md)
 
 > Given a text query, return the most relevant videos using both their visual content and their text metadata. **Core pattern:** text-to-video embedding retrieval fused with lexical search, then ranking.
 

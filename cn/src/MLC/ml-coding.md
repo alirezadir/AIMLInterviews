@@ -101,7 +101,7 @@ uv run --with numpy python -m unittest discover -s src/MLC/tests -p "test_*.py"
 ## 扩展练习
 
 - [PyTorch ML 编码题库](./pytorch-ml-coding.md) 是按框架组织的扩展练习；上面的四张表才是本章的权威题目索引。
-- [旧版 notebooks](./notebooks/) 继续用于可视化与探索性练习。权威目录只链接当前仍作为答案或补充材料使用的 notebook。
+- [旧版 notebooks](./notebooks) 继续用于可视化与探索性练习。权威目录只链接当前仍作为答案或补充材料使用的 notebook。
 - [Agentic AI Systems 面试准备](https://github.com/alirezadir/Agentic-AI-Systems/tree/main/06_interview_prep) 提供与本页智能体编程题互补的系统设计内容。
 
 ## 难度与公司标签规则

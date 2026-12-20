@@ -14,6 +14,8 @@
 
 [English](README.md) | [简体中文](README-CN.md) | فارسی
 
+> **توجه:** این ترجمه در حال به‌روزرسانی برای هماهنگی با [نسخهٔ انگلیسی](README.md) بازطراحی‌شده در دسامبر ۲۰۲۶ است. تا پایان به‌روزرسانی، برخی بخش‌ها و پیوندها ممکن است با نسخهٔ انگلیسی متفاوت باشند.
+
 [![مجوز: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![سبک کد: black](https://img.shields.io/badge/code%20style-black-000.svg)](https://github.com/psf/black) [![GitHub stars](https://img.shields.io/github/stars/alirezadir/AIMLInterviews?style=social)](https://github.com/alirezadir/AIMLInterviews/stargazers) [![GitHub forks](https://img.shields.io/github/forks/alirezadir/AIMLInterviews?style=social)](https://github.com/alirezadir/AIMLInterviews/network) [![آخرین commit](https://img.shields.io/github/last-commit/alirezadir/AIMLInterviews)](https://github.com/alirezadir/AIMLInterviews/commits/main) [![GitHub issues](https://img.shields.io/github/issues/alirezadir/AIMLInterviews)](https://github.com/alirezadir/AIMLInterviews/issues) [![مشارکت‌کنندگان](https://img.shields.io/github/contributors/alirezadir/AIMLInterviews)](https://github.com/alirezadir/AIMLInterviews/graphs/contributors)
 
 # مصاحبه‌های هوش مصنوعی و یادگیری ماشین :robot:

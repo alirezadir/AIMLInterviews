@@ -1,6 +1,6 @@
 # Event Recommendation
 
-[← Back to Classic ML System Design](./classic-ml-system-design.md)
+[← Back to Classic ML System Design](../classic-ml-system-design.md)
 
 > Recommend upcoming events (concerts, meetups, sports) a user is likely to attend. **Core pattern:** learning to rank for short-lived, location-bound items with constant cold start.
 
