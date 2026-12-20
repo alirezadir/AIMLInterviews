@@ -384,7 +384,7 @@ Narrate priorities. If the interviewer redirects you, treat that as signal, not 
 
 ### Agentic AI
 
-- Design a support agent that can answer, troubleshoot, take bounded actions, and hand off to a human.
+- [Design a support agent that can answer, troubleshoot, take bounded actions, and hand off to a human](./genai/customer-support-agent.md) (worked answer).
 - Design a research agent that produces a source-supported report.
 - Design a coding agent that works in a repository and submits changes.
 - Design durable state for a multi-agent workflow that can pause and resume.
@@ -395,7 +395,7 @@ Narrate priorities. If the interviewer redirects you, treat that as signal, not 
 ### Generative AI and RAG
 
 - Design a multi-turn assistant for ten million daily users.
-- Design an access-controlled enterprise knowledge assistant with citations.
+- [Design an access-controlled enterprise knowledge assistant with citations](./genai/enterprise-knowledge-assistant.md) (worked answer).
 - Design a model gateway that routes among hosted and self-hosted models.
 - Design a large-scale LLM inference platform with streaming and tenant SLOs.
 - Design a system that evaluates and safely releases prompt and model changes.
