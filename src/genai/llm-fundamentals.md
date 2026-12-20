@@ -24,6 +24,7 @@ Each **deep-dive** link below opens a short topic page with the algorithm, what 
 | Architecture | [Transformer and attention](./topics/transformer-attention.md) · [Positional encodings and RoPE](./topics/positional-encodings.md) · [MQA, GQA, and MLA](./topics/gqa-mqa.md) · [Mixture of experts](./topics/mixture-of-experts.md) |
 | Post-training | [SFT](./topics/sft.md) · [LoRA and QLoRA](./topics/lora.md) · [RLHF with PPO](./topics/rlhf-ppo.md) · [DPO](./topics/dpo.md) · [GRPO and RLVR](./topics/grpo.md) · [Distillation](./topics/distillation.md) |
 | Inference | [KV cache and PagedAttention](./topics/kv-cache.md) · [Continuous batching](./topics/continuous-batching.md) · [Speculative decoding](./topics/speculative-decoding.md) · [FlashAttention](./topics/flash-attention.md) · [Quantization](./topics/quantization.md) · [Decoding strategies](./topics/decoding-strategies.md) |
+| Applications | [Tokenization and BPE](./topics/tokenization.md) · [RAG](./topics/rag.md) · [Agents and tool use](./topics/agents-tool-use.md) · [LLM evaluation](./topics/llm-evaluation.md) · [Prompt injection and guardrails](./topics/prompt-injection.md) |
 
 ## 1. Transformer and LLM internals
 
@@ -33,7 +34,7 @@ Each **deep-dive** link below opens a short topic page with the algorithm, what 
 - **Positional information.** Learned and sinusoidal encodings are absolute. RoPE rotates queries and keys so their dot product depends on relative position. ALiBi adds a distance penalty. Long-context extension uses position interpolation, NTK scaling, or YaRN.
 - **Block internals.** Modern decoders use pre-norm residual blocks, RMSNorm, and gated MLPs such as SwiGLU.
 - **Mixture of experts (MoE).** A router sends each token to the top-k experts, so active parameters are much smaller than total parameters. Load balancing and expert parallelism are the hard parts.
-- **Tokenization.** Byte-level BPE and SentencePiece trade vocabulary size against sequence length. Tokenization explains many quirks, such as poor arithmetic and multilingual cost differences.
+- **Tokenization.** Byte-level BPE and SentencePiece trade vocabulary size against sequence length. Tokenization explains many quirks, such as poor arithmetic and multilingual cost differences. Deep dive: [tokenization and BPE](./topics/tokenization.md).
 - **Scaling laws.** Chinchilla-style laws relate loss to parameters and tokens for a fixed compute budget. In practice, models are often trained past compute-optimal to make inference cheaper.
 
 ## 2. Training: pretraining to post-training
@@ -79,7 +80,7 @@ Key talking points:
 
 - **Decoding.** Greedy, beam search, temperature, top-k, top-p, and min-p trade diversity against coherence. Structured decoding constrains output to a JSON schema or grammar.
 - **In-context learning.** Zero-shot and few-shot prompting, chain-of-thought, and self-consistency. Reasoning models scale test-time compute by thinking longer before answering.
-- **Adding knowledge.** RAG grounds answers in fresh or private data and supports citations. Long context is simpler but costs more per request. Fine-tuning changes behavior and style rather than reliably adding facts. Many production systems combine RAG with light fine-tuning.
+- **Adding knowledge.** RAG grounds answers in fresh or private data and supports citations. Long context is simpler but costs more per request. Fine-tuning changes behavior and style rather than reliably adding facts. Many production systems combine RAG with light fine-tuning. Deep dive: [RAG](./topics/rag.md).
 - **Context engineering.** Decide what goes into the context window, in what order, and what gets summarized or dropped. This is often the biggest quality lever in applications.
 
 ## 5. Agentic AI fundamentals
@@ -91,7 +92,7 @@ An agent is a model running in a loop: it reads state, chooses an action (often 
 - **Planning.** Patterns include ReAct (interleaved reasoning and acting), plan-then-execute, and reflection or self-critique loops.
 - **Memory.** Short-term memory is the context window. Long-term memory stores facts or episodes in a retrievable store. Summarization and eviction keep the context within budget.
 - **Multi-agent systems.** An orchestrator delegates to specialist subagents with isolated context. This helps with parallel or very broad tasks but adds cost and coordination failures.
-- **Reliability and safety.** Use idempotent tools, retries with backoff, human approval for side effects, sandboxing, and defenses against prompt injection from tool outputs.
+- **Reliability and safety.** Use idempotent tools, retries with backoff, human approval for side effects, sandboxing, and defenses against prompt injection from tool outputs. Deep dives: [agents and tool use](./topics/agents-tool-use.md) and [prompt injection and guardrails](./topics/prompt-injection.md).
 
 For agent system design and implementation depth, see the [Agentic AI Systems repo](https://github.com/alirezadir/Agentic-AI-Systems) and the agentic questions in [AI Coding](../MLC/ai-coding.md).
 
@@ -105,6 +106,8 @@ Evaluation is often the deciding topic in GenAI interviews, because classic accu
 - **Agents.** Measure task success, step efficiency, tool-selection accuracy, cost, and safety violations over full trajectories.
 - **Online evaluation.** Use A/B tests, user feedback, and guardrail metrics. Arena-style Elo is useful for comparing general chat quality.
 - **Safety.** Red-teaming, jailbreak and prompt-injection robustness, and hallucination and calibration checks.
+
+Deep dive: [LLM evaluation](./topics/llm-evaluation.md).
 
 ## 7. Multimodal and generative media
 
