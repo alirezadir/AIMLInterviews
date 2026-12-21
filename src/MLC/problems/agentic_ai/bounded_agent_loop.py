@@ -39,13 +39,14 @@ def run_agent_loop(
         trace.append(action)
         if isinstance(action, FinalAnswer):
             return action.text, trace
-        signature = (action.name, repr(action.arguments))
+        arguments = dict(action.arguments)
+        signature = (action.name, repr(sorted(arguments.items())))
         if signature in seen:
             raise RuntimeError("repeated identical tool call detected")
         seen.add(signature)
         if action.name not in tools:
             raise KeyError(f"unknown tool: {action.name}")
-        result = tools[action.name](**dict(action.arguments))
+        result = tools[action.name](**arguments)
         trace.append(result)
     raise RuntimeError("agent exceeded its step budget")
 
