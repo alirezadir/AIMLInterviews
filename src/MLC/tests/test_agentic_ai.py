@@ -95,6 +95,22 @@ class AgenticAIAnswersTest(unittest.TestCase):
         self.assertEqual(answer, "result=8")
         self.assertEqual(len(trace), 3)
 
+    def test_reordered_keyword_arguments_do_not_repeat_a_tool_call(self):
+        actions = iter([
+            ToolCall("search", (("query", "RAG"), ("page", 1))),
+            ToolCall("search", (("query", "RAG"), ("page", 2))),
+            ToolCall("search", (("page", 2), ("query", "RAG"))),
+            FinalAnswer("done"),
+        ])
+        calls: list[tuple[str, int]] = []
+
+        def search(query: str, page: int) -> None:
+            calls.append((query, page))
+
+        with self.assertRaisesRegex(RuntimeError, "repeated identical tool call"):
+            run_agent_loop(lambda trace: next(actions), {"search": search})
+        self.assertEqual(calls, [("RAG", 1), ("RAG", 2)])
+
 
 if __name__ == "__main__":
     unittest.main()
