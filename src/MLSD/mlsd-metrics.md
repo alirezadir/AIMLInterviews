@@ -2,7 +2,7 @@
 
 [← Back to Classic ML System Design](./classic-ml-system-design.md)
 
-Pick metrics in layers: the user or business outcome, model or retrieval quality, safety, and system cost and latency. For each primary metric, name a counter-metric that must not regress. See [Section 4 of the system design guide](./ml-system-design.md#4-define-success-before-components) for the full scorecard.
+Pick metrics in layers: the user or business outcome, model or retrieval quality, safety, and system cost and latency. For each primary metric, name a counter-metric that must not regress. See [Step 2 of the AI System Design Formula](./ml-system-design.md#step-2-metrics) for the full scorecard.
 
 ## GenAI, RAG, and agent metrics
 
