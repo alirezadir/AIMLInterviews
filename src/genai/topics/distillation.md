@@ -31,7 +31,7 @@ $$
 
 ## What you should be able to write
 
-- The temperature-scaled distillation loss with the $\tau^2$ factor and correct `F.kl_div` argument order (AIC-GEN-008 in the [question bank](../../MLC/ai-coding.md)).
+- The temperature-scaled distillation loss with the $\tau^2$ factor and correct `F.kl_div` argument order (AIC-GEN-008 in the [question bank](../../MLC/ml-coding.md)).
 - A per-token LM distillation loss with masking over response tokens.
 - An on-policy distillation step: student generates, teacher scores, compute reverse KL per token.
 - An explanation of why forward KL is mode-covering and reverse KL is mode-seeking.

@@ -1,10 +1,10 @@
-# PyTorch-specific AI Coding: Example Questions and Answers
+# PyTorch-specific ML Coding: Example Questions and Answers
 
-[← Back to AI Coding](./ai-coding.md)
+[← Back to ML Coding](./ml-coding.md)
 
-This page is the framework-specific companion to the main AI Coding chapter: a timed PyTorch mock interview, then about 150 practice questions with concise reference responses. The [AI Coding question bank](./ai-coding.md#question-bank) indexes the implementation problems with tested code answers.
+This page is the framework-specific companion to the main ML Coding chapter: a timed PyTorch mock interview, then about 150 practice questions with concise reference responses. The [ML Coding question bank](./ml-coding.md#question-bank) indexes the implementation problems with tested code answers.
 
-The answers are representative, not the only acceptable solutions. In a live interview, state assumptions, discuss trade-offs, handle edge cases, and explain how the code would be tested. Difficulty labels follow the [AI Coding rubric](./ai-coding.md#how-to-use-this-chapter).
+The answers are representative, not the only acceptable solutions. In a live interview, state assumptions, discuss trade-offs, handle edge cases, and explain how the code would be tested. Difficulty labels follow the [ML Coding rubric](./ml-coding.md#how-to-use-this-chapter).
 
 ## Contents
 
@@ -930,4 +930,4 @@ The following 50-question supplement is based on the GitHub-formatted excerpt su
 10. **What changes before moving notebook code into production?** — **Difficulty:** Medium
     Extract configuration and reusable modules, remove hidden state, add validation and tests, make preprocessing reproducible, add logging/checkpointing/error handling, pin dependencies, profile resource use, define artifact/version contracts, and document deployment and rollback behavior.
 
-For LLM, generative-AI, and agent implementation problems with tested code answers, see the [AI Coding question bank](./ai-coding.md#question-bank).
+For LLM, generative-AI, and agent implementation problems with tested code answers, see the [ML Coding question bank](./ml-coding.md#question-bank).

@@ -15,8 +15,8 @@ const REQUIRED_PATHS = [
   "src/MLSD/ml-system-design.md",
 ];
 
-// `ai-coding.md` replaced `ml-coding.md`; accept either so older clones still resolve.
-const AI_CODING_PATHS = ["src/MLC/ai-coding.md", "src/MLC/ml-coding.md"];
+// The chapter was briefly named `ai-coding.md`; accept either so older clones still resolve.
+const AI_CODING_PATHS = ["src/MLC/ml-coding.md", "src/MLC/ai-coding.md"];
 
 const BEHAVIOR_PATHS = ["src/behavior.md", "src/behavioral/behavior.md"];
 

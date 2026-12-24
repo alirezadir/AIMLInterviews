@@ -49,7 +49,7 @@ The total loss adds a value loss $c_v (V_\psi(s_t) - \hat{R}_t)^2$ (often also c
 ## What you should be able to write
 
 - The Bradley-Terry reward-model loss from paired scores.
-- The PPO clipped loss from `logp_new`, `logp_old`, `advantages`, and a mask (AIC-GEN-009 in the [question bank](../../MLC/ai-coding.md); answer: [ppo_clip_loss.py](../../MLC/problems/genai/ppo_clip_loss.py)).
+- The PPO clipped loss from `logp_new`, `logp_old`, `advantages`, and a mask (AIC-GEN-009 in the [question bank](../../MLC/ml-coding.md); answer: [ppo_clip_loss.py](../../MLC/problems/genai/ppo_clip_loss.py)).
 - GAE as a reverse loop over time steps.
 - The per-token KL-shaped reward and where the reward-model score is placed.
 

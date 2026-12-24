@@ -34,7 +34,7 @@ Shapes: rewards are `(B, G)`, advantages are `(B, G)` broadcast to `(B*G, T)`, a
 
 ## What you should be able to write
 
-- Group-normalized advantages from a `(B, G)` reward tensor (AIC-GEN-010 in the [question bank](../../MLC/ai-coding.md); answer: [grpo_advantages.py](../../MLC/problems/genai/grpo_advantages.py)).
+- Group-normalized advantages from a `(B, G)` reward tensor (AIC-GEN-010 in the [question bank](../../MLC/ml-coding.md); answer: [grpo_advantages.py](../../MLC/problems/genai/grpo_advantages.py)).
 - The full GRPO loss with clipping, the k3 KL estimator, and masked token aggregation.
 - A simple verifier reward: parse the final boxed answer, compare to ground truth, and add a format bonus.
 - An explanation of why a group where every reward is equal contributes zero gradient.
