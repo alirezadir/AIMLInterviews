@@ -1,6 +1,6 @@
 # <a name="breadth"></a> Classic ML Fundamentals (Breadth)
 
-[← Back to all modules](../README.md#classic-ml-track)
+[← Back to all modules](../README.md#interview-modules)
 
 > **Classic ML track.** For AI engineering roles, start with [GenAI, LLM, and Agentic AI Fundamentals](./genai/llm-fundamentals.md). Use this page when a role still covers general ML breadth, such as applied science, ranking and recommendation, or data science.
 

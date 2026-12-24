@@ -11,7 +11,7 @@ export function createFixtureRepository(): string {
       "## Common Questions",
       "- How would you find two values that sum to a target?",
     ].join("\n"),
-    "src/MLC/ai-coding.md": [
+    "src/MLC/ml-coding.md": [
       "# AI coding",
       "## 1. AI coding questions with answers",
       "### LLMs",

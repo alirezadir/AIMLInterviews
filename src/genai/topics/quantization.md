@@ -40,7 +40,7 @@ For symmetric INT8, $z = 0$ and $s = \max|x| / 127$.
 - Symmetric and asymmetric quantize and dequantize functions, per-tensor and per-group, plus the reconstruction error.
 - A W8 or W4 linear layer that stores `int8` weights and scales and dequantizes in the forward pass.
 - A memory calculation for weights plus KV cache at a given precision, batch size, and context length.
-- An experiment that quantizes a small LM and reports perplexity, task accuracy, memory, and latency (AIC-ENG-055 in the [question bank](../../MLC/ai-coding.md)).
+- An experiment that quantizes a small LM and reports perplexity, task accuracy, memory, and latency (AIC-ENG-055 in the [question bank](../../MLC/ml-coding.md)).
 
 ## Key trade-offs and focus points
 

@@ -35,7 +35,7 @@ The gradient scales each pair by $\sigma(\hat{r}_\theta(x,y_l) - \hat{r}_\theta(
 
 ## What you should be able to write
 
-- The DPO loss from four log-prob vectors and $\beta$ (AIC-GEN-004 in the [question bank](../../MLC/ai-coding.md); answer: [dpo_loss.py](../../MLC/problems/genai/dpo_loss.py)).
+- The DPO loss from four log-prob vectors and $\beta$ (AIC-GEN-004 in the [question bank](../../MLC/ml-coding.md); answer: [dpo_loss.py](../../MLC/problems/genai/dpo_loss.py)).
 - `get_batch_logps(logits, labels, mask)` with the shift-by-one, `gather`, and masked sum.
 - The four-line derivation from the RLHF objective to the DPO loss.
 - Logging metrics: implicit reward of chosen and rejected, reward accuracy, and margin.

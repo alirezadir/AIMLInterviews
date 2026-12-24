@@ -34,7 +34,7 @@ Trainable parameters per layer: $r(d_{in} + d_{out})$ instead of $d_{in} d_{out}
 
 ## What you should be able to write
 
-- A `LoRALinear` module that wraps `nn.Linear`, freezes it, and adds $A$, $B$, and scaling in about 10 lines (AIC-GEN-001 in the [question bank](../../MLC/ai-coding.md); answer: [lora_linear.py](../../MLC/problems/genai/lora_linear.py)).
+- A `LoRALinear` module that wraps `nn.Linear`, freezes it, and adds $A$, $B$, and scaling in about 10 lines (AIC-GEN-001 in the [question bank](../../MLC/ml-coding.md); answer: [lora_linear.py](../../MLC/problems/genai/lora_linear.py)).
 - `apply_lora(model, target_modules)` that swaps matching linear layers, and `merge_lora` that folds the update back into $W_0$.
 - A proof that merged and unmerged outputs match, and a count of trainable versus total parameters.
 - A memory estimate for full fine-tuning versus LoRA versus QLoRA on a 7B or 70B model.

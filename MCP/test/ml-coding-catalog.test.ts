@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { extractProblems } from "../src/catalog.js";
 import { findRepositoryRoot, readRepositoryFile } from "../src/repository.js";
 
-const SOURCE_PATH = "src/MLC/ai-coding.md";
+const SOURCE_PATH = "src/MLC/ml-coding.md";
 const ANSWERED_HEADER = `| ID | Problem | Difficulty | Tags | Evidence | Answer |
 | --- | --- | --- | --- | --- | --- |`;
 const BANK_HEADER = `| ID | Question | Difficulty | Tags | Evidence |
@@ -106,7 +106,7 @@ test("legacy priority ML coding tables remain supported", () => {
   assert.deepEqual(legacy[0].companies, ["Meta", "Uber"]);
 });
 
-test("real ai-coding.md catalogs every AIC ID exactly once", (context) => {
+test("real ml-coding.md catalogs every AIC ID exactly once", (context) => {
   const root = findRepositoryRoot(dirname(fileURLToPath(import.meta.url)));
   if (!root) {
     context.skip("AIMLInterviews repository not found above the test directory");
@@ -131,6 +131,8 @@ test("real ai-coding.md catalogs every AIC ID exactly once", (context) => {
 
   assert.ok(expectedIds.size > 0);
   assert.equal(ids.length, new Set(ids).size, "no duplicate IDs");
+  const attention = problems.find((problem) => problem.id.endsWith(":aic-llm-002"));
+  assert.ok(attention?.companies.includes("Anthropic"), "Companies column is parsed");
   assert.deepEqual(new Set(ids), expectedIds);
   for (const problem of problems) {
     assert.ok(problem.difficulty, `${problem.id} has a difficulty`);

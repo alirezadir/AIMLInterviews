@@ -199,6 +199,13 @@ export function extractProblems(
     const title = row.answered?.title ?? row.question!.title;
     const base = row.answered ?? row.question!;
     const question = row.question?.title;
+    // Tables without a Tags column fall back to the category heading as a tag.
+    const tags = base.tags.length
+      ? base.tags
+      : row.question?.tags.length
+        ? row.question.tags
+        : [slugify(base.sourceHeading)].filter(Boolean);
+    const companies = unique([...base.companies, ...(row.question?.companies ?? [])]);
     const prompt = [
       question && question !== title
         ? question
@@ -206,15 +213,15 @@ export function extractProblems(
           ? title
           : `Implement ${title}.`,
       `Difficulty: ${base.difficultyText || row.question?.difficultyText || "unspecified"}.`,
-      `Tags: ${(base.tags.length ? base.tags : row.question?.tags ?? []).join(", ") || "unspecified"}.`,
+      `Tags: ${tags.join(", ") || "unspecified"}.`,
     ].join(" ");
     addProblem(problems, {
       id: makeCatalogId(sourcePath, row.id),
       title,
       prompt,
       difficulty: base.difficulty ?? row.question?.difficulty,
-      tags: base.tags.length ? base.tags : row.question?.tags ?? [],
-      companies: [],
+      tags,
+      companies,
       answerPaths: row.answered?.answerPaths ?? [],
       sourcePath,
       sourceLine: base.sourceLine,
@@ -233,6 +240,7 @@ interface IdTableEntry {
   difficulty?: Difficulty;
   difficultyText: string;
   tags: string[];
+  companies: string[];
   answerPaths?: string[];
   sourceLine: number;
   sourceHeading: string;
@@ -272,6 +280,7 @@ function parseIdTableRow(
     difficulty: parseDifficulty(difficultyText),
     difficultyText,
     tags: parseList(stripMarkdown(cell("tags") ?? "")) ?? [],
+    companies: parseCompanies(stripMarkdown(cell("companies") ?? "")) ?? [],
     answerPaths: answerCell === undefined ? undefined : extractLinkTargets(answerCell),
   };
 }
@@ -574,4 +583,11 @@ function compareProblems(left: Problem, right: Problem): number {
     left.sourcePath.localeCompare(right.sourcePath) ||
     left.sourceLine - right.sourceLine
   );
+}
+
+function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }

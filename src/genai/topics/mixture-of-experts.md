@@ -40,7 +40,7 @@ tokens per batch. Overflow tokens are dropped: they skip that expert and pass th
 **Expert parallelism (EP).** Experts are sharded across GPUs. Each MoE layer does an **all-to-all dispatch** (tokens go to the GPUs that hold their experts), local expert compute, then an **all-to-all combine**. EP is combined with data, tensor, and pipeline parallelism. Device-limited routing, which caps how many nodes a token can reach, bounds communication.
 
 ## What you should be able to write
-- A top-$k$ router with capacity limits, gate renormalization, and dispatch and combine ([question bank](../../MLC/ai-coding.md), AIC-LLM-017).
+- A top-$k$ router with capacity limits, gate renormalization, and dispatch and combine ([question bank](../../MLC/ml-coding.md), AIC-LLM-017).
 - The Switch auxiliary loss from router probabilities and assignments.
 - Capacity math: given $T$, $E$, $k$, and a capacity factor, compute the buffer size and expected drops.
 - Parameter and FLOP accounting for total versus active parameters (AIC-LLM-019).
