@@ -1,10 +1,10 @@
 # Enterprise Knowledge Assistant (RAG with Permissions and Citations)
 
-[← Back to AI System Design](../ml-system-design.md#14-practice-prompts)
+[← Back to AI System Design](../ml-system-design.md#1-worked-answers)
 
 > Employees ask questions in natural language and get answers grounded in internal documents, with citations, and never from documents they are not allowed to see. **Core pattern:** permission-aware hybrid retrieval → reranking → grounded generation with citations → evaluation that separates retrieval from generation.
 
-This is a worked answer to the practice prompt "Design an access-controlled enterprise knowledge assistant with citations". It follows the [12-step framework](../ml-system-design.md#2-the-12-step-framework). For the underlying technique, see the [RAG deep dive](../../genai/topics/rag.md).
+This is a worked answer to the practice prompt "Design an access-controlled enterprise knowledge assistant with citations". It follows the [AI System Design Formula](../ml-system-design.md#2-the-ai-system-design-formula). For the underlying technique, see the [RAG deep dive](../../genai/topics/rag.md).
 
 ## 1. Clarify the problem
 

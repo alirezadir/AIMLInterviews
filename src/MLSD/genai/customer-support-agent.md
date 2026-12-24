@@ -1,10 +1,10 @@
 # Customer Support Agent (Bounded Actions and Human Handoff)
 
-[← Back to AI System Design](../ml-system-design.md#14-practice-prompts)
+[← Back to AI System Design](../ml-system-design.md#1-worked-answers)
 
 > A chat agent for an online retailer answers questions, looks up orders, takes a few low-risk actions such as refunds under a limit, and hands off to a human when it should. **Core pattern:** intent routing → workflow for known tasks, bounded agent for the rest → policy checks in code → approval and handoff → trajectory evaluation.
 
-This is a worked answer to the practice prompt "Design a support agent that can answer, troubleshoot, take bounded actions, and hand off to a human". It follows the [12-step framework](../ml-system-design.md#2-the-12-step-framework). For the underlying technique, see the [agents and tool use deep dive](../../genai/topics/agents-tool-use.md).
+This is a worked answer to the practice prompt "Design a support agent that can answer, troubleshoot, take bounded actions, and hand off to a human". It follows the [AI System Design Formula](../ml-system-design.md#2-the-ai-system-design-formula). For the underlying technique, see the [agents and tool use deep dive](../../genai/topics/agents-tool-use.md).
 
 ## 1. Clarify the problem
 
