@@ -1,5 +1,5 @@
 <p align="center">
-<img width="720" src="src/imgs/cover.png">
+  <img width="900" src="src/imgs/cover-rounded.png" alt="AI/ML Engineering Interviews">
 </p>
 
 English | [简体中文](README-CN.md) | [فارسی](README-FA.md)
