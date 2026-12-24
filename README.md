@@ -22,7 +22,7 @@ Most AI engineering loops combine the modules below. Work through them in order,
 | --- | --- | --- |
 | 1 | [AI Coding](src/MLC/ai-coding.md) | Implement LLM, GenAI, and agentic building blocks in Python and PyTorch: attention, RoPE, KV cache, sampling, LoRA, DPO, PPO/GRPO, and agent loops. Includes tested answers and a TorchLeet-aligned question bank. |
 | 2 | [GenAI, LLM, and Agentic AI Fundamentals](src/genai/llm-fundamentals.md) | Breadth knowledge: transformers, post-training, inference, RAG, agents, evaluation, and multimodal models, with [deep-dive topic pages](src/genai/llm-fundamentals.md#deep-dive-topic-pages) on SFT, LoRA, DPO, GRPO, KV cache, speculative decoding, and more. |
-| 3 | [AI System Design](src/MLSD/ml-system-design.md) | A 12-step framework for designing RAG systems, agents, LLM platforms, and multimodal products, plus practice prompts and a [template](src/MLSD/mlsd-template.md). |
+| 3 | [AI System Design](src/MLSD/ml-system-design.md) | A 9-step formula for designing RAG systems, agents, LLM platforms, and multimodal products, with worked answers, a question bank, and a [template](src/MLSD/mlsd-template.md). |
 | 4 | [ML Depth (Project Deep Dive)](src/ml-depth.md) | How to defend your own projects as the interviewer probes deeper, one decision at a time. |
 | 5 | [Behavioral and Leadership](src/behavioral/behavior.md) | STAR stories, leadership signals, and common questions. |
 | 6 | [DSA Coding](src/lc-coding.md) | LeetCode-style algorithms and data structures. |

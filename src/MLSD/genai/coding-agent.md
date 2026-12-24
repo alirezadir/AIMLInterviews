@@ -1,10 +1,10 @@
 # Coding Agent (Works in a Repository and Opens Pull Requests)
 
-[← Back to AI System Design](../ml-system-design.md#14-practice-prompts)
+[← Back to AI System Design](../ml-system-design.md#1-worked-answers)
 
 > An engineer assigns a task ("fix this bug", "add this endpoint"); an agent explores the repository, edits code, runs tests in a sandbox, and opens a pull request for human review. **Core pattern:** isolated sandbox per task → agent loop with code tools → verification by tests and linters → human review as the release gate → trajectory evaluation on real tasks.
 
-This is a worked answer to the practice prompt "Design a coding agent that works in a repository and submits changes". It follows the [12-step framework](../ml-system-design.md#2-the-12-step-framework). For the underlying technique, see the [agents and tool use deep dive](../../genai/topics/agents-tool-use.md).
+This is a worked answer to the practice prompt "Design a coding agent that works in a repository and submits changes". It follows the [AI System Design Formula](../ml-system-design.md#2-the-ai-system-design-formula). For the underlying technique, see the [agents and tool use deep dive](../../genai/topics/agents-tool-use.md).
 
 ## 1. Clarify the problem
 

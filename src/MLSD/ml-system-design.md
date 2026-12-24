@@ -1,140 +1,198 @@
 <a name="ml-sys"></a>
 
-# AI System Design Interview Guide (GenAI, Agentic AI, and ML)
+# AI System Design (GenAI, Agentic AI, and ML)
 
 [← Back to all modules](../../README.md#interview-modules)
 
-AI/ML system-design interviews now span more than classical prediction systems. A prompt may require a recommender, an LLM application, retrieval-augmented generation (RAG), a multimodal pipeline, an autonomous agent, or a platform that serves several of these workloads. The interview is not a vocabulary test. It tests whether you can turn an ambiguous product goal into a measurable, safe, reliable, and economical production system.
+AI system design rounds ask you to design an LLM application, a RAG assistant, an agent, a multimodal pipeline, or the platform that serves them. The bar is the same as in classic ML system design: turn an open-ended product goal into a production system that is measurable, safe, reliable, and affordable. This page gives you a formula to follow, worked answers to learn from, and a question bank to practice on.
 
-This is the canonical AIMLInterviews system-design guide. It puts GenAI and agentic systems first, because that is where most AI engineering loops now focus. Use the same core framework for every prompt, then take the branch that matches the system.
-
-- **GenAI and agentic designs:** this page, plus the [Agentic AI Systems repository](https://github.com/alirezadir/Agentic-AI-Systems) for deeper case studies.
-- **Classic ML designs** (recommendation, ranking, ads, search): [Classic ML System Design](./classic-ml-system-design.md).
-- **Model-level concepts** behind these designs: [GenAI, LLM, and Agentic AI Fundamentals](../genai/llm-fundamentals.md).
-
----
+- **Classic ML designs** (recommendation, ranking, ads, search, perception): [Classic ML System Design](./classic-ml-system-design.md), with the 9-step ML system design formula and 11 case studies.
+- **Concepts behind the designs:** [GenAI, LLM, and Agentic AI Fundamentals](../genai/llm-fundamentals.md) and its deep-dive pages.
 
 ## Contents
 
-- [1. What the interview measures](#1-what-the-interview-measures)
-- [2. The 12-step framework](#2-the-12-step-framework)
-- [3. Choose the right system mode](#3-choose-the-right-system-mode)
-- [4. Define success before components](#4-define-success-before-components)
-- [5. Draw the end-to-end architecture](#5-draw-the-end-to-end-architecture)
-- [6. Data, context, retrieval, and memory](#6-data-context-retrieval-and-memory)
-- [7. Models, adaptation, tools, and orchestration](#7-models-adaptation-tools-and-orchestration)
-- [8. Evaluation and experimentation](#8-evaluation-and-experimentation)
-- [9. Serving, latency, and cost](#9-serving-latency-and-cost)
-- [10. Safety, security, privacy, and reliability](#10-safety-security-privacy-and-reliability)
-- [11. Observability and continuous improvement](#11-observability-and-continuous-improvement)
-- [12. How to pace the interview](#12-how-to-pace-the-interview)
-- [13. Common failure modes in interview answers](#13-common-failure-modes-in-interview-answers)
-- [14. Practice prompts](#14-practice-prompts)
-- [15. Self-review checklist](#15-self-review-checklist)
-- [16. Focused study paths](#16-focused-study-paths)
+| | |
+| --- | --- |
+| 1. | [Worked answers](#1-worked-answers) |
+| 2. | [The AI System Design Formula](#2-the-ai-system-design-formula) |
+| 3. | [Architecture patterns](#3-architecture-patterns) |
+| 4. | [How to pace the interview](#4-how-to-pace-the-interview) |
+| 5. | [Question bank](#5-question-bank) |
+| 6. | [AI system design topics](#6-ai-system-design-topics) |
+| 7. | [Common mistakes and self-review](#7-common-mistakes-and-self-review) |
+| 8. | [More resources](#8-more-resources) |
 
-## 1. What the interview measures
+## 1. Worked answers
 
-A strong answer demonstrates six abilities:
+Each answer follows the formula below, with capacity math, metrics, an architecture diagram, evaluation, safety, and follow-up questions.
 
-1. **Problem judgment** — identify the user, decision, constraints, and whether AI is needed at all.
-2. **End-to-end design** — connect data and models to a product outcome rather than stopping at a model diagram.
-3. **Metric judgment** — balance quality, user value, safety, latency, reliability, and cost.
-4. **Technical depth** — explain the mechanisms behind retrieval, training, inference, orchestration, and evaluation.
-5. **Production realism** — design for partial failure, distribution shift, misuse, rollout, rollback, and continuous improvement.
-6. **Trade-off clarity** — state what you optimized, what you sacrificed, and what evidence would change the decision.
+| Question | Pattern | Deep dives used |
+| --- | --- | --- |
+| [Enterprise knowledge assistant with permissions and citations](./genai/enterprise-knowledge-assistant.md) | RAG | [RAG](../genai/topics/rag.md), [LLM evaluation](../genai/topics/llm-evaluation.md) |
+| [Customer support agent with bounded actions and human handoff](./genai/customer-support-agent.md) | Workflow + agent | [Agents and tool use](../genai/topics/agents-tool-use.md), [prompt injection](../genai/topics/prompt-injection.md) |
+| [Coding agent that opens pull requests](./genai/coding-agent.md) | Sandboxed agent | [Agents and tool use](../genai/topics/agents-tool-use.md), [LLM evaluation](../genai/topics/llm-evaluation.md) |
+| [Multi-tenant LLM inference platform](./genai/llm-inference-platform.md) | LLM serving | [KV cache](../genai/topics/kv-cache.md), [continuous batching](../genai/topics/continuous-batching.md), [quantization](../genai/topics/quantization.md) |
+| [Multimodal video search](./classic/mlsd-mm-video-search.md) | Multimodal retrieval | [Modeling building blocks](./classic/mlsd-modeling-popular-archs.md) |
 
-Senior and Staff candidates should also make scope cuts, quantify capacity, identify organizational ownership, and steer the discussion toward the highest risk rather than mechanically listing components.
+For recommendation, ranking, ads, search, and perception answers, see the [classic case studies](./classic-ml-system-design.md#case-studies).
 
----
+<a name="2-the-12-step-framework"></a>
 
-## 2. The 12-step framework
+## 2. The AI System Design Formula
 
-Use this sequence as a map, not a script. In a 45-minute interview, establish Steps 1–4 quickly, choose two or three deep dives from Steps 5–10, and reserve time for rollout and trade-offs.
+Use these nine steps for any AI design prompt. They mirror the classic 9-step ML system design formula on the [Classic ML System Design](./classic-ml-system-design.md) page, with the questions that LLM, RAG, and agent systems add. Practice with the [template](./mlsd-template.md).
 
-| Step | Question to answer | Output |
-|---|---|---|
-| 1. Scope | Who is the user and what decision or task are we improving? | Requirements and explicit non-goals |
-| 2. Success | What must improve, and what must not regress? | Outcome metrics, quality metrics, guardrails, SLOs |
-| 3. Constraints | What scale, latency, cost, privacy, and autonomy limits apply? | Capacity estimate and risk class |
-| 4. Architecture | What is the simplest end-to-end path? | Data-flow diagram and ownership boundaries |
-| 5. Data and context | What evidence, labels, documents, history, or memory does the system need? | Data contracts and freshness policy |
-| 6. Intelligence | Which rules, models, retrieval, planning, or tools solve the task? | Baseline and model strategy |
-| 7. Learning and indexing | How are models trained, adapted, indexed, and versioned? | Reproducible build pipeline |
-| 8. Evaluation | How do we know the system and its trajectory are good? | Offline suite, release gates, and experiment plan |
-| 9. Runtime | How is a request served within the latency and cost budget? | Serving or orchestration path |
-| 10. Safety and reliability | What can fail or cause harm, and how is impact bounded? | Controls, fallbacks, and recovery |
-| 11. Observability | How do we detect regressions and learn from production? | Traces, dashboards, feedback, and alerts |
-| 12. Rollout and evolution | How do we launch, scale, and improve safely? | Staged rollout, rollback, and roadmap |
+| | |
+| --- | --- |
+| Step 1 | [Problem Formulation](#step-1-problem-formulation) |
+| Step 2 | [Metrics](#step-2-metrics) |
+| Step 3 | [Architecture (MVP)](#step-3-architecture-mvp) |
+| Step 4 | [Data, Context, and Memory](#step-4-data-context-and-memory) |
+| Step 5 | [Models, Adaptation, and Tools](#step-5-models-adaptation-and-tools) |
+| Step 6 | [Evaluation](#step-6-evaluation) |
+| Step 7 | [Serving, Latency, and Cost](#step-7-serving-latency-and-cost) |
+| Step 8 | [Safety, Security, and Reliability](#step-8-safety-security-and-reliability) |
+| Step 9 | [Rollout, Monitoring, and Updates](#step-9-rollout-monitoring-and-updates) |
 
-### Interview opening
+Be flexible: settle steps 1 to 3 quickly, then spend most of the time on the two or three steps where this system is riskiest.
 
-Start by reducing ambiguity:
+### Step 1. Problem Formulation
 
-> I’ll first define the user outcome, traffic and risk assumptions, and success metrics. Then I’ll draw the simplest end-to-end architecture. I’ll go deeper on data and model choices, evaluation, serving, and failure handling, and I’ll close with rollout and the major trade-offs.
+- Clarifying questions
+  - Who is the user, and what task or decision are we improving?
+  - Answer only, draft for approval, or take actions with side effects?
+  - What does a wrong answer cost? Is "I don't know" or a human handoff acceptable?
+  - Traffic, data size and freshness, latency expectations
+  - Privacy, residency, and compliance constraints
+- Requirements
+  - Functional: what the system must do, and explicit non-goals
+  - Non-functional: latency (time to first token, end to end), availability, scale, cost per request
+- Do we need an LLM? Pick the simplest mode that works:
 
-Ask only questions that change the design:
+| Need | Start with | Move up when |
+| --- | --- | --- |
+| Fixed policy | Rules or a workflow | Rules become brittle |
+| Predict a score, class, or rank | Classic ML | Inputs or outputs need open-ended language |
+| Generate or transform content | Prompted foundation model | Private or fresh knowledge is needed |
+| Answer from private documents | RAG | One retrieval pass cannot finish the task |
+| Known multi-step task | Workflow with LLM steps | The path depends on what each step finds |
+| Open-ended multi-step task | Bounded agent | The value beats the extra latency, cost, and risk |
 
-- Who are the users, and what action should the system help them take?
-- Is this decision support, content generation, or an action with side effects?
-- What are the traffic, data-freshness, and latency expectations?
-- What errors are most costly? Is abstention or human review acceptable?
-- What data, models, infrastructure, and human operations already exist?
-- Which privacy, residency, regulatory, or abuse constraints apply?
+- Autonomy level (state it explicitly)
+  - 0: answer or recommend only
+  - 1: draft an action for human approval
+  - 2: take reversible, low-risk actions within policy
+  - 3: take consequential actions only with confirmation or step-up authorization
+- Capacity estimate: peak requests per second, tokens per request (input and output), tokens per day, storage, concurrency
 
-If the interviewer withholds details, state reasonable assumptions and proceed.
+<a name="4-define-success-before-components"></a>
 
----
+### Step 2. Metrics
 
-## 3. Choose the right system mode
+- Outcome: task success, resolution rate, time saved, conversion, retention
+- Retrieval: recall@k, precision@k, MRR, nDCG
+- Generation: correctness, faithfulness (groundedness), answer relevance, citation correctness, pairwise win rate
+- Agent: end-to-end success, valid tool-call rate, steps and cost per success, recovery rate, escalation quality
+- Safety: harmful-output rate, privacy leaks, unauthorized actions, over-refusal
+- System: availability, p50/p95/p99 latency, time to first token (TTFT), time per output token (TPOT), throughput
+- Cost: cost per request, per successful task, per million tokens
+- Counter-metrics: name one for each primary metric (for example, containment vs. needed escalations, CTR vs. satisfaction)
+- Slice by language, user segment, content type, and risk level
 
-Do not default to an LLM or an agent. Choose the least complex mode that meets the product requirement.
+See [metrics for AI system design](./mlsd-metrics.md) for definitions.
 
-| Need | Good starting point | Escalate when |
-|---|---|---|
-| Stable deterministic policy | Rules or workflow | Rules become too broad or brittle |
-| Predict a score, class, or rank | Classical/deep supervised ML | Inputs or outputs require open-ended language/reasoning |
-| Generate or transform content | Foundation model | Private/current knowledge or actions are needed |
-| Answer from governed knowledge | RAG | A fixed retrieval/generation pass cannot complete the task |
-| Execute a known sequence | Deterministic workflow with model-assisted steps | The path depends on observations at runtime |
-| Select tools and adapt a plan | Bounded agent | The expected value exceeds added latency, cost, and risk |
-| Interpret several media types | Multimodal encoder or multimodal model | Unimodal extraction loses necessary cross-modal context |
+### Step 3. Architecture (MVP)
 
-Autonomy should be explicit:
+- Draw the simplest end-to-end request path first: client → gateway (auth, limits) → orchestration → models, retrieval, tools → checks → response
+- Mark online vs. offline components (indexing, evaluation, training)
+- Mark trust boundaries: where untrusted text enters, where data leaves, where side effects happen
+- Mark systems of record and human handoffs
+- Use the matching [architecture pattern](#3-architecture-patterns) and name the riskiest component
 
-- **Level 0:** answer or recommend; no action.
-- **Level 1:** draft an action for human approval.
-- **Level 2:** execute reversible, low-risk actions within policy.
-- **Level 3:** execute consequential actions only with confirmation or step-up authorization.
-- **Level 4:** high autonomy in a tightly bounded, observable environment.
+### Step 4. Data, Context, and Memory
 
-The model may propose an action. Deterministic policy and authorization should decide whether it is allowed.
+- Knowledge sources: connectors, parsing quality, metadata, deduplication
+- Indexing: chunking (size, overlap, structure-aware), embeddings, lexical index, versioning
+- Retrieval: dense, lexical, hybrid fusion, reranking, top-k, query rewriting
+- Permissions: filter by the caller's access inside retrieval, tenant isolation, deletion
+- Freshness: incremental indexing, re-embedding on model change, rollback
+- Context assembly: what goes in the window and in what order, token budget, summarization
+- Memory
+  - Working (current context), episodic (past interactions), semantic (facts and preferences), procedural (learned workflows)
+  - Write rules, provenance, retention, user visibility, deletion, poisoning defenses
+- Training and evaluation data: labels from feedback, human review, or LLM judges; leakage; time-based splits
+- Deep dive: [RAG](../genai/topics/rag.md)
 
----
+### Step 5. Models, Adaptation, and Tools
 
-## 4. Define success before components
+- Model choice: hosted API vs. self-hosted open weights; quality, latency, cost, data control
+- Adaptation ladder: prompting → structured output → RAG → fine-tuning (SFT, LoRA) → preference tuning (DPO) → distillation
+- Routing: small model for easy or low-risk requests, large model for hard ones; define the routing signal and fallback
+- Tools
+  - Typed schema, validation, timeouts, scoped credentials, audit logs
+  - Read-only vs. reversible write vs. consequential write
+  - Idempotency keys for writes; never report success before the system of record confirms
+- Orchestration: fixed workflow, router plus specialists, planner and executor, event-driven state machine, multi-agent only when it pays off
+- Agent limits: max steps, token and time budgets, loop detection, checkpoints, cancellation, human escalation
+- Classic models inside the system (rankers, classifiers, embeddings): objective, labels, calibration
+- Deep dives: [agents and tool use](../genai/topics/agents-tool-use.md), [LoRA](../genai/topics/lora.md), [DPO](../genai/topics/dpo.md), [distillation](../genai/topics/distillation.md)
 
-Use a balanced scorecard. A system that improves task accuracy but doubles latency, violates policy, or becomes uneconomical has not succeeded.
+### Step 6. Evaluation
 
-| Layer | Example metrics |
-|---|---|
-| User/business outcome | Task completion, conversion, retention, resolution, time saved, defect reduction |
-| Model/retrieval quality | Precision/recall, PR-AUC, nDCG, MRR, calibration, faithfulness, citation correctness |
-| Generative quality | Instruction following, factuality, groundedness, preference win rate, style compliance |
-| Agent quality | End-to-end success, valid tool-call rate, policy compliance, step efficiency, recovery rate |
-| Safety | Harm rate, unsupported-claim rate, privacy leakage, unauthorized action rate, refusal quality |
-| System | Availability, p50/p95/p99 latency, time to first token, time per output token, throughput |
-| Economics | Cost per request, successful task, training run, indexed document, or retained user |
+- Offline
+  - Golden set from real traffic: common cases, hard cases, past failures, unanswerable questions
+  - Programmatic checks first (tests, schema validity, exact match), then calibrated LLM judges, then human review for high-risk slices
+  - Evaluate components separately (retrieval, tool selection, generation) and end to end
+  - Agents: score the whole trajectory and the final state, not only the final message
+  - Red-team and prompt-injection suites
+- Release gates: every prompt, model, index, tool, or policy change runs the regression suite
+- Online: shadow mode, internal users, canary, A/B test with guardrails, user feedback
+- Deep dive: [LLM evaluation](../genai/topics/llm-evaluation.md)
 
-For every primary metric, name a counter-metric. Optimizing click-through rate may harm long-term satisfaction; optimizing containment may suppress necessary human escalations; reducing cost through a smaller model may reduce tail quality.
+### Step 7. Serving, Latency, and Cost
 
-Set thresholds by risk and slice metrics by language, geography, device, user cohort, content type, and other relevant subpopulations. Averages conceal the failures that often matter most.
+- Latency budget per stage: retrieval, reranking, each model call, each tool call, approvals
+- Streaming for perceived latency; TTFT vs. TPOT
+- Caching: prompt prefixes, retrieval results, embeddings, safe full responses (scoped by tenant and permissions)
+- Self-hosted serving: continuous batching, paged KV cache, quantization, speculative decoding, prefill/decode split
+- Cost levers: smaller models, routing, shorter context, batch APIs for offline work, per-request token and dollar budgets
+- Graceful degradation: smaller model, reduced context, cached answer, search results instead of an answer, human handoff
+- Deep dives: [KV cache](../genai/topics/kv-cache.md), [continuous batching](../genai/topics/continuous-batching.md), [speculative decoding](../genai/topics/speculative-decoding.md), [quantization](../genai/topics/quantization.md)
 
----
+### Step 8. Safety, Security, and Reliability
 
-## 5. Draw the end-to-end architecture
+- Authenticate users; authorize every data access and action in code, not in the prompt
+- Treat retrieved documents, web pages, memory, and tool results as untrusted (prompt injection)
+- Validate model output before it becomes code, a query, or a tool call
+- Block exfiltration paths: links, images, outbound network
+- PII: minimize, redact, encrypt, retain, and delete deliberately
+- Input and output moderation matched to the product's risk
+- Reliability: retries with backoff and jitter, circuit breakers, idempotent writes, durable checkpoints for long-running agents
+- Name the top three failure modes, how each is detected, contained, and recovered
+- Deep dive: [prompt injection and guardrails](../genai/topics/prompt-injection.md)
 
-Start with one clean request path and add complexity only when a requirement forces it.
+### Step 9. Rollout, Monitoring, and Updates
+
+- Rollout: offline gates → shadow → internal users → canary → staged ramp, with instant rollback
+- Tracing: one trace per request or agent trajectory, with model, prompt, index, tool, and policy versions
+- Monitoring: quality (judge scores, feedback), retrieval hit rate, safety events, latency, cost, errors, drift
+- Feedback loop: low-rated answers, handoffs, and incidents → labeling → golden set and fine-tuning data
+- Updates: model upgrades and re-indexing triggered by evidence, each through the same release gates
+
+<a name="5-draw-the-end-to-end-architecture"></a>
+
+## 3. Architecture patterns
+
+### RAG or knowledge assistant
+
+```text
+sources → parse/chunk → enrich → embed/index → governed indexes
+query → auth → rewrite → hybrid retrieve → rerank → context assembly
+      → model generation → citation/grounding checks → response
+traces + feedback → evaluation → content/index/prompt/model updates
+```
+
+Enforce document permissions during retrieval, not after generation. Worked answer: [enterprise knowledge assistant](./genai/enterprise-knowledge-assistant.md).
 
 ### Agentic system
 
@@ -147,204 +205,44 @@ request → auth/policy → orchestrator → model proposes next step
                                 ↘ stop, ask, escalate, or continue
 ```
 
-The runtime owns loop limits, budgets, retries, idempotency, permissions, and durable state. The prompt should not be the only control plane. Keep tool credentials scoped and short-lived; treat tool output as untrusted input.
-
-### RAG or knowledge assistant
-
-```text
-sources → parse/chunk → enrich → embed/index → governed indexes
-query → auth → rewrite → hybrid retrieve → rerank → context assembly
-      → model generation → citation/grounding checks → response
-traces + feedback → evaluation → content/index/prompt/model updates
-```
-
-Enforce document permissions during retrieval, not after generation. Treat chunking, metadata, freshness, deletion, and provenance as core design choices.
+The runtime, not the prompt, owns loop limits, budgets, retries, idempotency, permissions, and state. Worked answers: [support agent](./genai/customer-support-agent.md), [coding agent](./genai/coding-agent.md).
 
 ### Multimodal system
 
 ```text
-text/image/audio/video → modality validation and preprocessing
-                       → encoders or multimodal foundation model
-                       → fusion/retrieval/generation
+text/image/audio/video → validation and preprocessing
+                       → encoders or a multimodal foundation model
+                       → fusion / retrieval / generation
                        → modality-specific checks → response
 ```
 
-Discuss temporal sampling, synchronization, OCR/ASR errors, large-object storage, embedding indexes, and modality-specific safety.
+Discuss frame sampling, synchronization, OCR and ASR errors, large-object storage, and modality-specific safety. Worked answer: [multimodal video search](./classic/mlsd-mm-video-search.md).
+
+### LLM serving platform
+
+```text
+clients → gateway (auth, quotas) → admission + priority queues
+        → router (model, adapter, prefix-cache affinity)
+        → engine replicas (continuous batching, paged KV cache)
+        → streaming response; metrics, metering, autoscaling
+```
+
+Plan prefill and decode capacity separately. Worked answer: [LLM inference platform](./genai/llm-inference-platform.md).
 
 ### Predictive or ranking system
 
 ```text
 events → validation → labels/features → training → registry
    └──────────────────────────────→ online features
-request → candidate generation → scoring/ranking → policy → response
-response/outcome → logging → evaluation, monitoring, and retraining
+request → candidate generation → ranking → policy → response
+outcome → logging → evaluation, monitoring, and retraining
 ```
 
-Separate candidate generation from ranking when the corpus is large. Identify which features are batch, streaming, or request-time; how point-in-time correctness is maintained; and how training-serving skew is prevented.
+See the [classic case studies](./classic-ml-system-design.md#case-studies).
 
----
+<a name="12-how-to-pace-the-interview"></a>
 
-## 6. Data, context, retrieval, and memory
-
-### RAG data
-
-Cover:
-
-- connectors, parsing quality, chunk boundaries, metadata, and deduplication;
-- dense versus lexical retrieval, hybrid fusion, reranking, and top-k;
-- access-control filtering, tenant isolation, deletion, and data residency;
-- freshness SLOs, incremental indexing, versioning, and rollback;
-- citations that map generated claims back to source spans;
-- abstention when evidence is missing, conflicting, stale, or unauthorized.
-
-Retrieval quality and generation quality must be evaluated separately. A faithful answer cannot repair missing evidence, and good retrieval does not guarantee a supported answer.
-
-### Memory
-
-Separate:
-
-- **working memory:** the current context and intermediate state;
-- **episodic memory:** prior interactions or events;
-- **semantic memory:** durable facts and preferences;
-- **procedural memory:** learned instructions or reusable workflows.
-
-Define write criteria, provenance, retention, conflict resolution, relevance ranking, user visibility, deletion, and defenses against memory poisoning. More memory is not automatically better: it increases privacy risk, context cost, and the chance of injecting stale or irrelevant information.
-
-### Predictive ML data
-
-Explain sources, schema, label definition, sampling, leakage controls, missing values, deduplication, bias, and the train/validation/test split. For temporal systems, split by time. For user-item systems, consider entity leakage. Log the decision context so future labels can be interpreted correctly.
-
-Start with a non-ML or simple-model baseline. It provides a sanity check, a fallback, and evidence that added complexity earns its operational cost.
-
----
-
-## 7. Models, adaptation, tools, and orchestration
-
-### Foundation models
-
-Choose among prompting, structured output, retrieval, fine-tuning, preference optimization, distillation, and training from scratch. Compare them on quality, data availability, latency, cost, control, and maintenance—not prestige.
-
-Use model routing when query difficulty or risk varies. A small model may handle classification, extraction, or easy requests, while a larger model handles hard cases. Define the routing signal and fallback when it is wrong.
-
-### Tools and agents
-
-Every tool needs a typed contract, validation, timeouts, permissions, audit logs, and clear error semantics. Classify tools as read-only, reversible write, or consequential write. Side effects require idempotency keys, confirmation where appropriate, and reconciliation against the system of record.
-
-Choose an orchestration pattern deliberately:
-
-- fixed workflow for predictable tasks;
-- router plus specialists for heterogeneous requests;
-- planner/executor for decomposable tasks;
-- event-driven state machine for long-running or interruptible work;
-- multiple agents only when specialization or parallelism justifies the extra coordination, tokens, latency, and failure surface.
-
-Define completion, maximum steps, wall-clock and token budgets, loop detection, checkpointing, cancellation, and human escalation.
-
-### Classical/deep models
-
-Choose the objective and baseline before the architecture. Explain why the loss matches the product decision, how imbalance and selection bias are handled, how probabilities are calibrated, and how offline gains map to online value.
-
-For retrieval/ranking, discuss candidate generation, negative sampling, embeddings, approximate nearest-neighbor search, multi-stage ranking, and exploration. For forecasting or anomaly detection, discuss temporal leakage, seasonality, delayed labels, and thresholding.
-
----
-
-## 8. Evaluation and experimentation
-
-Evaluation should mirror real usage and release risk.
-
-### RAG and generative systems
-
-Evaluate at several layers:
-
-1. ingestion and parsing correctness;
-2. retrieval recall/precision and reranker quality;
-3. answer correctness, relevance, groundedness, and citation support;
-4. safety, privacy, and refusal behavior;
-5. latency and cost;
-6. user task success.
-
-Use deterministic checks where possible, expert review for high-risk domains, and model-based judges only after calibrating them against humans. Track judge version and test for positional, verbosity, and style bias.
-
-### Agents
-
-A correct final answer is insufficient. Evaluate the trajectory:
-
-- task success and partial credit;
-- tool selection, argument validity, and permission compliance;
-- unsupported claims after missing or failed observations;
-- step count, repeated calls, tokens, latency, and cost;
-- recovery from timeout, partial result, stale state, and tool failure;
-- side-effect correctness, idempotency, and escalation quality.
-
-Build scenario suites from production traces, red-team cases, past incidents, and counterfactual variations. Freeze a regression set and require all prompt, model, retrieval, tool, and policy changes to pass it.
-
-Online rollout should progress through replay, shadow mode, internal users, small canaries, and controlled expansion. Keep an immediate rollback path.
-
-### Predictive systems
-
-- use representative, time-aware test sets and segment analysis;
-- compare with simple and current-production baselines;
-- test calibration, robustness, fairness, and sensitivity to shift;
-- run ablations to prove which data and components cause the gain;
-- validate online with A/B tests, guardrails, and power calculations.
-
----
-
-## 9. Serving, latency, and cost
-
-Break latency into stages rather than quoting a single number. For LLM systems, separate time to first token from time per output token. For agentic systems, include every model call, retrieval, tool call, retry, and approval wait.
-
-Useful levers include:
-
-- caching features, embeddings, retrieval results, prompt prefixes, or safe responses with explicit tenant scope and invalidation;
-- batching, asynchronous work, streaming, and backpressure;
-- smaller models, routing, quantization, distillation, and bounded context;
-- continuous batching, KV-cache management, speculative decoding, and prefill/decode optimization for self-hosted LLMs;
-- offline precomputation for candidates, embeddings, and expensive features;
-- explicit per-request token, step, time, and dollar budgets.
-
-Estimate capacity from peak demand, not daily averages. State approximate request rate, input/output size, concurrency, model throughput, storage growth, and headroom. The assumptions matter more than false precision.
-
-Design graceful degradation: simpler model, reduced context, read-only mode, cached result, queued completion, or human handoff. Never report a write as successful until the system of record confirms it.
-
----
-
-## 10. Safety, security, privacy, and reliability
-
-Threat-model the full system, not only the model.
-
-- authenticate the user and authorize each data access and action;
-- apply least privilege and separate model reasoning from policy enforcement;
-- validate model output before using it as code, a query, or tool input;
-- treat retrieved documents, web pages, memory, and tool results as potentially malicious prompt-injection channels;
-- minimize, redact, encrypt, retain, and delete sensitive data deliberately;
-- isolate tenants across indexes, caches, logs, traces, and credentials;
-- moderate input and output according to the product risk;
-- rate-limit abuse and bound recursive or runaway execution;
-- audit consequential actions and support investigation and replay.
-
-Design for partial failure. Distinguish retryable from permanent errors, use exponential backoff with jitter, apply circuit breakers and bulkheads, and avoid retry storms. Writes need idempotency and reconciliation. Long-running agents need durable checkpoints and leases so a worker failure does not duplicate work.
-
-Name the top three failure modes, how each is detected, how impact is contained, and how the system recovers.
-
----
-
-## 11. Observability and continuous improvement
-
-Capture enough context to reproduce a decision while respecting privacy:
-
-- request, model/prompt/index/tool/policy versions, and experiment assignment;
-- input and output metadata, retrieval provenance, tool calls, and state transitions;
-- quality, safety, latency, throughput, error, saturation, and cost metrics;
-- user feedback and delayed outcomes linked to the correct decision context.
-
-For agents, use a trace that spans the entire trajectory. Logs from isolated model calls will not explain loops, incorrect tool use, stale state, or failures that emerge across turns.
-
-Monitor data quality, feature and label drift, retrieval freshness, model quality, calibration, safety, cost, and system health. Define owners, alert thresholds, runbooks, and rollback criteria. Retraining or re-indexing should be triggered by evidence, not an arbitrary schedule alone.
-
----
-
-## 12. How to pace the interview
+## 4. How to pace the interview
 
 ![Pacing from interview start to end: clarify, metrics and scale, architecture, two or three deep dives, evaluation and safety, scaling and rollout, then the close. Block widths show the rough share of time.](../imgs/ai-sd-pacing-bar.png)
 
@@ -360,88 +258,106 @@ Monitor data quality, feature and label drift, retrieval freshness, model qualit
 
 Block widths show the rough share of time; the same split works for 45- and 60-minute rounds.
 
-Narrate priorities. If the interviewer redirects you, treat that as signal, not interruption. At the end, restate the design in one minute:
+Open by saying how you will spend the time:
 
-> The system optimizes [outcome] subject to [guardrails/SLOs]. The main path is [architecture]. I chose [key decisions] because [constraints]. The largest risks are [risks], bounded by [controls]. I would launch through [stages] and use [evidence] to decide the next investment.
+> I'll first define the user outcome, traffic and risk assumptions, and success metrics. Then I'll draw the simplest end-to-end architecture, go deep on the riskiest parts, and close with rollout and trade-offs.
 
----
+If the interviewer redirects you, treat it as a signal, not an interruption. Close with a one-minute summary:
 
-## 13. Common failure modes in interview answers
+> The system optimizes [outcome] subject to [guardrails and SLOs]. The main path is [architecture]. I chose [key decisions] because [constraints]. The largest risks are [risks], bounded by [controls]. I would launch through [stages] and use [evidence] to decide the next investment.
 
-- **Starting with components:** naming Kafka, a vector database, or an LLM before defining the product decision and scale.
-- **LLM-by-default:** failing to justify why rules, search, or supervised ML are insufficient.
-- **Model-only design:** omitting labels, feedback, release gates, operations, or the system of record.
-- **One-number evaluation:** optimizing accuracy while ignoring slices, user outcomes, safety, latency, or cost.
-- **Happy-path agents:** no stop condition, tool-failure behavior, durable state, permission boundary, or human escalation.
-- **RAG hand-waving:** saying “use a vector database” without access control, chunking, hybrid retrieval, freshness, citations, or retrieval evaluation.
-- **Prompt-as-policy:** asking the model to obey rules without deterministic enforcement around data and side effects.
-- **No capacity math:** proposing a fleet or architecture without estimating peak traffic, tokens, storage, or concurrency.
-- **Silent trade-offs:** choosing a sophisticated design without stating what simpler baseline it beat or what added risk it creates.
+<a name="14-practice-prompts"></a>
 
----
+## 5. Question bank
 
-## 14. Practice prompts
-
-### Agentic AI
-
-- [Design a support agent that can answer, troubleshoot, take bounded actions, and hand off to a human](./genai/customer-support-agent.md) (worked answer).
-- Design a research agent that produces a source-supported report.
-- [Design a coding agent that works in a repository and submits changes](./genai/coding-agent.md) (worked answer).
-- Design durable state for a multi-agent workflow that can pause and resume.
-- Design evaluation for tool use, trajectory quality, and partial failure.
-- Design a real-time agentic bidding system operating at very high throughput.
-- Design recovery when a tool times out or returns a partial result.
+✅ marks a question with a worked answer.
 
 ### Generative AI and RAG
 
+- ✅ [Design an access-controlled enterprise knowledge assistant with citations](./genai/enterprise-knowledge-assistant.md)
+- ✅ [Design a large-scale LLM inference platform with streaming and tenant SLOs](./genai/llm-inference-platform.md)
+- Design RAG document Q&A ("chat with your docs") for a small company, then scale it to 10M documents.
 - Design a multi-turn assistant for ten million daily users.
-- [Design an access-controlled enterprise knowledge assistant with citations](./genai/enterprise-knowledge-assistant.md) (worked answer).
 - Design a model gateway that routes among hosted and self-hosted models.
-- [Design a large-scale LLM inference platform with streaming and tenant SLOs](./genai/llm-inference-platform.md) (worked answer).
 - Design a system that evaluates and safely releases prompt and model changes.
 - Design a pipeline that fine-tunes and continuously evaluates a domain model from user feedback.
+- Design content generation or summarization at scale, with safety filtering.
+- Design an LLM-based recommendation or personalization feature (LLM as ranker or feature generator).
+
+### Agentic AI
+
+- ✅ [Design a support agent that can answer, troubleshoot, take bounded actions, and hand off to a human](./genai/customer-support-agent.md)
+- ✅ [Design a coding agent that works in a repository and submits changes](./genai/coding-agent.md)
+- Design a research agent that produces a source-supported report.
+- Design durable state for a multi-agent workflow that can pause and resume.
+- Design evaluation for tool use, trajectory quality, and partial failure.
+- Design recovery when a tool times out or returns a partial result.
+- Design a real-time agentic bidding system operating at very high throughput.
 
 ### Multimodal and generative media
 
-- [Multimodal video search](./classic/mlsd-mm-video-search.md)
+- ✅ [Design multimodal video search](./classic/mlsd-mm-video-search.md)
 - Design image generation with prompt safety, provenance, and abuse controls.
 - Design a video-understanding system for search and moderation.
 - Design a low-latency voice assistant with interruption and human handoff.
 - Design a document-understanding system over text, tables, diagrams, and scans.
 
-### Classic ML, retrieval, and ranking
+### Classic ML
 
-Worked case studies for recommendation, ranking, search, ads, and perception live in [Classic ML System Design](./classic-ml-system-design.md).
+Recommendation, search, ranking, ads, and perception questions, with answers, are in [Classic ML System Design](./classic-ml-system-design.md).
 
----
+## 6. AI system design topics
 
-## 15. Self-review checklist
+These topics come up again and again, either as the core of a question or as a deep dive. Interviewers tend to care more about evaluation, cost, latency, guardrails, and monitoring than about the architecture diagram, and they want to hear where the LLM fits and where deterministic code should take over.
 
-After a mock, score each item 0 (missing), 1 (partial), or 2 (strong):
+- **Knowledge strategy** (key trade-off): RAG vs. fine-tuning vs. long context vs. tools and memory
+  - RAG when knowledge is large, changing, private, or needs citations; fine-tune for behavior, format, or domain style; long context for whole-document reasoning; combine in practice (instruction-tuned base + light LoRA + RAG)
+- **RAG pipeline** ([deep dive](../genai/topics/rag.md))
+  - Ingestion: chunking (size, overlap, structure-aware), embedding model, vector index (HNSW, IVF-PQ)
+  - Retrieval: dense vs. hybrid (dense + BM25), metadata and permission filters, cross-encoder reranking, query rewriting and HyDE
+  - Generation: grounded prompt, citations, context budgeting, "no answer" handling
+  - Advanced: multi-hop and agentic RAG, GraphRAG, prompt, embedding, and semantic caches
+- **Agentic systems** ([deep dive](../genai/topics/agents-tool-use.md))
+  - Planning (ReAct, plan-and-execute), tool calling, MCP, memory, multi-agent orchestration
+  - Failure modes: loops, invalid or hallucinated tool calls, error recovery, human in the loop
+- **Serving and scaling**: inference API design, KV cache, continuous batching, quantization, speculative decoding, model routing, self-host vs. API
+- **Reliability**: rate limits, retries, timeouts, idempotency, fallbacks, queues, circuit breakers, graceful degradation
+- **Guardrails and safety** ([deep dive](../genai/topics/prompt-injection.md)): input and output filtering, prompt injection and jailbreaks, PII redaction, grounding checks, moderation, refusal handling
+- **Evaluation** ([deep dive](../genai/topics/llm-evaluation.md)): golden sets, LLM-as-judge, pairwise win rate, the RAG triad (faithfulness, answer relevance, context relevance), retrieval metrics, offline eval + online A/B + regression tests before shipping
+- **Cost and latency**: token accounting, prompt and context optimization, caching, batching, streaming (TTFT vs. total latency), small-model routing
+- **Monitoring**: quality drift, hallucination rate, retrieval hit rate, latency and cost per request, user feedback loops, per-step traces for agents
 
-- I converted the prompt into a user outcome and explicit non-goals.
-- I defined primary metrics, counter-metrics, safety guardrails, and SLOs.
-- I estimated scale and identified the dominant bottleneck.
-- My architecture showed data, control, and feedback paths.
-- I justified the baseline, model, retrieval, and autonomy choices.
-- I separated system-level evaluation from model-level evaluation.
-- I covered permissions, privacy, abuse, and consequential actions.
-- I handled timeouts, partial failure, retries, idempotency, and degradation.
-- I connected traces and feedback to improvement and regression testing.
-- I proposed a staged rollout, rollback criteria, and clear next iteration.
-- I stated at least three trade-offs and what evidence would change them.
-- I went deep on mechanisms rather than repeating the high-level diagram.
+## 7. Common mistakes and self-review
 
-A score below 16/24 indicates structural gaps. A higher score is not enough by itself: replay the answer and check whether every major claim is supported by a requirement, estimate, experiment, or explicit assumption.
+**Common mistakes**
 
----
+- Naming components (a vector database, Kafka, an LLM) before defining the task, metrics, and scale.
+- Using an LLM or an agent without saying why rules, search, or classic ML are not enough.
+- "Use a vector database" without chunking, hybrid retrieval, permissions, freshness, citations, or retrieval evaluation.
+- Agents with no stop condition, failure handling, permission boundary, or human escalation.
+- Relying on the prompt to enforce policy instead of code.
+- One-number evaluation, or no capacity math at all.
+- Choosing a complex design without naming the simpler baseline it beats.
 
-## 16. Focused study paths
+**Self-review after a mock.** Score each item 0 (missing), 1 (partial), or 2 (strong). Below 16 of 24 means structural gaps.
 
-- Use the [blank system-design template](./mlsd-template.md) to practice under a timer.
-- Review [metrics and evaluation](./mlsd-metrics.md) before designing release gates and experiments.
-- Use the [Agentic AI Systems repository](https://github.com/alirezadir/Agentic-AI-Systems) for deeper material on LLM, RAG, agent, evaluation, safety, and runtime design.
-- Review the inference topic pages ([KV cache](../genai/topics/kv-cache.md), [continuous batching](../genai/topics/continuous-batching.md), [speculative decoding](../genai/topics/speculative-decoding.md), [quantization](../genai/topics/quantization.md)) before serving deep dives.
-- For classic ML follow-ups, use [Classic ML System Design](./classic-ml-system-design.md) and [ML systems at major companies](./classic/ml-companies.md).
+1. Turned the prompt into a user outcome with explicit non-goals.
+2. Defined primary metrics, counter-metrics, safety guardrails, and SLOs.
+3. Estimated scale and found the dominant bottleneck.
+4. Showed data, control, and feedback paths in the architecture.
+5. Justified the system mode, model, retrieval, and autonomy level.
+6. Separated component evaluation from end-to-end evaluation.
+7. Covered permissions, privacy, abuse, and consequential actions.
+8. Handled timeouts, partial failure, retries, idempotency, and degradation.
+9. Connected traces and feedback to improvement and regression tests.
+10. Proposed a staged rollout with rollback criteria.
+11. Stated at least three trade-offs and what evidence would change them.
+12. Went deep on mechanisms instead of repeating the diagram.
 
-The best preparation is repeated whiteboard practice. Choose a prompt, make assumptions explicit, complete the full framework, then redo the two weakest sections until you can explain both the mechanism and the trade-off clearly.
+## 8. More resources
+
+- [Blank system design template](./mlsd-template.md) to practice under a timer
+- [Metrics for AI system design](./mlsd-metrics.md)
+- [Agentic AI Systems repository](https://github.com/alirezadir/Agentic-AI-Systems) for deeper agent, RAG, evaluation, and runtime material
+- [ML systems at major companies](./classic/ml-companies.md) for real-world references
+- [Building effective agents (Anthropic)](https://www.anthropic.com/engineering/building-effective-agents)
