@@ -197,6 +197,8 @@ Framework fluency: tensors, training loops, debugging, and performance. The [PyT
 
 Classic ML implementations still appear, but candidates targeting AI engineering roles should prioritize the tracks above first.
 
+Worked notebooks for some of these are in [`notebooks/`](./notebooks/): [k-means](./notebooks/k_means.ipynb), [kNN](./notebooks/knn.ipynb), [linear regression](./notebooks/linear_regression.ipynb), and [logistic regression](./notebooks/logistic_regression.ipynb).
+
 | ID | Question | Difficulty | Tags | Evidence | Answer |
 | --- | --- | --- | --- | --- | --- |
 | AIC-ML-001 | Implement numerically stable softmax and cross-entropy. | ![Easy](./assets/difficulty-easy.svg) | `classical-ml`, `numerical-stability` | TL, [DML #23](https://www.deep-ml.com/problems/23) | [Python](./problems/classic_ml/softmax_cross_entropy.py) |

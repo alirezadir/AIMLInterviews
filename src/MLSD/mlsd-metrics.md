@@ -31,6 +31,10 @@ Pick metrics in layers: the user or business outcome, model or retrieval quality
 
 Recall@k and precision@k ignore order inside the top k. Prefer MRR, mAP, or nDCG to evaluate ranking quality.
 
+- **Which one?** MRR when only the first relevant result matters; mAP when relevance is binary; nDCG when relevance is graded. Ads ranking usually uses normalized cross-entropy instead (below).
+- **How DCG works.** Each item has a graded relevance score. DCG sums those scores down the list but divides each by a logarithmic discount of its position, so relevant items near the top count most. nDCG divides by the DCG of the ideal ordering, so scores from different queries are comparable (1.0 is a perfect ranking).
+- **mAP in practice.** Average precision is computed per query (or user), then averaged across queries, which gives one number for a diverse query set.
+
 ## Classification metrics (offline)
 
 - **Precision, recall, F1, PR-AUC, and ROC-AUC.** Use PR-AUC when positives are rare. ROC-AUC can look good on heavily imbalanced data.
@@ -40,11 +44,13 @@ Recall@k and precision@k ignore order inside the top k. Prefer MRR, mAP, or nDCG
 
 ## Online metrics
 
-- **Click-through rate (CTR):** clicks ÷ impressions. It is easy to move and easy to game, so pair it with longer-term metrics.
+- **Click-through rate (CTR):** clicks ÷ impressions, where an impression is one display of the item (an ad shown, a result listed, a recommendation rendered). It is widely used for ads, search results, and recommendations, but it is easy to move and easy to game, so pair it with longer-term metrics.
 - **Conversion rate:** the share of users who complete a target action, such as a purchase or signup.
 - **Engagement:** dwell time, watch time, likes, shares, and comments.
 - **Retention:** daily or weekly active users and return rate. These are slower to move but closer to long-term value.
-- **Negative signals:** hides, reports, unsubscribes, bounce rate, and escalation to a human.
+- **Time on page / dwell time:** how long users spend with the content after a click; a better relevance signal than the click alone.
+- **Negative signals:** hides, reports, unsubscribes, bounce rate (users who leave without any further action), and escalation to a human.
+- **Revenue and ROI:** revenue per session or per search, and, for campaigns, revenue generated relative to cost.
 - **System metrics:** p50/p95/p99 latency, availability, throughput, and cost per request.
 
 Run A/B tests with a pre-registered primary metric, guardrail metrics, and a power calculation. Watch for novelty effects and network effects between treatment and control users.
