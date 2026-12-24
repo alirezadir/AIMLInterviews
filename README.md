@@ -22,7 +22,7 @@ Learn more: [https://aimlinterviews.io](https://aimlinterviews.io)
 
 # AI / Machine Learning Interviews :robot:
 
-A guide to preparing for **AI engineering and ML technical interviews** at big tech companies, frontier AI labs, and AI startups. Each module covers both **GenAI / Agentic AI** and **classic ML**, so you can study the half your target roles use, or both.
+A guide to preparing for **AI engineering and ML technical interviews** at big tech companies, frontier AI labs, and AI startups. The coding, fundamentals, and system design modules each have a **GenAI / Agentic AI** part and a **classic ML** part, so you can study the one your target roles use, or both.
 
 > **Remember:** Interviewing is a skill, and the more skillful you are, the better the results will be.
 
