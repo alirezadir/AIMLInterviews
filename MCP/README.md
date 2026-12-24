@@ -69,7 +69,7 @@ The server also provides the `interview_tutor`, `mock_interview`, and `study_pla
 ## Content and safety model
 
 - The server reads public Markdown under `src/`; it does not bundle a duplicate question bank.
-- Catalog sources include `src/MLC/ml-coding.md` (ML coding), `src/MLC/pytorch-ml-coding.md`, `src/genai/llm-fundamentals.md` and `src/genai/topics/*.md` (the `genai` area), `src/ml-fundamental.md` (classic ML), and the `src/MLSD/` system design chapters.
+- Catalog sources include `src/MLC/ml-coding.md` (ML coding), `src/MLC/pytorch-ml-coding.md` and `src/MLC/pytorch-ml-coding-mock.md`, `src/genai/llm-fundamentals.md` and `src/genai/topics/*.md` (the `genai` area), `src/ml-fundamental.md` (classic ML), and the `src/MLSD/` system design chapters.
 - ML coding problems keep their curriculum IDs, for example `aiml:problem:ml-coding:aic-llm-001` for `AIC-LLM-001`. When an ID appears in both the answered table and the question bank, it is listed once. Other stable catalog IDs come from the source path and title.
 - Reference-answer files are tracked internally only; tools report `hasReferenceAnswer` but never the answer path or contents.
 - Every problem and section includes its source path, line, and Git commit.
