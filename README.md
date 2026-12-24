@@ -4,19 +4,24 @@
 
 English | [简体中文](README-CN.md) | [فارسی](README-FA.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/alirezadir/AIMLInterviews?style=social)](https://github.com/alirezadir/AIMLInterviews/stargazers) [![Last Commit](https://img.shields.io/github/last-commit/alirezadir/AIMLInterviews)](https://github.com/alirezadir/AIMLInterviews/commits/main) [![npm: aimlinterviews-mcp](https://img.shields.io/npm/v/aimlinterviews-mcp?label=MCP%20tutor)](https://www.npmjs.com/package/aimlinterviews-mcp)
+[![1:1 coaching](https://img.shields.io/badge/1%3A1%20coaching-aimlinterviews.io-7c3aed)](https://aimlinterviews.io) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/alirezadir/AIMLInterviews?style=social)](https://github.com/alirezadir/AIMLInterviews/stargazers) [![Last Commit](https://img.shields.io/github/last-commit/alirezadir/AIMLInterviews)](https://github.com/alirezadir/AIMLInterviews/commits/main) [![npm: aimlinterviews-mcp](https://img.shields.io/npm/v/aimlinterviews-mcp?label=MCP%20tutor)](https://www.npmjs.com/package/aimlinterviews-mcp)
 
 ## News
 
+<p align="center">
+  <a href="https://aimlinterviews.io"><img src="src/imgs/coaching-banner.svg" width="900" alt="AIMLInterviews 1:1 AI/ML interview coaching and mock interviews. Book a session at aimlinterviews.io"></a>
+</p>
+
+> [!TIP]
+> ### AIMLInterviews 1:1 Coaching & Mock Interviews
+>
+> I now offer **1:1 AI/ML interview coaching & mock interviews** for AI/ML Engineers, Applied AI Scientists, Research Engineers, Research Scientists, AI Strategists, Engineering Managers, and senior AI leaders.
+>
+> Topics include technical interviews (AI/ML system design, GenAI & Agentic AI fundamentals, ML fundamentals, AI coding, and more), behavioral interviews, and leadership interviews.
+>
+> **Learn more and book a session: [aimlinterviews.io](https://aimlinterviews.io)**
+
 :newspaper: This repository is now **AIMLInterviews**, updated for 2026 with expanded LLM, multimodal AI, post-training, and GenAI system-design content.
-
-### AIMLInterviews 1:1 Coaching & Mock Interviews
-
-I now offer **1:1 AI/ML interview coaching & mock interviews** for AI/ML Engineers, Applied AI Scientists, Research Engineers, Research Scientists, AI Strategists, Engineering Managers, and senior AI leaders.
-
-Topics include technical interviews (AI/ML system design, GenAI & Agentic AI fundamentals, ML fundamentals, AI coding, and more), behavioral interviews, and leadership interviews.
-
-Learn more: [https://aimlinterviews.io](https://aimlinterviews.io)
 
 ---
 
