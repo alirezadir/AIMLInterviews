@@ -10,7 +10,7 @@ The [question bank](#question-bank) has 132 questions. The 51 with a link in the
 
 - [How to use this chapter](#how-to-use-this-chapter)
 - [Question bank](#question-bank): [LLMs and inference](#llms-and-inference) · [Generative AI](#generative-ai) · [Agentic AI](#agentic-ai) · [AI engineering and PyTorch](#ai-engineering-and-pytorch) · [Classic ML](#classic-ml)
-- [PyTorch mock interview](#pytorch-mock-interview)
+- [PyTorch mock interview and question bank](#pytorch-mock-interview)
 - [What to explain during the interview](#what-to-explain-during-the-interview)
 - [Company sources](#company-sources)
 
@@ -224,11 +224,12 @@ Worked notebooks for some of these are in [`notebooks/`](./notebooks/): [k-means
 | AIC-ML-021 | Implement uniform, weighted, and stratified sampling. | ![Medium](./assets/difficulty-medium.svg) | | [Python](./problems/classic_ml/sampling_strategies.py) |
 | AIC-ML-022 | Merge sample-weighted streaming metric state. | ![Medium](./assets/difficulty-medium.svg) | | [Python](./problems/classic_ml/streaming_weighted_mean.py) |
 
-## PyTorch mock interview
+## <a name="pytorch-mock-interview"></a>PyTorch mock interview and question bank
 
-For framework-specific example questions and full reference answers, use [PyTorch-specific ML Coding: Example Questions and Answers](./pytorch-ml-coding.md). Its 60-minute mock interview covers tensor broadcasting, fitted preprocessing state, GPU-safe metrics, training/evaluation loops, and code review.
+- [PyTorch mock interview](./pytorch-ml-coding-mock.md): a timed 60-minute session covering tensor broadcasting, fitted preprocessing state, GPU-safe metrics, training and evaluation loops, and code review, with reference responses.
+- [PyTorch question bank](./pytorch-ml-coding.md): about 150 framework questions with concise reference responses, for untimed practice.
 
-The question bank above owns the canonical IDs. The PyTorch page is a worked example, not a second bank.
+The question bank above owns the canonical IDs; the PyTorch pages are extra practice.
 
 ## What to explain during the interview
 

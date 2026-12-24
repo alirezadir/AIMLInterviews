@@ -32,7 +32,7 @@ Most AI and ML loops combine the modules below. Work through them in order, and 
 
 ### 1. ML Coding
 
-- **GenAI / Agentic AI:** [ML Coding question bank](src/MLC/ml-coding.md#question-bank). Implement LLM, GenAI, and agent building blocks in Python and PyTorch (attention, KV cache, sampling, LoRA, DPO, agent loops), with tested answers and a [PyTorch Q&A drill](src/MLC/pytorch-ml-coding.md).
+- **GenAI / Agentic AI:** [ML Coding question bank](src/MLC/ml-coding.md#question-bank). Implement LLM, GenAI, and agent building blocks in Python and PyTorch (attention, KV cache, sampling, LoRA, DPO, agent loops), with tested answers, a [PyTorch question bank](src/MLC/pytorch-ml-coding.md), and a timed [PyTorch mock interview](src/MLC/pytorch-ml-coding-mock.md).
 - **Classic ML:** the [Classic ML category](src/MLC/ml-coding.md#classic-ml) of the same question bank. Regression, trees, k-means, metrics, and preprocessing, with [notebooks](src/MLC/notebooks/) for k-means, kNN, and linear and logistic regression.
 
 ### 2. ML Fundamentals (Breadth)

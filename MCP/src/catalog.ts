@@ -38,6 +38,8 @@ const COMPANY_NAMES = [
   "xAI",
 ];
 
+// The PyTorch question bank and its mock interview page carry reference responses.
+const PYTORCH_PAGE = /pytorch-ml-coding(?:-mock)?\.md$/;
 const SOLUTION_HEADING = /(?:reference response|solution|answer key)/i;
 
 export function buildCatalog(root: string): CurriculumCatalog {
@@ -48,7 +50,7 @@ export function buildCatalog(root: string): CurriculumCatalog {
   for (const sourcePath of discoverMarkdownFiles(root)) {
     const markdown = readRepositoryFile(root, sourcePath);
     problems.push(...extractProblems(sourcePath, markdown, sourceCommit));
-    if (!sourcePath.endsWith("pytorch-ml-coding.md")) {
+    if (!PYTORCH_PAGE.test(sourcePath)) {
       sections.push(...extractSections(sourcePath, markdown, sourceCommit));
     }
   }
@@ -420,7 +422,7 @@ function shouldTreatNumberedItemAsProblem(
   title: string,
 ): boolean {
   return (
-    sourcePath.endsWith("pytorch-ml-coding.md") &&
+    PYTORCH_PAGE.test(sourcePath) &&
     !context.some((heading) => /Contents/i.test(heading)) &&
     isQuestionLike(title)
   );
