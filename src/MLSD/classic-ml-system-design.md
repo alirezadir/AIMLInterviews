@@ -1,6 +1,6 @@
 # Classic ML System Design
 
-[← Back to all modules](../../README.md#classic-ml-track)
+[← Back to all modules](../../README.md#interview-modules)
 
 > **Classic ML track.** For AI engineering roles, start with the [AI System Design guide](./ml-system-design.md), which covers GenAI, RAG, and agentic systems first. Use this page when a role focuses on recommendation, ranking, ads, search, or perception.
 
