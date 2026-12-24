@@ -30,10 +30,10 @@ A guide to preparing for **AI engineering and ML technical interviews** at big t
 
 Most AI and ML loops combine the modules below. Work through them in order, and skip the ones your target roles do not use.
 
-### 1. AI / ML Coding
+### 1. ML Coding
 
-- **GenAI / Agentic AI:** [AI Coding](src/MLC/ai-coding.md). Implement LLM, GenAI, and agent building blocks in Python and PyTorch (attention, KV cache, sampling, LoRA, DPO, agent loops), with tested answers and a [PyTorch Q&A drill](src/MLC/pytorch-ml-coding.md).
-- **Classic ML:** [Classic ML coding questions](src/MLC/ai-coding.md#classic-ml--less-frequent). Regression, trees, k-means, metrics, and preprocessing, with [notebooks](src/MLC/notebooks/) for k-means, kNN, and linear and logistic regression.
+- **GenAI / Agentic AI:** [ML Coding question bank](src/MLC/ml-coding.md#question-bank). Implement LLM, GenAI, and agent building blocks in Python and PyTorch (attention, KV cache, sampling, LoRA, DPO, agent loops), with tested answers and a [PyTorch Q&A drill](src/MLC/pytorch-ml-coding.md).
+- **Classic ML:** the [Classic ML category](src/MLC/ml-coding.md#classic-ml) of the same question bank. Regression, trees, k-means, metrics, and preprocessing, with [notebooks](src/MLC/notebooks/) for k-means, kNN, and linear and logistic regression.
 
 ### 2. ML Fundamentals (Breadth)
 
@@ -59,7 +59,7 @@ Most AI and ML loops combine the modules below. Work through them in order, and 
 
 ### Study plans
 
-- **2 weeks (refresh):** AI Coding answered questions, GenAI sample questions, one AI system design mock, your ML Depth story, and 8 behavioral stories.
+- **2 weeks (refresh):** ML Coding answered questions, GenAI sample questions, one AI system design mock, your ML Depth story, and 8 behavioral stories.
 - **4 weeks:** add the LLM and agent coding tracks, all GenAI sections with their topic pages, the AI system design worked answers, and mixed DSA sets.
 - **8 weeks (career switch):** start with DSA patterns and the LLM coding track; finish with the full question bank under time limits, 8+ system design mocks, and the classic ML subsections if your targets need them.
 
@@ -98,7 +98,7 @@ Feedback and contributions are very welcome :blush:. To contribute, open a pull 
 
 ```bash
 pip install -r requirements.txt
-python -m unittest discover -s src/MLC/tests -p "test_*.py"   # AI Coding answers
+python -m unittest discover -s src/MLC/tests -p "test_*.py"   # ML Coding answers
 python -m unittest discover -s tests -p "test_*.py"           # translation tooling
 cd MCP && npm ci && npm test                                  # MCP tutor
 ```

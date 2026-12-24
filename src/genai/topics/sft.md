@@ -28,7 +28,7 @@ $$
 
 ## What you should be able to write
 
-- The masked cross-entropy loss with the shift-by-one and `ignore_index=-100` (AIC-GEN-011 in the [question bank](../../MLC/ai-coding.md); answer: [sft_masked_loss.py](../../MLC/problems/genai/sft_masked_loss.py)).
+- The masked cross-entropy loss with the shift-by-one and `ignore_index=-100` (AIC-GEN-011 in the [question bank](../../MLC/ml-coding.md); answer: [sft_masked_loss.py](../../MLC/problems/genai/sft_masked_loss.py)).
 - A function that builds the label mask from a tokenized multi-turn chat, given the assistant-turn spans.
 - A packing collator that returns `input_ids`, `position_ids`, and `cu_seqlens` (cumulative sequence lengths) for varlen attention.
 - A back-of-envelope memory estimate: full fine-tuning with AdamW in mixed precision needs about 16 bytes per parameter before activations (BF16 weights and grads, FP32 master weights, two FP32 Adam moments).

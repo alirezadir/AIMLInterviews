@@ -15,7 +15,7 @@ This chapter is organized from the model outward:
 7. [Multimodal and generative media](#7-multimodal-and-generative-media)
 8. [Sample questions](#8-sample-questions)
 
-Each **deep-dive** link below opens a short topic page with the algorithm, what you should be able to write, focus points, and questions to ask the interviewer. For implementation practice, use the [AI Coding chapter](../MLC/ai-coding.md). For end-to-end designs, use [AI System Design](../MLSD/ml-system-design.md).
+Each **deep-dive** link below opens a short topic page with the algorithm, what you should be able to write, focus points, and questions to ask the interviewer. For implementation practice, use the [ML Coding chapter](../MLC/ml-coding.md). For end-to-end designs, use [AI System Design](../MLSD/ml-system-design.md).
 
 ## Deep-dive topic pages
 
@@ -94,7 +94,7 @@ An agent is a model running in a loop: it reads state, chooses an action (often 
 - **Multi-agent systems.** An orchestrator delegates to specialist subagents with isolated context. This helps with parallel or very broad tasks but adds cost and coordination failures.
 - **Reliability and safety.** Use idempotent tools, retries with backoff, human approval for side effects, sandboxing, and defenses against prompt injection from tool outputs. Deep dives: [agents and tool use](./topics/agents-tool-use.md) and [prompt injection and guardrails](./topics/prompt-injection.md).
 
-For agent system design and implementation depth, see the [Agentic AI Systems repo](https://github.com/alirezadir/Agentic-AI-Systems) and the agentic questions in [AI Coding](../MLC/ai-coding.md).
+For agent system design and implementation depth, see the [Agentic AI Systems repo](https://github.com/alirezadir/Agentic-AI-Systems) and the agentic questions in [ML Coding](../MLC/ml-coding.md).
 
 ## 6. Evaluation
 
