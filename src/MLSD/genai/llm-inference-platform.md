@@ -1,10 +1,10 @@
 # LLM Inference Platform (Self-Hosted, Multi-Tenant, Streaming)
 
-[← Back to AI System Design](../ml-system-design.md#14-practice-prompts)
+[← Back to AI System Design](../ml-system-design.md#1-worked-answers)
 
 > Serve open-weight LLMs to many internal teams with streaming responses, per-tenant latency SLOs, and predictable cost. **Core pattern:** gateway and admission control → router (cache-aware) → engine replicas with continuous batching and paged KV cache → capacity planned separately for prefill and decode.
 
-This is a worked answer to the practice prompt "Design a large-scale LLM inference platform with streaming and tenant SLOs". It follows the [12-step framework](../ml-system-design.md#2-the-12-step-framework). For the underlying techniques, see the deep dives on [KV cache](../../genai/topics/kv-cache.md), [continuous batching](../../genai/topics/continuous-batching.md), [speculative decoding](../../genai/topics/speculative-decoding.md), and [quantization](../../genai/topics/quantization.md).
+This is a worked answer to the practice prompt "Design a large-scale LLM inference platform with streaming and tenant SLOs". It follows the [AI System Design Formula](../ml-system-design.md#2-the-ai-system-design-formula). For the underlying techniques, see the deep dives on [KV cache](../../genai/topics/kv-cache.md), [continuous batching](../../genai/topics/continuous-batching.md), [speculative decoding](../../genai/topics/speculative-decoding.md), and [quantization](../../genai/topics/quantization.md).
 
 ## 1. Clarify the problem
 
